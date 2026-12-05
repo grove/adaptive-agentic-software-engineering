@@ -13,9 +13,9 @@ exit status. It uses the standard library, no network requests, no credentials a
 no package installation.
 The same command is used by the [CI workflow](../.github/workflows/check.yml).
 A separate [skills installation workflow](../.github/workflows/skills-install.yml)
-uses a pinned third-party CLI with network access to check installation into a
-temporary project. It is not part of the offline checker; see the
-[skills guide](../skills/README.md) for scope and limitations.
+uses pinned third-party CLI versions (skills and APM) with network access
+to check installation into disposable projects. It is not part of the offline
+checker; see the [skills guide](../skills/README.md) for scope and limitations.
 
 ## What is inspected
 

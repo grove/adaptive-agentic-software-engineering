@@ -86,6 +86,57 @@ The CLI is a third-party tool; it does not enforce AASE's methodology, grant
 permissions or provide an independent reviewer. To opt out of its telemetry,
 set `DISABLE_TELEMETRY=1` before running it.
 
+## Install with APM
+
+[Agent Package Manager](https://github.com/microsoft/apm) supports the existing
+[skill collection layout](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/package-types.md).
+AASE needs no separate `apm.yml`, duplicated skill tree or APM-specific
+configuration to be installed as a dependency.
+
+Install APM using its [installation instructions](https://github.com/microsoft/apm#get-started).
+From your target project's root, choose the applicable target (or omit
+`--target` if your project's APM configuration or auto-detection already
+selects it):
+
+```sh
+# Install all five skills for Codex
+apm install grove/adaptive-agentic-software-engineering --target codex
+
+# Install only assessment and delivery for Claude Code
+apm install grove/adaptive-agentic-software-engineering --skill aase-assess --skill aase-deliver --target claude
+```
+
+For other clients and explicit multi-client targets, see APM's
+[targets matrix](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/targets-matrix.md).
+Review the source and pin a reviewed commit or release tag using APM's
+`#ref` syntax. For example, replace `REVIEWED_COMMIT` with its full Git SHA:
+
+```sh
+apm install 'grove/adaptive-agentic-software-engineering#REVIEWED_COMMIT' --target codex
+```
+
+For a shared project, review and commit the resulting `apm.yml` and
+`apm.lock.yaml` (preserving any existing dependencies and settings). APM
+records the resolved source and deployed file hashes. Teammates can then
+run `apm install --frozen` from a checkout with the lockfile. Pin the APM
+version too if reproducibility requires it.
+
+Use the [APM install reference](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/cli/install.md)
+for target selection and reinstall behavior. To change the skill subset,
+edit the dependency's `skills:` list in the project manifest and run
+`apm install`. Repeating `--skill` adds to an existing selection; it does
+not narrow it. Update the dependency to a reviewed ref and review the lockfile
+diff. Use `apm uninstall grove/adaptive-agentic-software-engineering` to
+remove it when it no longer helps.
+
+APM and the skills CLI are alternative installation paths, not complementary
+requirements. Avoid letting both manage the same deployed skill files.
+Review existing managed installations and local adaptations before switching.
+APM's dependency records and integrity checks do not establish that a skill
+is safe, grant agent authority or enforce AASE's engineering rules. After
+installation, use the same `aase-assess` or `aase-deliver` requests described
+above.
+
 ## Use directly
 
 Check out a reviewed AASE revision. Supply the agent with the relevant skill and
@@ -134,11 +185,14 @@ that do not support skill discovery can read the file directly.
 
 `python3 tools/check.py` checks this repository's metadata conventions and links.
 It is a bounded validator, not a full client compatibility test. The separate
-[CLI installation smoke test](../.github/workflows/skills-install.yml)
-installs the checked-out revision in a disposable project and checks that all
-five skill files and their licenses survive installation. It does not test
-agent-side discovery, invocation or permissions, nor the public GitHub fetch
-path. Consult the workflow results for the actual tested revision and result.
+[installation smoke tests](../.github/workflows/skills-install.yml)
+install the checked-out revision in disposable projects using pinned versions
+of the skills CLI and APM. They check the exact installed skill names and
+compare the skill files and licenses with the source. The APM job also checks
+a selected subset and creation of the manifest and lockfile. These checks do
+not test agent-side discovery, invocation or permissions, nor the public
+GitHub fetch path. Consult the workflow results for the tested revision,
+package-manager versions and actual results.
 The [validation record](../research/validation.md) describes the behavioral exercises
 performed and remaining gaps. Adopters should try a skill on one real objective
 before broad rollout.
