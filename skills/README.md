@@ -7,7 +7,7 @@ authority. Reading or adapting a skill grants no permissions.
 
 | Skill | Use it for | Expected result |
 | --- | --- | --- |
-| [aase-adopt](aase-adopt/SKILL.md) | Decide how much AASE a project needs | Project-specific adoption decision and one bounded pilot, or no change |
+| [aase-adopt](aase-adopt/SKILL.md) | Adapt AASE to a project | Project-specific adoption decision, authorized discoverable improvement, or no change |
 | [aase-assess](aase-assess/SKILL.md) | Find constraints on reliable delivery | Evidence-backed priorities and one bounded improvement |
 | [aase-deliver](aase-deliver/SKILL.md) | Carry an authorized objective through runnable increments | Verified result or precise blocked state |
 | [aase-review](aase-review/SKILL.md) | Review a change independently | Findings, checked revision, executed checks and limits |
@@ -33,6 +33,8 @@ For example:
 > Read `skills/aase-adopt/SKILL.md` in the reviewed AASE reference. Assess
 > the target project's current delivery path and recommend the smallest
 > useful project-native improvement, or no change. Keep it read-only.
+
+For persistent adoption, use the [default adoption prompt](../adoption/README.md#start-with-a-coding-agent). After adaptation, future agents should discover the local practices through their normal project instructions without being told to use AASE.
 
 For a delivery assignment, provide `skills/aase-deliver/SKILL.md`, the
 authorized objective, acceptance, budget and endpoint. A reference skill can

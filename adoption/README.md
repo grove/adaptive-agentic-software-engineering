@@ -6,70 +6,96 @@ This guide applies the [core methodology](../methodology/README.md). Its steps a
 
 ## Start with a coding agent
 
-Use a reviewed AASE revision as external reference material. If remote access
-is unavailable, keep a separate checkout outside the target repository. One
-possible way to prepare that reference is to clone it into a sibling directory
-and check out an already reviewed full commit SHA:
+### 1. Open your project and paste this prompt
+
+Open the target repository in your usual coding agent (not the AASE
+repository). Start with the project's normal workspace and permissions.
+The same prompt works for an existing project or a new one.
+
+```text
+Adapt this project to Adaptive Agentic Software Engineering (AASE):
+https://github.com/grove/adaptive-agentic-software-engineering
+
+Read methodology/README.md, adoption/README.md and
+skills/aase-adopt/SKILL.md from a reviewed AASE revision. Record the revision.
+Use AASE as a reference, not a dependency.
+
+Assess one representative change, or the first intended user journey in a
+new project. Preserve what works. Identify which practices would help and
+make the smallest justified local improvement, or explain why none is needed.
+
+Make the adopted practices discoverable through AGENTS.md (or this coding
+agent's actual project entry instructions) and existing project-native skills,
+tests and workflows. Keep instructions concise and specific to this project.
+Future agents should use them without being told to use AASE.
+
+You may make bounded local engineering-environment edits and run safe local
+checks. Preserve existing policies, acceptance, assurance and unrelated work.
+Do not install AASE, change product behavior, weaken checks, commit, push,
+merge or deploy. Stop the affected work if additional authority is needed.
+
+Verify the improvement and its discoverability in a fresh agent session
+with an ordinary task, without mentioning AASE, if supported. Otherwise
+report the limitation and give me a prompt to run in a fresh session.
+Leave a reviewable change and report what changed, why, actual evidence,
+remaining limitations and how to continue normal development.
+```
+
+The prompt delegates the assessment, selection of one useful improvement,
+bounded local edits and safe checks. The agent should do these within the
+stated limits without asking you to choose a template, skill or directory
+structure. It should not invent work to make the project look like AASE.
+If you want advice only, append:
+
+> Keep this assessment read-only; propose the change instead.
+
+If you later approve a specific recommendation, tell the agent:
+
+> Implement the recommended improvement within the original limits, verify
+> that future agents can discover it from the project's normal instructions,
+> and leave the change reviewable.
+
+### 2. Review and incorporate the result
+
+Expect a concise report of the inspected work, the consulted AASE revision,
+what to preserve, adapt, introduce or omit, the actual change and checks,
+and anything that remains blocked or unverified. The agent should identify
+the local entry instructions and the mechanisms they lead to. If no useful
+change is justified, a no-change decision is a valid result.
+
+Review the diff and applicable independent review and checks. Incorporate
+the change through your normal workflow; the default prompt does not authorize
+committing or merging it. No AASE-specific artifact is mandatory, and adapting
+selected practices does not imply conformance to the full core.
+
+### 3. Start using your coding agent normally
+
+For your next real engineering task, open a fresh session in the project and
+ask for the work as you usually would. Do not mention AASE, paste its prompt
+again or require the agent to read the upstream reference. The project carries
+the adopted knowledge through its own instructions, skills, tools and checks.
+
+If the adoption agent could not test a fresh session, use the ordinary task
+it recommended to exercise the changed practice. See
+[verify discovery](#verify-discovery-in-a-fresh-session) for a lightweight
+procedure and what to look for.
+
+### If the agent cannot access AASE
+
+If the coding agent has no remote repository access, provide a separate
+reference checkout outside the target project. For example, from the project
+root, if the sibling directory does not already exist:
 
 ```sh
 git clone https://github.com/grove/adaptive-agentic-software-engineering.git ../aase-reference
-git -C ../aase-reference checkout --detach REVIEWED_COMMIT
 ```
 
-Replace `REVIEWED_COMMIT` with the actual reviewed SHA. The agent should read,
-not modify, that checkout. Use the project's normal workspace and permissions;
-the reference checkout is not a submodule, project dependency or grant of
-authority. If the agent can read the reviewed source remotely, skip the clone.
-
-### Prompt 1 - assess and adapt
-
-Paste the following into the coding agent opened in your target project.
-If using a local reference, supply its path as well.
-
-```text
-Study Adaptive Agentic Software Engineering (AASE):
-https://github.com/grove/adaptive-agentic-software-engineering
-
-Use a reviewed revision as a read-only reference, not a dependency.
-Read methodology/README.md, adoption/README.md and
-skills/aase-adopt/SKILL.md. Record the AASE revision consulted.
-
-Assess this project's current engineering environment using one representative
-real change (or its first intended user journey if it is new). Read its
-governing instructions, contracts, work records and relevant checks.
-Identify observed constraints and unknowns. Preserve what already works.
-
-Decide what to preserve, adapt, introduce or omit. Prefer project-owned
-instructions, skills, workflows, tests, tools and documentation, adapted to
-the project's domain and risks. Do not copy the AASE repository or impose a
-new process. Preserve existing authority and required assurance.
-
-Recommend one bounded improvement or explain why no change is justified.
-State its expected benefit, cost, verification, owner, budget and criteria
-for retaining, refining or removing it. Keep this assessment read-only.
-```
-
-Read the assessment before delegating changes outside existing authority.
-Where a pilot is already authorized, it may proceed without another approval.
-
-### Prompt 2 - implement the agreed pilot
-
-```text
-Implement the agreed improvement from the AASE assessment within the
-authorized scope and budget. Reuse the project's existing instructions,
-issue, branch, tests and review process. Keep the resulting capabilities
-project-owned and usable without access to AASE. Preserve acceptance,
-authority and required assurance.
-
-Exercise the change on the agreed real task, using comparable evidence
-where possible. Report actual results, costs, failed attempts and limits.
-Recommend whether to retain, refine or remove the practice. Leave a
-reviewable change; do not commit, publish, merge or deploy unless authorized.
-```
-
-The expected output is a project-native improvement and evidence, not a copy
-of the reference. The project's issue or PR should identify the consulted AASE
-revision, what changed, why it helps, what was checked and what remains unknown.
+Review the reference you intend to use; if pinning a previously reviewed
+commit, run `git -C ../aase-reference checkout --detach REVIEWED_COMMIT`
+with its actual SHA. Supply the reference path in the adoption prompt.
+The agent reads the reference and records the exact revision; it does not
+modify it. This is not a submodule or target-project dependency. If the
+agent can read the reviewed reference remotely, no clone is needed.
 
 ## Decide what to adopt
 
@@ -124,6 +150,33 @@ candidate interventions, not required artifacts:
 | Architecture investigations converge too early | Adapt an existing review procedure or use a bounded specialist assignment | A discriminating comparison addresses the actual uncertainty |
 | An expensive check delays routine feedback | Improve a local test recipe while preserving required qualification | Comparable acceptance with lower total feedback cost |
 
+### Use the project's entry instructions
+
+For a durable adoption, inspect the instructions the target coding client
+actually reads. Usually this is the root `AGENTS.md`, possibly with scoped
+instructions in subdirectories; other clients may use an equivalent entry
+file or configuration. Use the existing mechanism. If it is already adequate,
+leave it unchanged; if none exists and discoverability is a real need, create
+the smallest entry guide supported by that client.
+
+Keep it concise. Establish the relevant default working behavior and route
+agents to the canonical local contracts, current work, skills, checks and
+review rules. In particular, make the trigger for the changed practice
+discoverable in the context where it applies. A link to AASE by itself does
+not establish a working procedure.
+
+For example, if a project already has a regression-testing guide but agents
+miss it when fixing bugs, a short project-native instruction might be:
+
+> For a bug fix, reproduce the failure through the affected public interface
+> and use the existing regression-testing guide to choose the applicable
+> checks. Record observed results in the owning issue or PR.
+
+Use the actual local guide and commands; this example is not a mandatory
+AASE section or a substitute for existing policies. An optional provenance
+link and reviewed source revision can be recorded in the existing decision
+or change record, without instructing every agent to consult AASE.
+
 Keep durable instructions, tests and tools versioned with the product. A local
 skill is useful when a recurring procedure needs more detail than the entry
 instructions; it may be informed by a reference skill, but should use the
@@ -132,16 +185,41 @@ license and applicable notices when copying or adapting reference material.
 Avoid a separate AASE directory or an upstream-managed file when the existing
 mechanism is sufficient.
 
+### Verify discovery in a fresh session
+
+Verify the specific improvement through the ordinary client entry point.
+Choose a small, representative task that should trigger the changed practice,
+using only the authorization needed for that task. Open a fresh agent session
+without the adoption conversation, upstream reference or hints about the
+expected procedure. For example, for the regression guide:
+
+> Investigate the bug in this issue and identify the smallest fix and the
+> checks needed to demonstrate it. Do not edit files yet.
+
+Observe whether the agent locates and applies the relevant local instructions
+and identifies the actual contract and verification path. For a behavioral
+claim that requires execution, use an authorized bounded real task and inspect
+its results; a read-only walkthrough establishes discovery only. A separate
+context does not by itself establish independent review.
+
+Record the client, task, actual instruction discovery, behavior and limits
+in the existing work record. If the agent misses the practice, fix the local
+navigation or client setup only within scope, then check again. If the client
+cannot open a fresh session, report that discovery is unverified and give the
+user the ordinary prompt to try next. Do not claim implicit adoption solely
+because a file was written.
+
 For a concrete mature-project example, see the
 [pg-trickle case study](../case-studies/pg-trickle.md). Its existing mechanisms
 illustrate how the principles can be realized without an AASE dependency.
 
 ## Evolve without a recurring AASE dependency
 
-Once the pilot is complete, normal work should be able to continue from the
-project's own instructions, tools and issue records. AASE is a reference to
-consult again when a real constraint calls for reassessment, not a required
-startup read. Retain or remove practices using observed outcomes.
+Once the reviewed adaptation is incorporated and discoverable, normal work
+should continue from the project's own instructions, tools and issue records.
+Explicit AASE invocation is unnecessary. AASE is a reference to consult again
+when a real constraint calls for reassessment, not a required startup read.
+Retain or remove practices using observed outcomes.
 
 When repeated friction suggests an engineering-environment change, investigate
 it through the same bounded delivery and learning loops as product changes.
@@ -200,7 +278,7 @@ Separate implementation authority from decisions about public guarantees, produc
 
 Establish the smallest development environment that can demonstrate one user journey. Give an agent a reliable way to locate the goal, run the project, exercise the relevant behavior and interpret failure. Document actual prerequisites and commands after checking them.
 
-Begin with a short entry guide that routes to existing contracts, work and validation. Add a design decision only when a consequential choice needs to survive the session. Create folders when there is content or a real consumer for them; copying the whole AASE repository into a product is unnecessary.
+Begin with a short entry guide (usually AGENTS.md, or the client's equivalent) that routes to existing contracts, work and validation. Add a design decision only when a consequential choice needs to survive the session. Create folders when there is content or a real consumer for them; copying the whole AASE repository into a product is unnecessary.
 
 Deliver through the normal entry point early. For an API, exercise the request and externally observable response. For a CLI, run the command with a representative input. For a UI, inspect the user interaction. Keep an independent expected result where correctness requires it. Internal unit tests support this evidence but do not establish that the ordinary user path works.
 
@@ -253,9 +331,50 @@ Before the pilot, use a comparable recent task or current workflow as a baseline
 
 For the pilot, record accepted runnable outcomes, independent review findings, rework, active human technical steering (separate from legitimate authorization and mechanical resumption), elapsed delivery time including review and CI waiting, and total available agent and infrastructure effort including unsuccessful attempts. Include incomplete and abandoned work. Missing costs remain unknown. Use the [experiment template](../templates/experiment.md) for a material comparison; one successful pilot establishes feasibility in that setting, not a general productivity gain. Preserve acceptance and assurance; simplify or reject extra delegation that adds cost without a useful observed benefit.
 
+For persistent adaptations, include the [fresh-session discovery check](#verify-discovery-in-a-fresh-session) in the relevant evidence. A local change may be ready for review while this check remains outstanding; do not claim verified adoption until the relevant evidence exists.
+
 Keep the practice if it solves an observed problem at an acceptable cost. Narrow or remove it if it mainly creates extra documents, ceremony or tooling. Expand to another representative change before adopting a larger operating model.
 
 The [skills](../skills/README.md) and [templates](../templates/README.md) are optional helpers for this process. Use them where they improve an actual decision, then measure whether that improvement survives ordinary work.
+
+## Try AASE on one change
+
+This is an optional experiment for someone who has not yet adapted a project.
+It is not a prompt to use for routine development after adoption. If you want
+to see how the delivery procedure behaves on a single authorized task without
+committing to a persistent workflow change, use the following prompt.
+
+```text
+Use Adaptive Agentic Software Engineering (AASE) for this objective.
+Reference: https://github.com/grove/adaptive-agentic-software-engineering
+Read skills/aase-deliver/SKILL.md and consult other relevant reference
+procedures as needed. Read methodology/README.md when adopting the full core.
+Record the reviewed source revision. Prefer the target project's own
+instructions and capabilities over introducing new ones.
+
+Objective: [existing issue or desired observable outcome]
+Acceptance: [required behavior and checks, or link to existing criteria]
+Scope and budget: [authorized changes, limits, and where to stop]
+
+Read this project's own instructions and current work. Keep its existing
+conventions, contracts and review requirements. Identify the most important
+obstacle to delivering the objective. Improve the way you work only where
+there is an observed problem and the change is within scope. If the current
+approach is adequate, keep it.
+
+Own the authorized outcome: deliver working increments, adapt when evidence
+challenges the approach, run the applicable checks, and obtain the required
+independent review. Preserve enough state to resume without the old chat.
+Use the existing issue, branch and PR; do not create a parallel process.
+
+Finish at the authorized endpoint (patch, PR, or integration), or record a
+precise blocker. Report actual results, remaining limitations, and whether
+any new practice helped enough to retain. Do not invent verification.
+```
+
+Review the actual result and consider whether any local practice warrants
+persistent adaptation. The default [adoption prompt](#start-with-a-coding-agent)
+is the route for making a lasting project-native improvement.
 
 ## Distribution transition
 
