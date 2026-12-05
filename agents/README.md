@@ -1,7 +1,7 @@
 # Optional AASE specialist agents
 
 AASE's [core](../methodology/README.md) is platform-independent. The
-[five skills](../skills/README.md) describe procedures. These two optional
+[five skills](../skills/README.md) describe procedures. These four optional
 agent definitions assign bounded responsibilities and make those procedures
 convenient to invoke in a separate reasoning context.
 
@@ -9,14 +9,21 @@ convenient to invoke in a separate reasoning context.
 | --- | --- | --- |
 | [aase-architect](.apm/agents/aase-architect.agent.md) | A material structural problem, repeated special cases, failed composition or a costly strategy needs independent challenge | [aase-reassess](../skills/aase-reassess/SKILL.md) |
 | [aase-verifier](.apm/agents/aase-verifier.agent.md) | A change, correctness claim or acceptance decision needs independent evidence and review | [aase-review](../skills/aase-review/SKILL.md) |
+| [aase-performance](.apm/agents/aase-performance.agent.md) | A performance or resource claim needs a reproducible measurement, baseline or bounded comparison | [aase-reassess](../skills/aase-reassess/SKILL.md), [aase-review](../skills/aase-review/SKILL.md) |
+| [aase-reproducer](.apm/agents/aase-reproducer.agent.md) | A reported or intermittent failure needs a minimal real-path reproduction or regression | [aase-review](../skills/aase-review/SKILL.md) |
 
 The primary coding agent remains the outcome owner. It implements directly or
 delegates ready work, evaluates the returned findings and continues within its
 authority. The architect investigates alternatives; the verifier challenges
-actual behavior and evidence. Neither specialist owns the objective or approves
-its own work. A routine known fix does not need an architect or two reviewers.
-Use the review required by the actual risk. Humans or other qualified agents
-can fill these responsibilities without installing anything.
+actual behavior and evidence. The performance specialist measures costs and
+resource behavior; the reproducer establishes a failure and a useful regression
+case. None owns the outcome or approves its own work. Invoke a specialist only
+when the assignment benefits from its focus or independence. A routine known
+fix with an adequate regression needs neither a new reproducer nor an architect;
+a non-performance change with no material resource risk needs no benchmark
+campaign. An ordinary qualified reviewer can cover overlapping concerns. Humans
+or other qualified agents can fill these responsibilities without installing
+anything. Installing all four roles does not require invoking all four.
 
 ## Install
 
@@ -73,8 +80,11 @@ For the two targets exercised by this repository's installation checks:
 
 | Client | Skill location | Agent definitions |
 | --- | --- | --- |
-| Codex | `.agents/skills/` | `.codex/agents/aase-architect.toml`, `.codex/agents/aase-verifier.toml` |
-| Claude Code | `.claude/skills/` | `.claude/agents/aase-architect.md`, `.claude/agents/aase-verifier.md` |
+| Codex | `.agents/skills/` | `.codex/agents/<role>.toml` |
+| Claude Code | `.claude/skills/` | `.claude/agents/<role>.md` |
+
+The package deploys all four definitions, using the role names in the table
+above. With manual installation, select only the role files you need.
 
 See APM's [target matrix](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/targets-matrix.md)
 for other targets. A supported skill target does not necessarily support
@@ -96,11 +106,11 @@ Do not let two managers control the same files.
 The [skills CLI installation](../skills/README.md#install-with-the-skills-cli)
 installs skills, not native custom agents. Continue to use it for the five
 skills if preferred. Use APM only for the optional role package, or read the
-two linked agent definitions directly in separate sessions. This combination
+relevant linked agent definitions directly in separate sessions. This combination
 does not give the two managers ownership of the same files.
 
 No APM or separate role package is required to apply the methodology. If
-you prefer manual native configuration, obtain the two Markdown definitions
+you prefer manual native configuration, obtain the relevant Markdown definitions
 from a reviewed checkout. For [Codex custom agents](https://developers.openai.com/codex/subagents),
 create one project-local TOML file per role in `.codex/agents/` using its
 frontmatter name and description as string fields and its Markdown body as
@@ -115,7 +125,8 @@ source revision. Do not install over existing agents of the same name.
 
 Use the project's existing objective and acceptance record. A primary agent
 using [aase-deliver](../skills/aase-deliver/SKILL.md) can delegate a scoped
-architectural investigation or evidence review when it is useful. Give a
+architectural investigation, review, performance measurement or failure
+reproduction when it is useful. Give a
 delegate the target repository, exact revision, owning contract, task,
 permitted tools and budget; avoid supplying the desired conclusion.
 For example:
@@ -140,6 +151,28 @@ narrow alternative and return a bounded investigation. The owner chooses
 the next action. Read [adaptation](../methodology/adaptation.md) and
 [verification](../methodology/verification.md) for the governing methods.
 
+For a suspected performance regression (illustrative assignment):
+
+> Ask aase-performance to compare the current and previous reviewed revisions
+> on the existing representative workload. Keep outputs and guarantees equal;
+> define the metric, workload, environment, budget and decision criteria before
+> running. Return the observed measurements, variability, commands, limits and
+> the next useful action. Do not implement an optimization.
+
+For a reported bug (illustrative assignment):
+
+> Ask aase-reproducer to reproduce the failure described in the existing issue.
+> Derive the expected result from the contract, preserve the original failure,
+> minimize the case in authorized scratch, and return a regression candidate
+> that fails for the intended reason, or a precise non-reproduction report.
+> Do not change shared files or implement a fix.
+
+Give any resulting patch, test or benchmark evidence to the owner for normal
+verification and integration. Authorship of a reproduction or measurement
+harness does not make its author an independent reviewer of that artifact.
+The verifier can assess the resulting claims when required; do not automatically
+launch every other specialist.
+
 ### Independence and permissions
 
 Use a separate reasoning context and do not pass the author's private
@@ -152,8 +185,8 @@ Check that the client actually discovers and invokes the named role, that
 its underlying skill is accessible, and that it returns attributable findings.
 Use enforced read-only access to shared work where possible, with authorized
 isolated scratch for reproductions. In Codex, custom agents inherit parent
-permissions; role prose does not enforce a separate sandbox. Neither
-definition sets model, credentials, tools, approval policy or sandbox
+permissions; role prose does not enforce a separate sandbox. None of the
+definitions sets model, credentials, tools, approval policy or sandbox
 configuration. Do not broaden permissions or claim independence merely
 because a role file exists. If native delegation is unavailable, use a
 separate authorized review session or human reviewer. Missing required
@@ -174,7 +207,7 @@ base package managed by its owner or remove it if redundant. Preserve
 applicable attribution/license notices and record the source revision.
 Use the same underlying AASE skill rather than copying its procedure into
 the role. Preserve authority boundaries and independent evidence. Do not
-add permanent roles or require two specialists for every change.
+add permanent roles or require all specialists for every change.
 
 ## Validation and limits
 

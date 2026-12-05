@@ -55,8 +55,9 @@ jobs:
             cmp "$GITHUB_WORKSPACE/LICENSE" "$GITHUB_WORKSPACE/skills/$skill/LICENSE"
             cmp "$GITHUB_WORKSPACE/LICENSE" ".agents/skills/$skill/LICENSE"
           done < expected.txt
-          test ! -e .codex/agents/aase-architect.toml
-          test ! -e .codex/agents/aase-verifier.toml
+          for role in aase-architect aase-verifier aase-performance aase-reproducer; do
+            test ! -e ".codex/agents/$role.toml"
+          done
 
   apm-install:
     runs-on: ubuntu-24.04
@@ -117,8 +118,9 @@ jobs:
           printf 'Testing optional role source %s\n' "$roles_source"
 
           cd "$scratch/all-skills"
-          test ! -e .codex/agents/aase-architect.toml
-          test ! -e .codex/agents/aase-verifier.toml
+          for role in aase-architect aase-verifier aase-performance aase-reproducer; do
+            test ! -e ".codex/agents/$role.toml"
+          done
           printf '# Existing project instructions\n' > AGENTS.md
           cp AGENTS.md "$scratch/original-agents.md"
           mkdir -p .codex/agents
@@ -164,7 +166,7 @@ jobs:
           from pathlib import Path
 
           scratch, source = map(Path, sys.argv[1:])
-          roles = ("aase-architect", "aase-verifier")
+          roles = ("aase-architect", "aase-verifier", "aase-performance", "aase-reproducer")
           codex = scratch / "all-skills/.codex/agents"
           claude = scratch / "roles-only/.claude/agents"
           assert {p.name for p in codex.glob("*.toml")} == {
