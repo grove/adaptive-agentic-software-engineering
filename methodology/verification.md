@@ -32,6 +32,13 @@ and not need a customer experiment. Use proportionate evidence for the claim
 being made. [Adaptive Value Creation](https://github.com/grove/adaptive-value-creation/blob/e0be1849acfa975c087cb1132b1b354e4a39025b/adaptive-value-creation.md#6-different-evidence-different-learning)
 develops the distinction between engineering, operational and product learning.
 
+For a cross-project vocabulary and examples of engineering, value, capability
+and human learning outcomes, see the optional
+[Compounding Engineering synthesis](https://grove.github.io/compounding-engineering/start/compounding-organizations.html#shared-vocabulary).
+The AASE core remains authoritative for the scope that adopts it. Distinguishing
+these claims does not require four acceptance records or add an external
+approval requirement.
+
 ## Derive expected behavior independently
 
 An implementation and its test can agree because they repeat the same mistake. Select an expected result from a governing contract, a small independently reasoned example, a trusted external implementation, or a separate reference algorithm whose relevant assumptions are understood.
