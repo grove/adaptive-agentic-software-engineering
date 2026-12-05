@@ -186,13 +186,16 @@ that do not support skill discovery can read the file directly.
 `python3 tools/check.py` checks this repository's metadata conventions and links.
 It is a bounded validator, not a full client compatibility test. The separate
 [installation smoke tests](../.github/workflows/skills-install.yml)
-install the checked-out revision in disposable projects using pinned versions
-of the skills CLI and APM. They check the exact installed skill names and
-compare the skill files and licenses with the source. The APM job also checks
-a selected subset and creation of the manifest and lockfile. These checks do
-not test agent-side discovery, invocation or permissions, nor the public
-GitHub fetch path. Consult the workflow results for the tested revision,
-package-manager versions and actual results.
+use pinned versions of the skills CLI and APM in disposable projects. The
+skills CLI installs the proposed integration checkout. APM 0.39.4 rejects a
+manifestless collection supplied as a local directory, so its job installs
+through GitHub at the exact checked-out commit (the PR head for pull requests).
+It checks a selected subset and creation of the manifest and lockfile.
+Both jobs check the exact installed skill names and compare the skill files
+and licenses with the corresponding source revision. These checks do not
+test agent-side discovery, invocation, permissions or frozen replay.
+Consult the workflow results for the tested revision, package-manager versions
+and actual results.
 The [validation record](../research/validation.md) describes the behavioral exercises
 performed and remaining gaps. Adopters should try a skill on one real objective
 before broad rollout.

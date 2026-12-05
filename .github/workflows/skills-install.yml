@@ -59,10 +59,13 @@ jobs:
     timeout-minutes: 5
     env:
       CI: 'true'
+      APM_SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
     steps:
-      - name: Check out the proposed integration
+      - name: Check out the exact package revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install pinned APM CLI
         run: |
@@ -77,6 +80,10 @@ jobs:
           scratch="$(mktemp -d)"
           trap 'rm -rf "$scratch"' EXIT
           export APM_HOME="$scratch/apm-home"
+          # APM 0.39.4 rejects manifestless collections via the local-path validator.
+          # Exercise the documented GitHub collection path at the exact checked-out SHA.
+          source="$APM_SOURCE_REPO#$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          printf 'Testing APM source %s\n' "$source"
 
           verify_skills() {
             printf '%s\n' "$@" > "$scratch/expected.txt"
@@ -93,11 +100,10 @@ jobs:
           mkdir "$scratch/all-skills" "$scratch/selected-skills"
           cd "$scratch/all-skills"
           git init -q
-          # Install the actual PR checkout rather than the public default branch.
-          apm install "$GITHUB_WORKSPACE" --target codex
+          apm install "$source" --target codex
           verify_skills aase-assess aase-deliver aase-reassess aase-resume aase-review
 
           cd "$scratch/selected-skills"
           git init -q
-          apm install "$GITHUB_WORKSPACE" --target codex --skill aase-assess --skill aase-deliver
+          apm install "$source" --target codex --skill aase-assess --skill aase-deliver
           verify_skills aase-assess aase-deliver
