@@ -213,6 +213,25 @@ For a concrete mature-project example, see the
 [pg-trickle case study](../case-studies/pg-trickle.md). Its existing mechanisms
 illustrate how the principles can be realized without an AASE dependency.
 
+### Choose a practice already suited to the problem
+
+The [Patterns of Compounding Engineering field guide](https://grove.github.io/patterns-of-compounding-engineering/)
+contains optional implementations of several AASE concerns. For a missed
+decision or constraint, see
+[verified retrieval](https://grove.github.io/patterns-of-compounding-engineering/patterns/verified-retrieval.html).
+For repeated intervention, see
+[earned delegation](https://grove.github.io/patterns-of-compounding-engineering/patterns/earned-delegation.html).
+For weak independent checks or a proposed replacement, consider
+[executable invariants](https://grove.github.io/patterns-of-compounding-engineering/patterns/executable-invariants.html)
+or [differential verification](https://grove.github.io/patterns-of-compounding-engineering/patterns/differential-verification.html).
+For process learning, try
+[investigation to skill](https://grove.github.io/patterns-of-compounding-engineering/patterns/investigation-to-skill.html)
+or [retire the workaround](https://grove.github.io/patterns-of-compounding-engineering/patterns/retire-the-workaround.html).
+
+Select by observed need; do not install a library or copy another procedure
+when the project's existing mechanism works. AASE's core owns its obligations;
+the field guide provides choices and examples, not additional requirements.
+
 ## Evolve without a recurring AASE dependency
 
 Once the reviewed adaptation is incorporated and discoverable, normal work

@@ -155,6 +155,28 @@ and the appropriate product or operational evaluation; do not require a
 separate organizational study for routine engineering adoption. No combined
 effectiveness result is claimed.
 
+## Evaluate the human capability separately
+
+A reliable fresh-agent result does not show that the engineers responsible for
+the system acquired the understanding they need. For a material delegation
+change, consider an optional separate rehearsal: ask a responsible engineer to
+predict a relevant failure, explain a decision or challenge the evidence on
+an unfamiliar case, with support appropriate to their role. Observe whether
+they can investigate an exception and recognize the boundary of their knowledge,
+not whether they recall a prescribed checklist. Keep human and agent results
+separate; do not treat a practice exercise as authorization for live operations
+or use voluntary learning feedback as individual productivity surveillance.
+
+[Implementation and understanding](https://grove.github.io/software-that-improves-with-age/essays/implementation-and-understanding.html)
+explains the separation of implementation and learning;
+[How engineers become engineers](https://grove.github.io/engineering-that-compounds/essays/how-engineers-become-engineers.html)
+examines deliberate practice and progressively withdrawn support.
+The [reader review guide](https://github.com/grove/software-engineering-for-the-ai-age/blob/main/reader-review.md)
+offers a proposed example of evaluating human judgment on unfamiliar work.
+These are complementary questions, not evidence that delegation improves
+learning. Sample the costs and benefits when they matter; routine adoption
+does not require an educational assessment.
+
 ## Make a bounded decision
 
 Compare the candidate with the baseline on the measures that motivated the change,

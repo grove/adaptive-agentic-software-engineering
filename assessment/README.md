@@ -52,6 +52,35 @@ When a checker or failure injection is central to assurance, inspect whether it 
 
 The goal is to identify the smallest missing observation that could change the decision. Avoid demanding a complete release campaign for an unrelated low-risk change.
 
+## Assess whether the architecture supports delegation
+
+A routine discount change may require touching checkout, invoicing and refund
+guarantees. Better agent instructions alone cannot isolate that work. Inspect
+where the governing invariants are enforced, what can change independently,
+which callers and persistent state would be affected, and whether the relevant
+failure and recovery behavior can be observed. Distinguish a hard technical
+boundary from a convention written in an instruction. Consider what a new
+maintainer could understand and recover without the original author or agent.
+
+Choose one repeated intervention or risky class of changes. Compare improving
+the existing context or checks with a narrower enforceable boundary, replacing
+a small component, or keeping the current human-led workflow. Count migration,
+compatibility, operational and support costs, not only implementation effort.
+Do not assume that moving code behind an interface reduces coupling.
+[Designing for delegation](https://grove.github.io/software-that-improves-with-age/essays/designing-for-delegation.html)
+and [design after implementation scarcity](https://grove.github.io/software-that-improves-with-age/essays/software-design-after-implementation-scarcity.html)
+explain these choices. The field guide's
+[earned delegation](https://grove.github.io/patterns-of-compounding-engineering/patterns/earned-delegation.html)
+offers a bounded trial before proposing any wider authority.
+
+Observe a representative task at the original scope and assurance level after
+the proposed improvement. Can a fresh worker find the contract, complete the
+change, and independently establish the relevant guarantees? Can the responsible
+engineer explain the boundary, challenge the evidence and handle an exception?
+A successful trial supports only the tested scope; it does not authorize a
+permission change. If a human decision is necessary, preserve it rather than
+count it as overhead to remove.
+
 ## Prioritize by decision impact
 
 Separate confirmed problems, uncertainties and improvement hypotheses. Prioritize in this order, adapting to the objective:
