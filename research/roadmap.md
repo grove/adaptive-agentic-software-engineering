@@ -20,7 +20,15 @@ observed needs instead of adding a framework in advance.
 This package is not a released orchestration service, a background scheduler,
 a runtime compatibility certification, or a measured improvement claim.
 
-## Next: two contrasting pilots
+## Next: G1 behavioral qualification
+
+The [G1 pilot](g1/README.md) registers a bounded baseline comparison for
+structural adaptation and interruption recovery. Calibrate the apparatus
+before participant runs. Qualification remains open until actual fresh
+contexts deliver and recover within the declared contract and budget.
+Calibration alone does not qualify adaptive autonomy.
+
+## Then: two contrasting pilots
 
 Choose one small project with a short feedback loop and one established project
 with real integration or compatibility constraints. These are proposed pilot
