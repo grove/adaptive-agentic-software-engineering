@@ -212,8 +212,11 @@ examines when autonomous technical judgment earns its cost, including structural
 drift during green builds and the burden of accumulating rules.
 [Compounding Engineering](https://grove.github.io/compounding-engineering/)
 asks how investments in engineering capabilities change the range of worthwhile
-work a team can undertake. AASE supplies a project-native operating and adoption
-method; neither companion is required to use it. See the
+work a team can undertake. [Adaptive Value Creation](https://github.com/grove/adaptive-value-creation) examines how independently
+adaptive disciplines exchange changing intent, evidence and decisions when
+their capabilities and feedback times change unevenly.
+AASE supplies a project-native operating and adoption method; none of
+these companions is required to use it. See the
 [related research and its limits](references/README.md#related-engineering-research)
 and [evaluate capability inheritance](research/README.md#evaluate-capability-inheritance).
 
