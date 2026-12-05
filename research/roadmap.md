@@ -20,35 +20,26 @@ observed needs instead of adding a framework in advance.
 This package is not a released orchestration service, a background scheduler,
 a runtime compatibility certification, or a measured improvement claim.
 
-## Next: qualify through actual engineering
+## Next: use AASE on real work
 
-The [Rockstream2 field case](rockstream2-field-case.md) records actual adaptive
-engineering, continuation, a failed context optimization and scoped outcomes in
-a source project. It is retrospective evidence for the underlying practices,
-not an AASE adoption trial or causal evidence for AASE's incremental effect.
+Start with the [Rockstream2 field case](rockstream2-field-case.md), which describes
+reported adaptive decisions, recovery and a rejected optimization in a source
+project. This is retrospective evidence about the underlying practices, not a
+new AASE adoption trial or a causal claim about AASE.
 
-Prioritize real authorized objectives over further research infrastructure.
-The [G1 synthetic smoke test](g1/README.md) remains optional and can detect
-regressions in bounded skill behavior; its execution or success is not a gate
-for field adoption. Do not expand it unless an observed problem warrants it.
+The next useful observation is one real authorized objective in a project
+without an established agent operating model. Use the [quick start](../README.md#try-aase-on-your-next-real-change)
+and the project's current workflow and verification. Keep acceptance unchanged.
+Observe useful outcomes, interruptions, avoidable steering and total effort
+where available. If a material question calls for a comparison, use the
+[research protocol](README.md). Do not require a controlled experiment before
+doing useful work.
 
-## Two contrasting pilots
-
-Choose one small project with a short feedback loop and one established project
-with real integration or compatibility constraints. These are proposed pilot
-categories, not completed studies or commitments by named teams.
-
-For each, assess a real objective, preserve the current baseline, and test one
-practice using the [protocol](README.md). Candidate questions include whether:
-
-- A concise context route reduces rediscovery without omitting mandatory contracts.
-- Recoverable objective ownership reduces avoidable technical steering across sessions.
-- Independent expected results detect a defect that the normal check path misses.
-- A bounded reassessment reaches a better decision than adding another special case.
-
-Use equivalent acceptance, retain failures, and report setup and maintenance costs.
-The useful output is an inspectable case report and a decision to retain, narrow
-or reject a practice. A successful demo alone does not justify a general result.
+Do not extend AASE's framework or tooling speculatively. Retain, narrow or reject
+practices in response to actual use. The previous synthetic experiment and its
+calibration are preserved on the [archive branch](https://github.com/grove/adaptive-agentic-software-engineering/tree/archive/g1-synthetic-smoke-test);
+no participant trials ran. It is not part of the maintained toolkit and is not
+an adoption prerequisite.
 
 ## Then: revise from evidence
 

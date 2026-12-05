@@ -17,22 +17,48 @@ and a runnable worked example. It does not establish that AASE improves producti
 or software quality. [Validation](research/validation.md) separates the checks
 performed here from the field evidence still needed.
 
-## Start with one real objective
+## Try AASE on your next real change
 
-Choose one change a user needs. Identify its acceptance conditions, the decisions
-already delegated, and the evidence that will establish completion. Keep those
-in the issue, plan or other record your project already uses. Then ask an agent:
+No installation, configuration or repository restructuring is needed. Open
+your project in your usual coding agent. Choose a real issue, feature or fix
+that you can authorize, and paste the following prompt (fill in the brackets):
 
-> Assess this repository for the objective below using AASE. Read its existing
-> instructions and inspect the actual code and checks. Identify the most important
-> constraint on reliable delivery and the smallest justified improvement. Then
-> carry out the authorized objective in runnable increments, obtain the required
-> independent review, and leave the requested result ready for review. Preserve
-> the acceptance conditions and authority boundaries. Record unavailable evidence
-> as unavailable. Objective: [describe the outcome and relevant constraints].
+```text
+Use Adaptive Agentic Software Engineering (AASE) for this objective.
+Reference: https://github.com/grove/adaptive-agentic-software-engineering
+Read methodology/README.md and consult skills/README.md for relevant skills
+from a reviewed AASE revision. Record that revision.
 
-That prompt is a starting point. A project needs runnable checks and appropriate
-permissions to carry out the work; a prompt cannot supply them.
+Objective: [existing issue or desired observable outcome]
+Acceptance: [required behavior and checks, or link to existing criteria]
+Scope and budget: [authorized changes, limits, and where to stop]
+
+Read this project's own instructions and current work. Keep its existing
+conventions, contracts and review requirements. Identify the most important
+obstacle to delivering the objective. Improve the way you work only where
+there is an observed problem and the change is within scope. If the current
+approach is adequate, keep it.
+
+Own the authorized outcome: deliver working increments, adapt when evidence
+challenges the approach, run the applicable checks, and obtain the required
+independent review. Preserve enough state to resume without the old chat.
+Use the existing issue, branch and PR; do not create a parallel process.
+
+Finish at the authorized endpoint (patch, PR, or integration), or record a
+precise blocker. Report actual results, remaining limitations, and whether
+any new practice helped enough to retain. Do not invent verification.
+```
+
+If your agent cannot access the URL, provide a separate read-only checkout of
+a reviewed AASE revision and point it there. No copy of AASE is needed in
+your project. For a read-only diagnosis instead of implementation, use
+[aase-assess](skills/aase-assess/SKILL.md) and ask for the smallest useful
+improvement, without authorizing edits.
+
+The useful result is functioning, verified software or a resolved engineering
+decision—not an AASE installation. Try one objective first. Keep changes to
+working practices only when they help; do not add artifacts just to conform
+to an example. See the [adoption guide](adoption/README.md) for details.
 
 | Your next step | Start here | What you will have |
 | --- | --- | --- |
@@ -43,6 +69,7 @@ permissions to carry out the work; a prompt cannot supply them.
 | See a complete worked example | [Examples](examples/README.md) | An objective, runnable checks, review and adaptation decisions |
 | Reuse a short record | [Templates](templates/README.md) | Optional objective, evidence, decision and recovery formats |
 | Select a practice for a known problem | [Patterns](patterns/README.md) | Conditions, trade-offs and failure modes |
+| Learn from actual engineering | [Rockstream2 field case](research/rockstream2-field-case.md) | Reported adaptation, recovery and a rejected optimization |
 | Test whether a practice helps | [Research protocol](research/README.md) | A comparison that includes failures, cost and uncertainty |
 | Trace the intellectual sources | [Source register](references/README.md) | Primary sources, pinned revisions and extraction decisions |
 
