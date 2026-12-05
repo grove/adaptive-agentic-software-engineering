@@ -96,6 +96,43 @@ budget-exhausted and abandoned runs in the denominator, with their dispositions.
 Explain exclusions and when they were decided. A broad claim based only on the
 successful cases is misleading even when those cases are reproducible.
 
+## Evaluate capability inheritance
+
+**Status: optional research direction, no comparative results.** The
+[Compounding Engineering foundations](https://github.com/grove/compounding-engineering/blob/f33ce3224e99a9c41a0fdfcfc8169e7c1846d02e/foundations.html)
+distinguish retaining an asset, exercising a reliable ability, earning recurring
+returns and making a different capability easier to develop. These are distinct
+claims, not maturity stages. The companion
+[second-capability pilot](https://github.com/grove/engineering-that-compounds/blob/f304b110c662e1721d80a3363013d92f6b29005c/research/second-capability.md)
+offers a concrete comparison and maintenance round. Use the existing protocol
+above for common acceptance, independent evaluation and comparable resources;
+do not create a parallel evidence registry.
+
+For example, after fixing a duplicate event, a team may retain a reproducible
+failure scenario. A later task could require a new recovery check for interrupted
+writes. Reusing the original regression test is a recurring return; reducing
+the effort to build the new recovery verification capability at equivalent
+assurance would support a distinct inheritance claim. This is an illustrative
+hypothesis, not a reported outcome.
+
+Choose the question before running the comparison:
+
+| Question | Observation |
+| --- | --- |
+| Can a new worker recover the outcome? | Reconciled state, remaining obligations, recovery time and help needed after an interruption. |
+| Does reassessment improve the direction? | Material structural problems noticed before prompting, avoided work, false alarms and independently checked outcomes. |
+| Does the practice transfer? | A fresh worker discovers and applies it on a different task without coaching; routine cases do not pay unnecessary overhead. |
+| Does a later capability inherit the investment? | Cost and independent acceptance of developing a distinct, previously undisclosed capability, including adaptation, upkeep and displaced work. |
+
+Test one practice or contrast at a time where possible. Comparing bundled
+methods cannot identify which mechanism caused an improvement. Preserve failed
+runs, equal assurance and the possibility of no difference. A first pilot may
+support only a local continuity or judgment claim; add the second-capability
+round when that question is justified. Count the first investment separately
+from the second benefit and report total cost. Neither a cheaper second task nor
+a successful transfer establishes sustained compounding or wider organizational
+value.
+
 ## Make a bounded decision
 
 Compare the candidate with the baseline on the measures that motivated the change,

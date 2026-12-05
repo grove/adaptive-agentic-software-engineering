@@ -257,6 +257,42 @@ agent, document or meeting. Use specialist work where it contributes expertise o
 independent observation. Describing current BMad as invariably requiring a large
 simulated team would ignore its documented small-change path.
 
+## Related engineering research
+
+These complementary projects were inspected for this refinement, not treated
+as additional independent replications of the original source sample.
+
+### Self-Steering Software Engineering
+
+**Inspected:** [technical essay](https://github.com/grove/self-steering-software-engineering/blob/e1181635d4ccad4baf7db1b9674a9ccdba348926/self-steering-software-engineering.md).
+**Evidence:** proposed three-loop model, reported bounded SQL-engine
+reassessment, and explicit limits on unattended autonomy and learning.
+
+The essay examines the economic case for reassessment, misleading green builds,
+unwritten constraints, inappropriate consolidation and procedural debt.
+[Adaptation and learning](../methodology/adaptation.md) applies those
+considerations to deciding whether to investigate, retain or remove a practice.
+SSE already describes project-native transfer tests; AASE complements it with
+recoverable outcome ownership, adoption and explicit evidence boundaries.
+Neither method proves the other effective.
+
+### Compounding Engineering
+
+**Inspected:** [foundations](https://github.com/grove/compounding-engineering/blob/f33ce3224e99a9c41a0fdfcfc8169e7c1846d02e/foundations.html),
+[investment worksheet](https://github.com/grove/compounding-engineering/blob/f33ce3224e99a9c41a0fdfcfc8169e7c1846d02e/adoption/investment-canvas.html)
+and the companion [second-capability pilot](https://github.com/grove/engineering-that-compounds/blob/f304b110c662e1721d80a3363013d92f6b29005c/research/second-capability.md).
+**Evidence:** conceptual economic distinctions, illustrative investments and
+a proposed comparative study, not measured gains.
+
+A constraint-oriented investment may remove a recurring dependency, and a
+validated capability may enable another capability. AASE applies those ideas
+as optional considerations in the learning loop and
+[research protocol](../research/README.md#evaluate-capability-inheritance).
+AASE's adoption method may help workers exercise the resulting assets without
+special prompting. It does not establish that those assets compound, that a
+local speedup improves shared outcomes, or that an organization achieves a
+particular productivity multiplier.
+
 ## From mechanisms to AASE
 
 | AASE concern | Most direct source connections | Transfer condition |

@@ -18,6 +18,17 @@ An observation can challenge the current strategy without proving that a redesig
 
 First distinguish a known correction from an unresolved structural question. Fix and verify a known defect directly. An incident may require immediate containment before investigation. Repeatedly convening an architecture review for ordinary fixes adds delay without resolving uncertainty.
 
+A passing build is not evidence that a planned component is worth creating.
+Check for existing capabilities and unnecessary work even when the tests pass.
+But do not turn every routine task into a search for alternatives. A quick
+correction from a knowledgeable colleague may cost less than independent agent
+investigations; longer autonomous work and repeated structural misses may
+justify the latter. Similar-looking components can serve different lifecycles,
+failure domains or operational needs. Preserving separation is a legitimate
+result. Some constraints are tacit: keep autonomous changes reversible and
+within known boundaries, and seek the responsible decision owner when a
+consequential trade-off cannot be established by evidence.
+
 ## Investigate without committing to a redesign
 
 Pin the observed baseline, affected contract and remaining outcome. Separate facts from explanations. Give a fresh investigator enough raw evidence to derive an explanation before supplying the author's favored solution when practical. Ask for source locations, counterexamples, assumptions and a bounded comparison.
@@ -67,5 +78,37 @@ Record recovered history as retrospective. Do not present a later explanation as
 Sample ordinary work as well as striking successes. Distinguish technical steering, mechanical restarts, product decisions and permission boundaries. A tool's execution limit is different from an agent deciding to stop, although both can consume human time. Missing intervention data is unknown rather than zero.
 
 For a proposed process improvement, hold outcome scope, risk and acceptance comparable. Use fresh contexts for behavioral evaluations, with a normal task request that does not coach the expected detection or solution. Include a routine case where adaptation is unnecessary and failure cases where evidence or budget is unavailable. Evaluate a distinct case before claiming broad applicability. See the [research protocol](../research/README.md).
+
+### Direct learning at a constraint
+
+Before improving a practice, follow the work from the need to the accepted
+outcome. Identify the current constraint, which may be context, discovery,
+review, integration, access or a scarce decision rather than implementation.
+If implementation is already waiting on assurance, producing more candidates
+may only increase the queue. Compare improving the current activity with
+removing a recurring dependency through an explicit contract, a reliable check,
+a simpler boundary or a standing decision grant. Do not remove an interaction
+that protects a real commitment or required independent assurance. Account for
+work shifted elsewhere, upkeep and the valuable work displaced by the investment.
+
+Learning can be subtractive. When a model or tool improves, replay a small
+representative task with a discretionary rule or procedure removed. Include
+cases that formerly needed it and ordinary cases it may have slowed down.
+If the required outcome and assurance are preserved and the burden falls,
+propose retiring the rule through its owner. Do not disable a governing check
+or change the evaluation standard to justify the experiment.
+
+### Look beyond recurring savings
+
+A retained test, decision or tool is an asset; a capability is something an
+authorized worker can reliably do with such assets under stated constraints.
+An asset can earn recurring returns without making other capabilities easier
+to develop. For a material learning investment, ask what different capability
+could inherit it, what would need adapting, and what previously impractical
+work might then be feasible. A second useful capability may be cheaper to
+develop without repaying the initial investment. Distinguish that observation
+from net payoff or sustained compounding. See
+[evaluating capability inheritance](../research/README.md#evaluate-capability-inheritance).
+A routine fix need not create a new capability or a separate learning record.
 
 The desired improvement is observable: better decisions, less avoidable rework, lower total cost or stronger assurance for useful outcomes. More autonomous activity, longer plans and more agents are not outcomes in themselves. The [source synthesis](../references/README.md) identifies the practices that informed this proposal; their inclusion is a hypothesis about transferability, not proof that they compose into an effective method.

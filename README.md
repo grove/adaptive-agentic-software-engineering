@@ -205,6 +205,18 @@ the choices. These projects have distinct purposes and evolve independently.
 Their authors do not thereby endorse AASE. A documented practice or a reported
 success is not a controlled demonstration of AASE's effectiveness.
 
+### Related engineering research
+
+[Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering)
+examines when autonomous technical judgment earns its cost, including structural
+drift during green builds and the burden of accumulating rules.
+[Compounding Engineering](https://grove.github.io/compounding-engineering/)
+asks how investments in engineering capabilities change the range of worthwhile
+work a team can undertake. AASE supplies a project-native operating and adoption
+method; neither companion is required to use it. See the
+[related research and its limits](references/README.md#related-engineering-research)
+and [evaluate capability inheritance](research/README.md#evaluate-capability-inheritance).
+
 ## Contribute evidence and improvements
 
 Start with a concrete failure, use case or confusing instruction. Propose the
