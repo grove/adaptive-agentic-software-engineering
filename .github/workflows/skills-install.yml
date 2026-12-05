@@ -35,7 +35,7 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22.20.0'
-      - name: Install and verify the five skills
+      - name: Install and verify the six skills
         shell: bash
         run: |
           set -euo pipefail
@@ -47,7 +47,7 @@ jobs:
           git init -q
           # Use the actual PR checkout, not the public default branch.
           npx --yes skills@1.10.1 add "$GITHUB_WORKSPACE" --skill '*' -a codex -y
-          printf '%s\n' aase-assess aase-deliver aase-reassess aase-resume aase-review > expected.txt
+          printf '%s\n' aase-adopt aase-assess aase-deliver aase-reassess aase-resume aase-review > expected.txt
           find .agents/skills -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort > installed.txt
           diff -u expected.txt installed.txt
           while IFS= read -r skill; do
@@ -102,16 +102,21 @@ jobs:
             test -s apm.lock.yaml
           }
 
-          mkdir "$scratch/all-skills" "$scratch/selected-skills"
+          mkdir "$scratch/all-skills" "$scratch/selected-skills" "$scratch/adopt-only"
           cd "$scratch/all-skills"
           git init -q
           apm install "$source" --target codex
-          verify_skills aase-assess aase-deliver aase-reassess aase-resume aase-review
+          verify_skills aase-adopt aase-assess aase-deliver aase-reassess aase-resume aase-review
 
           cd "$scratch/selected-skills"
           git init -q
           apm install "$source" --target codex --skill aase-assess --skill aase-deliver
           verify_skills aase-assess aase-deliver
+
+          cd "$scratch/adopt-only"
+          git init -q
+          apm install "$source" --target codex --skill aase-adopt
+          verify_skills aase-adopt
 
           # Install the optional roles from a separate package at the same SHA.
           roles_source="$APM_SOURCE_REPO/agents#$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
@@ -145,7 +150,7 @@ jobs:
           manifest.write_text(yaml.safe_dump(data, sort_keys=False))
           PY
           apm install --no-frozen --target codex
-          verify_skills aase-assess aase-deliver aase-reassess aase-resume aase-review
+          verify_skills aase-adopt aase-assess aase-deliver aase-reassess aase-resume aase-review
           cmp AGENTS.md "$scratch/original-agents.md"
           cmp .codex/agents/local_reviewer.toml "$scratch/original-reviewer.toml"
 
@@ -155,7 +160,7 @@ jobs:
           apm install "$roles_source" --target claude
           test -s apm.yml
           test -s apm.lock.yaml
-          for skill in aase-assess aase-deliver aase-reassess aase-resume aase-review; do
+          for skill in aase-adopt aase-assess aase-deliver aase-reassess aase-resume aase-review; do
             test ! -e ".claude/skills/$skill/SKILL.md"
             test ! -e ".agents/skills/$skill/SKILL.md"
           done

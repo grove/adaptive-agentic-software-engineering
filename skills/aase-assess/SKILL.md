@@ -5,6 +5,10 @@ description: Assess a software project for reliable autonomous delivery. Use whe
 
 # Assess the engineering system
 
+This skill diagnoses a delivery constraint. For a broader decision about which
+AASE practices or capabilities to adopt, use `aase-adopt` if available, or make
+that decision separately. Diagnosis alone does not commit the project to AASE.
+
 ## Establish the scope
 
 Read the target project's entry instructions and mandatory policies. Recover the

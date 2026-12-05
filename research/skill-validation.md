@@ -318,7 +318,7 @@ the recipe deliberately does not reproduce original Git timestamps.
 This is one synthetic, deliberately seeded task with existing contract tests.
 It behavior-exercises [assessment](../skills/aase-assess/SKILL.md),
 [delivery](../skills/aase-deliver/SKILL.md) and
-[review](../skills/aase-review/SKILL.md). `aase-reassess` and `aase-resume`
+[review](../skills/aase-review/SKILL.md). `aase-reassess`, `aase-resume` and the subsequently introduced `aase-adopt`
 are not behavior-tested here. The same example author
 provided the original implementation and expectations. Fresh contexts reduce
 carried implementation reasoning; they do not prove semantic independence or
