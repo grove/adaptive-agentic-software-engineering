@@ -25,19 +25,46 @@ can fill these responsibilities without installing anything.
 Install [Agent Package Manager](https://github.com/microsoft/apm#get-started).
 From the target project's root, use one reviewed source revision for both
 packages. Replace `REVIEWED_COMMIT` with the full SHA of that revision.
-For Codex:
+
+**If you want APM to manage both skills and roles**, install the skills first
+(for Codex):
 
 ```sh
 apm install 'grove/adaptive-agentic-software-engineering#REVIEWED_COMMIT' --target codex
+```
+
+Then add the following entry to the existing `dependencies.apm` list in your
+project's `apm.yml`, without replacing its existing dependencies or settings:
+
+```yaml
+    - git: https://github.com/grove/adaptive-agentic-software-engineering.git
+      path: agents
+      ref: REVIEWED_COMMIT
+      alias: aase-agents
+```
+
+Run `apm install --target codex`. For Claude Code, choose `--target claude`
+instead on both installs. If APM already manages the skills, add the aliased
+entry to the existing manifest and run the second install only. Use the same
+reviewed revision for both packages.
+
+The alias is required when using the repository-root skill package and its
+agent subpackage together: APM 0.39.4 rejects nested package installation
+directories. The [manifest schema](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/manifest-schema.md)
+describes the object form and `alias` field. Do not add the role dependency a
+second time without the alias.
+
+**If you installed the skills with npx or manually**, install the roles alone:
+
+```sh
 apm install 'grove/adaptive-agentic-software-engineering/agents#REVIEWED_COMMIT' --target codex
 ```
 
-For Claude Code, use `--target claude` on both commands instead. The role
-package is a separate [APM package](apm.yml) with no dependency on the skill
-collection: it neither reinstalls nor updates skills. Install at least
+Use `--target claude` for Claude Code. The role package is a separate
+[APM package](apm.yml) with no dependency on the skill collection; it does not
+request new skills or change their selection. Install at least
 `aase-reassess` and `aase-review` for the corresponding roles; installing all
-five is convenient for an outcome owner. If the skills are already installed,
-use only the second command, choosing the same reviewed revision.
+five is convenient for an outcome owner.
 
 The single source for each role is its Markdown agent definition under
 `.apm/agents/`. APM translates these definitions into the client's format.
