@@ -86,7 +86,14 @@ project. The historical mechanical counts above describe the original run, not
 this later skill inventory.
 
 Static metadata validation does not establish that every client discovers a skill
-or that its permissions are enforced. Installation remains client-specific.
+or that its permissions are enforced. Package-manager smoke tests from earlier
+revisions are historical evidence for those revisions only; official installer
+support has been retired. Current checks assess reference artifacts, not
+client compatibility.
+
+The [case studies](../case-studies/README.md) are separate retrospective
+observations. In particular, pg-trickle was inspected as an existing engineering
+system; no AASE adoption experiment or performance comparison ran there.
 
 ## Evidence still needed
 
