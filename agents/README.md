@@ -1,7 +1,7 @@
 # Optional AASE specialist agents
 
 AASE's [core](../methodology/README.md) is platform-independent. The
-[five skills](../skills/README.md) describe procedures. These four optional
+[six skills](../skills/README.md) describe procedures. These four optional
 agent definitions assign bounded responsibilities and make those procedures
 convenient to invoke in a separate reasoning context.
 
@@ -71,8 +71,7 @@ apm install 'grove/adaptive-agentic-software-engineering/agents#REVIEWED_COMMIT'
 Use `--target claude` for Claude Code. The role package is a separate
 [APM package](apm.yml) with no dependency on the skill collection; it does not
 request new skills or change their selection. Install at least
-`aase-reassess` and `aase-review` for the corresponding roles; installing all
-five is convenient for an outcome owner.
+`aase-reassess` and `aase-review` for the corresponding roles; installing the other skills is optional and depends on the outcome owner's needs.
 
 The single source for each role is its Markdown agent definition under
 `.apm/agents/`. APM translates these definitions into the client's format.
@@ -104,7 +103,7 @@ Do not let two managers control the same files.
 ### If you use npx skills or no package manager
 
 The [skills CLI installation](../skills/README.md#install-with-the-skills-cli)
-installs skills, not native custom agents. Continue to use it for the five
+installs skills, not native custom agents. Continue to use it for selected
 skills if preferred. Use APM only for the optional role package, or read the
 relevant linked agent definitions directly in separate sessions. This combination
 does not give the two managers ownership of the same files.

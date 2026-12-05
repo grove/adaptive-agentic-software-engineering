@@ -1,12 +1,13 @@
 # Reusable AASE skills
 
-These five skills turn the method into short operational procedures. Each
+These six skills turn the method into short operational procedures. Each
 `SKILL.md` is self-contained so it can be used alone or copied into an agent
 client's configured skill discovery directory. Use the target project's actual
 instructions and authority. Reading or installing a skill grants no permissions.
 
 | Skill | Use it for | Expected result |
 | --- | --- | --- |
+| [aase-adopt](aase-adopt/SKILL.md) | Decide how much AASE a project needs | Project-specific adoption decision and one bounded pilot, or no change |
 | [aase-assess](aase-assess/SKILL.md) | Find constraints on reliable delivery | Evidence-backed priorities and one bounded improvement |
 | [aase-deliver](aase-deliver/SKILL.md) | Carry an authorized objective through runnable increments | Verified result or precise blocked state |
 | [aase-review](aase-review/SKILL.md) | Review a change independently | Findings, checked revision, executed checks and limits |
@@ -24,10 +25,19 @@ these skills rather than duplicate their procedures. The skill collection and
 role package are independently installable; installing skills alone does not
 install or require custom agents.
 
+## Choose skills before installing
+
+Read the [adoption guide](../adoption/README.md). Use `aase-adopt` on its own
+to decide what to preserve, adapt, introduce or omit; `aase-assess` is useful
+for deeper diagnosis. The other skills support particular delivery, assurance
+and recovery needs. Use them directly from a reviewed checkout or install a
+selected subset. Installing all six makes them available, not mandatory.
+Existing project processes can fulfill the same needs without an AASE skill.
+
 ## Install with the skills CLI
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
-discovers the five existing skill directories. No AASE-specific npm package or
+discovers the six existing skill directories. No AASE-specific npm package or
 installer is needed. With Node.js 22.20+ and npm, run from your target project's
 root:
 
@@ -41,10 +51,13 @@ Choose the skills and coding agents in the interactive prompts. For example:
 # Discover available skills without installing them
 npx skills@latest add grove/adaptive-agentic-software-engineering --list
 
+# Install only the adoption skill for Codex
+npx skills@latest add grove/adaptive-agentic-software-engineering --skill aase-adopt -a codex
+
 # Install only assessment and delivery for Codex
 npx skills@latest add grove/adaptive-agentic-software-engineering --skill aase-assess --skill aase-deliver -a codex
 
-# Install all five for Claude Code
+# Install all six for Claude Code
 npx skills@latest add grove/adaptive-agentic-software-engineering --skill '*' -a claude-code
 
 # Install in user scope rather than the current project
@@ -68,8 +81,8 @@ the source revision and CLI version; pin the CLI version instead of
 `@latest` for reproducibility. Retain the project lock file where applicable.
 Use the same pinned source to reinstall instead of silently advancing to main.
 
-After installation, ask your agent to use `aase-assess` for a read-only
-assessment or `aase-deliver` for one authorized outcome. For example:
+After installation, use `aase-adopt` for a read-only adoption recommendation,
+`aase-assess` for a focused diagnosis, or `aase-deliver` for one authorized outcome. For example:
 
 > Use aase-deliver to implement the outcome in this issue. Preserve its
 > acceptance conditions, work within the given scope and budget, use the
@@ -105,7 +118,10 @@ From your target project's root, choose the applicable target (or omit
 selects it):
 
 ```sh
-# Install all five skills for Codex
+# Install only the adoption skill for Codex
+apm install grove/adaptive-agentic-software-engineering --skill aase-adopt --target codex
+
+# Install all six skills for Codex
 apm install grove/adaptive-agentic-software-engineering --target codex
 
 # Install only assessment and delivery for Claude Code
@@ -140,13 +156,15 @@ requirements. Avoid letting both manage the same deployed skill files.
 Review existing managed installations and local adaptations before switching.
 APM's dependency records and integrity checks do not establish that a skill
 is safe, grant agent authority or enforce AASE's engineering rules. After
-installation, use the same `aase-assess` or `aase-deliver` requests described
+installation, use the same `aase-adopt`, `aase-assess` or `aase-deliver` requests described
 above.
 
 ## Use directly
 
 Check out a reviewed AASE revision. Supply the agent with the relevant skill and
-the target repository, objective and existing constraints. For example:
+the target repository, objective and existing constraints. For an adoption
+recommendation, use `skills/aase-adopt/SKILL.md` and request one small pilot
+or a reason to keep the baseline unchanged. For focused assessment:
 
 > Read `skills/aase-assess/SKILL.md` in this AASE checkout. Assess the target
 > repository for completing its next authorized feature. Inspect actual code,

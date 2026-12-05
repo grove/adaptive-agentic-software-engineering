@@ -79,6 +79,12 @@ tasks, artifact identities, observed behavior and limits. A bounded exercise can
 show that a particular agent used an instruction successfully under the recorded
 conditions. It cannot isolate the skill's effect without a suitable baseline.
 
+The subsequently introduced [aase-adopt skill](../skills/aase-adopt/SKILL.md)
+is not covered by the recorded behavioral exercise above. It needs fresh-context
+cases with an adequate baseline, a demonstrated delivery constraint, and a new
+project. The historical mechanical counts above describe the original run, not
+this later skill inventory.
+
 Static metadata validation does not establish that every client discovers a skill
 or that its permissions are enforced. Installation remains client-specific.
 

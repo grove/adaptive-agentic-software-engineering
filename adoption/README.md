@@ -4,10 +4,50 @@ AASE is useful when it helps a project deliver a valuable outcome with trustwort
 
 This guide applies the [core methodology](../methodology/README.md). Its steps are recommendations, not additional approval gates. Existing project policies, permissions and the user's authorization govern what an agent may do. The initial methodology is a proposed synthesis; adopting it does not establish a productivity improvement.
 
+## Decide what to adopt
+
+Start with a decision about the project, not a package installation. Read the
+core to understand the principles and its adoption boundary. The
+[aase-adopt skill](../skills/aase-adopt/SKILL.md) can guide the decision without
+installing anything.
+
+Choose whether to use individual practices, explicitly adopt the core for a
+named scope, or leave the current workflow unchanged. Individual practices can
+be useful without a full-core commitment. When adopting the core, map its
+obligations to existing mechanisms and risk policy; record deliberate variations
+and resolve conflicts with the responsible authority. Do not equate installing
+skills with adopting the core.
+
+For the sampled delivery path, decide what to:
+
+| Decision | Meaning |
+| --- | --- |
+| Preserve | Keep existing mechanisms that meet the relevant need. |
+| Adapt | Improve a local mechanism in place, using project conventions. |
+| Introduce | Add the smallest missing practice or optional capability that addresses a demonstrated problem or necessary first-project condition. |
+| Omit or defer | Avoid additions with no demonstrated need, defer uncertain benefits to a later case, and identify any remaining required assurance or blockers. |
+
+These decisions are not a checklist of artifacts to create. Existing issue
+trackers, CI, review rules, instructions and team conventions may already meet
+the need. For an explicit core adoption, omitting a required practice is not the
+same as satisfying its obligation through an alternative mechanism.
+
+Record the decision in the current issue, plan or PR if it needs to survive the
+session. Choose at most one first improvement or a reason to leave the baseline
+unchanged. For a pilot, state the expected benefit, unchanged acceptance and
+assurance, comparison conditions, owner, budget and retain/refine/remove
+criterion. Select the skills, specialist agents or templates only if they help
+that pilot. Adopt no new layout, dependency or approval gate by default.
+
+A request for an adoption recommendation does not itself authorize installation
+or edits. Implement the bounded change when authorized; use the existing
+decision authority for changes outside that scope.
+
 ## Choose an entry path
 
 | Situation | Start here | First useful result |
 | --- | --- | --- |
+| Unsure how much AASE to adopt | [Decide what to adopt](#decide-what-to-adopt) | Preserve/adapt/introduce/omit decisions and one useful pilot, or no change |
 | An existing project has delivery friction | [Assess the current path](#assess-the-current-path) | One observed constraint and a small improvement tied to real work |
 | A new project needs a working foundation | [Start a new project](#start-a-new-project) | A runnable user journey with a clear acceptance check |
 | Work repeatedly stops or loses context | [Make continuation recoverable](#make-continuation-recoverable) | A new session can find current work, evidence and its next action |

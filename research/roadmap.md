@@ -12,7 +12,7 @@ observed needs instead of adding a framework in advance.
 | [Source register and synthesis](../references/README.md) | Traceable extraction from primary sources with claims separated from observations |
 | [Assessment](../assessment/README.md) and [adoption](../adoption/README.md) | A bounded first improvement in an existing or new project |
 | [Patterns](../patterns/README.md) and [templates](../templates/README.md) | Conditional practices and optional short records |
-| [Five skills](../skills/README.md) | Operational instructions for assessment, delivery, review, reassessment and recovery |
+| [Six skills](../skills/README.md) | Operational instructions for adoption, assessment, delivery, review, reassessment and recovery |
 | [Optional specialist agents](../agents/README.md) | Bounded architecture, verification, performance and failure-reproduction assignments |
 | [Worked examples](../examples/README.md) | Observable behavior, adverse controls and realistic decision boundaries |
 | [Repository checks](../tools/README.md) | Affordable checks for navigation, metadata and the executable example |
