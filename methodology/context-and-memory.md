@@ -54,6 +54,18 @@ Link to facts already available through tools. Avoid copying full logs or consta
 
 On resumption, validate the record against reality. Check whether branches moved, work merged, policies changed, checks became stale, or a previous owner remains active. Continue from the reconciled state. A handoff summary is a claim to verify, not a lock or proof that execution stopped. Resolve uncertain overlapping ownership before starting the same mutation.
 
+Use the project's existing authoritative coordination mechanism. Confirm the
+prior owner has stopped or relinquished the assignment, or is enforceably
+excluded from affecting it, then establish the single current owner. Where
+supported, use an atomic claim or transfer with a generation or fencing token
+that the actual mutation and integration paths enforce. An issue assignment,
+comment, timestamp or token that is not enforced is not an exclusive claim.
+Without such a mechanism, resolve conflicts through the authorized coordinator
+or maintainer; do not self-assign contested work. Recheck ownership before
+shared mutations and integration, hold only the affected work while ownership
+is unresolved, and record the blocker and resumption condition. This does not
+require introducing a new lock or lease service.
+
 A simple walk test is useful: give a fresh authorized worker the entry point and a concrete task. Can it find the relevant contract and current state, identify the next action, and state what would count as success without the previous chat? Record the actual failures. Passing once establishes navigability for that case, not universal recoverability.
 
 ## Keep memory useful

@@ -65,7 +65,15 @@ Record evidence states accurately. `Passed` means the named check ran successful
 
 ## Review and integrate the actual change
 
-Give the reviewer the scope, governing contract, actual diff, applicable results and material uncertainties. Ask for an independent assessment. For unresolved design questions, provide raw observations before presenting a preferred solution where practical. The reviewer should identify concrete findings and evidence gaps, and say which checks were actually executed.
+Give the reviewer access to the minimum evidence handoff, in the existing issue or PR:
+
+- Governing acceptance contract, applicable constraints, review scope and budget.
+- Exact candidate head and integration base (or equivalent artifact identities), actual diff and affected behavioral paths.
+- Known risks and unresolved questions, including limitations and relevant failure cases.
+- Executed checks, actual results and evidence locations, with missing, failed or stale evidence distinguished.
+- The contract, reference or independent examples from which expected behavior can be derived; identify where the current oracle may share candidate assumptions.
+
+Link existing records rather than create a form or copy logs. The reviewer derives expectations from the governing contract and raw evidence before relying on the author's explanation or preferred solution, where practical. A handoff is not a verdict: independently inspect the actual path, evidence and gaps, and identify the checks actually executed. If required inputs cannot be recovered, report the missing evidence and do not clear the affected claim.
 
 Review depth follows risk. A small correction may need a focused diff and regression review. Shared invariants, durable formats, permissions, critical dependencies and verification policy need broader scrutiny of their affected boundaries. Do not manufacture independence by relabeling the implementation agent's own conclusions.
 
