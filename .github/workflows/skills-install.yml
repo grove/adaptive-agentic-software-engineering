@@ -53,3 +53,57 @@ jobs:
             cmp "$GITHUB_WORKSPACE/LICENSE" "$GITHUB_WORKSPACE/skills/$skill/LICENSE"
             cmp "$GITHUB_WORKSPACE/LICENSE" ".agents/skills/$skill/LICENSE"
           done < expected.txt
+
+  apm-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CI: 'true'
+      APM_SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+    steps:
+      - name: Check out the exact package revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned APM CLI
+        run: |
+          python3 -m venv "$RUNNER_TEMP/apm-venv"
+          "$RUNNER_TEMP/apm-venv/bin/python" -m pip install 'apm-cli==0.39.4'
+          echo "$RUNNER_TEMP/apm-venv/bin" >> "$GITHUB_PATH"
+      - name: Verify full and selective APM installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          apm --version
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+          export APM_HOME="$scratch/apm-home"
+          # APM 0.39.4 rejects manifestless collections via the local-path validator.
+          # Exercise the documented GitHub collection path at the exact checked-out SHA.
+          source="$APM_SOURCE_REPO#$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          printf 'Testing APM source %s\n' "$source"
+
+          verify_skills() {
+            printf '%s\n' "$@" > "$scratch/expected.txt"
+            find .agents/skills -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort > "$scratch/installed.txt"
+            diff -u "$scratch/expected.txt" "$scratch/installed.txt"
+            while IFS= read -r skill; do
+              cmp "$GITHUB_WORKSPACE/skills/$skill/SKILL.md" ".agents/skills/$skill/SKILL.md"
+              cmp "$GITHUB_WORKSPACE/LICENSE" ".agents/skills/$skill/LICENSE"
+            done < "$scratch/expected.txt"
+            test -s apm.yml
+            test -s apm.lock.yaml
+          }
+
+          mkdir "$scratch/all-skills" "$scratch/selected-skills"
+          cd "$scratch/all-skills"
+          git init -q
+          apm install "$source" --target codex
+          verify_skills aase-assess aase-deliver aase-reassess aase-resume aase-review
+
+          cd "$scratch/selected-skills"
+          git init -q
+          apm install "$source" --target codex --skill aase-assess --skill aase-deliver
+          verify_skills aase-assess aase-deliver

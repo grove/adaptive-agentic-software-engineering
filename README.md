@@ -19,16 +19,25 @@ performed here from the field evidence still needed.
 
 ## Install the skills (optional)
 
-From your software project's root, with Node.js 22.20+ and npm available:
+From your software project's root, choose one installation method.
+
+With Node.js 22.20+ and npm:
 
 ```sh
 npx skills@latest add grove/adaptive-agentic-software-engineering
 ```
 
-Review the source and choose the skills and coding agent you want to use.
-Installation is project-local by default. For a reproducible installation, pin
-a reviewed AASE commit; see the [skills guide](skills/README.md) for selection,
-global installation, updates and direct use without npm.
+Or with [Agent Package Manager (APM)](https://github.com/microsoft/apm):
+
+```sh
+apm install grove/adaptive-agentic-software-engineering
+```
+
+APM records the dependency in the project's manifest and lockfile. Review the
+source, select the intended skills and coding agents, and pin a reviewed AASE
+commit for reproducibility. Use one manager for the same installed skills.
+See the [skills guide](skills/README.md) for selection, explicit client targets,
+global installation, updates and direct use without a package manager.
 
 ## Try AASE on your next real change
 
