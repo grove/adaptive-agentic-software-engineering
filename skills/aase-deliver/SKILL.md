@@ -25,6 +25,16 @@ affected work proceeds, even within the same named capability. Adapt internal
 strategies and allocation within the approved budget without routine approval.
 Stop at a boundary; continue unaffected authorized work.
 
+Account for implementation, parallel investigations, review, CI, failed attempts
+and rework against the same approved outcome budget, including in-flight
+commitments. Use the available effort, elapsed time or cost measures appropriate
+to that budget; do not add unlike units or treat unknown usage as zero. Check
+remaining capacity before delegation and at each material reconciliation.
+Reserve capacity for required assurance; reduce or stop discretionary work
+when its expected benefit no longer justifies its cost. If the remaining
+required work exceeds the budget, record the blocker and seek authorization
+rather than omit assurance or silently increase the limit.
+
 ## Choose the next increment
 
 Select the smallest complete behavior that advances acceptance or resolves a

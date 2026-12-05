@@ -55,6 +55,15 @@ For uncertain architecture, first build a bounded experiment that can reject a r
 
 ## Run the first delivery loop
 
+For a new operating model, start with one small real issue with clear acceptance,
+a known verification path, uncontested ownership and a modest delivery budget.
+Before relying on a new specialist for required independent assurance, use the
+[operational check](../agents/README.md#independence-and-permissions), including
+local and remote write permissions where applicable, or a qualified independent
+fallback. Exercise actual delivery and recovery on the small issue before
+expanding to a multi-component capability. Do not turn adoption into a separate
+synthetic test campaign or require every role on the first task.
+
 Use the owner to select the next coherent increment, implement it, obtain the applicable independent evaluation, and integrate within existing authority. Responsibilities can be shared across people and agents; the reviewer must not claim independence from work they authored.
 
 Choose parallel work only when dependencies and ownership are clear. Separate workspaces reduce file collisions, but they do not resolve semantic conflicts. If review or CI is saturated, finish pending work and remove the bottleneck before increasing concurrent implementation.
