@@ -43,7 +43,8 @@ project's `apm.yml`, without replacing its existing dependencies or settings:
       alias: aase-agents
 ```
 
-Run `apm install --target codex`. For Claude Code, choose `--target claude`
+Run `apm install --no-frozen --target codex` to resolve the new dependency
+and update the lockfile. For Claude Code, choose `--target claude`
 instead on both installs. If APM already manages the skills, add the aliased
 entry to the existing manifest and run the second install only. Use the same
 reviewed revision for both packages.
