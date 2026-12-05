@@ -192,6 +192,20 @@ because a role file exists. If native delegation is unavailable, use a
 separate authorized review session or human reviewer. Missing required
 independent review blocks affected integration, not unrelated work.
 
+Before relying on a newly configured specialist for required independent
+assurance, perform a small operational check in the actual client. Use an
+existing bounded review or an isolated known counterexample, with the contract,
+exact revision and raw evidence but not the expected finding. Inspect actual
+role discovery, separate-context invocation, skill access, effective permissions
+and attributable findings tied to the examined revision. Check shared-work
+integrity and the effective read-only boundary using safe disposable controls
+where authorized; an unchanged checkout alone does not prove enforcement.
+Record the client/version, material configuration, executed actions, observed
+result and limits in the existing PR or issue. Recheck material changes to
+that setup; do not repeat a separate ceremony for every PR. If independence or
+required isolation is not established, use an independently qualified reviewer
+instead. This is a scoped operational check, not a productivity experiment.
+
 ## Adapt to your project
 
 Use the generic roles as they are first. Add project-specific expertise only

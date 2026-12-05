@@ -116,11 +116,11 @@ A process change uses the same authority and independent review rules as other c
 
 ### C1. Preserve authority and commitments
 
-Workers MUST remain within delegated scope, permissions and budgets. The owner MUST preserve accepted product commitments and mandatory constraints while adapting execution. Changes to those commitments MUST use their existing decision authority. Respect user interruption and stop conditions. Continue unaffected authorized work when a local blocker permits it.
+Workers MUST remain within delegated scope, permissions and budgets. The owner MUST preserve accepted product commitments and mandatory constraints while adapting execution. Changes to accepted behavior, failure or recovery semantics, compatibility guarantees, resource limits, required assurance or approved delivery budgets MUST be authorized by the responsible decision owner before proceeding with the affected change, even within the same named capability. Reallocating an existing budget or choosing another internal strategy within the delegated envelope does not by itself require renewed permission. Respect user interruption and stop conditions. Continue unaffected authorized work when a local blocker permits it.
 
 ### C2. Keep state recoverable and ownership clear
 
-The owner MUST maintain a durable pointer to the outcome, remaining obligations, active assignments, blockers and next action. Reuse authoritative issues, PRs and evidence instead of copying their contents. On resumption, workers MUST reconcile those records against actual code, current checks and in-flight work before making overlapping changes. An old claim or expired session alone does not establish that another worker has stopped.
+The owner MUST maintain a durable pointer to the outcome, remaining obligations, active assignments, blockers and next action. Reuse authoritative issues, PRs and evidence instead of copying their contents. On resumption, workers MUST reconcile those records against actual code, current checks and in-flight work before making overlapping changes. An old claim or expired session alone does not establish that another worker has stopped. Before resuming or integrating coupled work, workers MUST confirm a single authoritative owner and establish that any conflicting execution has stopped, relinquished the scope or is enforceably excluded from affecting it. If ownership remains ambiguous, hold the affected mutations and integration until resolved; continue unaffected authorized work. See [ownership recovery](context-and-memory.md#make-recovery-an-engineering-operation).
 
 ### C3. Load sufficient context
 

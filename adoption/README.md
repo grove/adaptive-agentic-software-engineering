@@ -69,7 +69,7 @@ At a material handoff, preserve the objective, current revision, active assignme
 
 Try a fresh-session walkthrough: can an agent determine what is authorized, what is actually complete, who is still working, and what it should do next? The walkthrough may be read-only. It should not silently claim abandoned work or rerun an expensive campaign.
 
-On resumption, reconcile current code, remote work state and active execution before editing. A stale summary or elapsed session does not prove that another owner has stopped. Record any unresolved conflict and continue unaffected authorized work.
+On resumption, follow [ownership recovery](../methodology/context-and-memory.md#make-recovery-an-engineering-operation). Confirm one authoritative owner before overlapping work or integration. Record unresolved conflicts as blockers and continue unaffected authorized work.
 
 ## Adapt when evidence warrants it
 
@@ -87,7 +87,9 @@ invoke only the roles that benefit the task.
 
 ## Evaluate the adoption
 
-For the pilot, record accepted runnable outcomes, total available effort, elapsed time, review and CI waiting, rework, and human interventions. Include incomplete and abandoned work. Missing costs remain unknown. Use the [experiment template](../templates/experiment.md) for a comparison; one successful pilot establishes feasibility in that setting, not a general productivity gain.
+Before the pilot, use a comparable recent task or current workflow as a baseline where available. Record the comparison limits, acceptance, intended benefit and a reason to retain, narrow or reject the new practice in the existing issue. If no credible comparison exists, record that gap; do not invent a baseline or delay useful delivery just to create one.
+
+For the pilot, record accepted runnable outcomes, independent review findings, rework, active human technical steering (separate from legitimate authorization and mechanical resumption), elapsed delivery time including review and CI waiting, and total available agent and infrastructure effort including unsuccessful attempts. Include incomplete and abandoned work. Missing costs remain unknown. Use the [experiment template](../templates/experiment.md) for a material comparison; one successful pilot establishes feasibility in that setting, not a general productivity gain. Preserve acceptance and assurance; simplify or reject extra delegation that adds cost without a useful observed benefit.
 
 Keep the practice if it solves an observed problem at an acceptable cost. Narrow or remove it if it mainly creates extra documents, ceremony or tooling. Expand to another representative change before adopting a larger operating model.
 
