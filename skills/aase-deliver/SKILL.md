@@ -34,9 +34,9 @@ code and dependencies before adding a mechanism.
 
 Use one accountable owner per coupled change. Confirm ownership before shared
 mutations; use aase-resume to reconcile interrupted or contested assignments.
-If exclusive ownership cannot be established, hold the affected work. Delegate independently ready work
-only when it improves the path to the outcome or supplies needed independent
-assurance. Supply the objective, revision, governing context, scope, budget and
+If exclusive ownership cannot be established, hold the affected work. Delegate
+independently ready work only when it improves the path to the outcome or
+supplies needed independent assurance. Supply the objective, revision, governing context, scope, budget and
 expected deliverable. Isolate concurrent edits and reconcile dependencies before
 integration. Check actual client permissions; role labels do not isolate a worker.
 
@@ -51,9 +51,9 @@ Obtain the required review from someone who did not author the change. Give the
 reviewer access to the acceptance contract, exact candidate/base, actual diff,
 affected paths, known risks, executed checks and evidence locations, and the
 basis for an independent expected result. Include missing or stale evidence and
-the review scope and budget; reuse the existing PR, not another form. Use
-aase-review to derive expectations before relying on the author's explanation
-where practical. A fresh context does not make an oracle independent. Do not
+the review scope and budget; reuse the existing PR, not another form. Ask the
+reviewer to use aase-review and derive expectations before relying on the
+author's explanation where practical. A fresh context does not make an oracle independent. Do not
 claim a review that was unavailable or approve on a delegate's behalf.
 
 Record the examined revision, environment, executed commands and outcomes, review
@@ -64,8 +64,8 @@ until it passes or changing expectations to fit the implementation.
 ## Reconcile and continue
 
 Integrate only if authorized, ownership is confirmed and the applicable checks
-and review cover the actual integration revision and current base. If the head or base changes, assess the
-interaction and revalidate affected evidence. Reuse justified unaffected results.
+and review cover the actual integration revision and current base. If the head or
+base changes, assess the interaction and revalidate affected evidence. Reuse justified unaffected results.
 Merge, capability acceptance and release remain separate acts.
 
 After a subtask or PR finishes, reconcile outstanding acceptance and proceed with

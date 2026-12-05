@@ -32,9 +32,9 @@ on behalf of another person.
 Derive required behavior from the contract and relevant external specification,
 not just from what the implementation admits. Where practical, establish those
 expectations before relying on the author's implementation explanation or
-preferred solution. Inspect the actual diff and normal
-caller path. Consider boundaries, failure, cancellation, retry, resource use,
-security and compatibility where relevant. Scope review to material risks.
+preferred solution. Inspect the actual diff and normal caller path. Consider
+boundaries, failure, cancellation, retry, resource use, security and compatibility
+where relevant. Scope review to material risks.
 
 Check whether expected results reuse the production implementation, fixtures
 pretend to be observations, or assertions miss reachable failure paths. Inspect
