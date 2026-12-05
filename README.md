@@ -17,17 +17,31 @@ and a runnable worked example. It does not establish that AASE improves producti
 or software quality. [Validation](research/validation.md) separates the checks
 performed here from the field evidence still needed.
 
+## Install the skills (optional)
+
+From your software project's root, with Node.js 22.20+ and npm available:
+
+```sh
+npx skills@latest add grove/adaptive-agentic-software-engineering
+```
+
+Review the source and choose the skills and coding agent you want to use.
+Installation is project-local by default. For a reproducible installation, pin
+a reviewed AASE commit; see the [skills guide](skills/README.md) for selection,
+global installation, updates and direct use without npm.
+
 ## Try AASE on your next real change
 
-No installation, configuration or repository restructuring is needed. Open
-your project in your usual coding agent. Choose a real issue, feature or fix
-that you can authorize, and paste the following prompt (fill in the brackets):
+No installation or repository restructuring is required. Open your project in
+your usual coding agent. Choose a real issue, feature or fix that you can
+authorize, and paste the following prompt (fill in the brackets):
 
 ```text
 Use Adaptive Agentic Software Engineering (AASE) for this objective.
 Reference: https://github.com/grove/adaptive-agentic-software-engineering
-Read methodology/README.md and consult skills/README.md for relevant skills
-from a reviewed AASE revision. Record that revision.
+Use aase-deliver and other relevant AASE skills if installed.
+Otherwise consult skills/README.md in a reviewed AASE revision.
+Read methodology/README.md when adopting the full core. Record the source revision.
 
 Objective: [existing issue or desired observable outcome]
 Acceptance: [required behavior and checks, or link to existing criteria]
@@ -49,9 +63,10 @@ precise blocker. Report actual results, remaining limitations, and whether
 any new practice helped enough to retain. Do not invent verification.
 ```
 
-If your agent cannot access the URL, provide a separate read-only checkout of
-a reviewed AASE revision and point it there. No copy of AASE is needed in
-your project. For a read-only diagnosis instead of implementation, use
+If your agent needs the methodology or cannot access uninstalled skills at the
+URL, provide a separate read-only checkout of a reviewed AASE revision and
+point it there. The installed skills are self-contained procedures; installing
+them alone does not adopt the full core. For a read-only diagnosis instead of implementation, use
 [aase-assess](skills/aase-assess/SKILL.md) and ask for the smallest useful
 improvement, without authorizing edits.
 
