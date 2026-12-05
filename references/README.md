@@ -293,6 +293,23 @@ special prompting. It does not establish that those assets compound, that a
 local speedup improves shared outcomes, or that an organization achieves a
 particular productivity multiplier.
 
+### Adaptive Value Creation
+
+**Inspected:** [foundational essay](https://github.com/grove/adaptive-value-creation/blob/e0be1849acfa975c087cb1132b1b354e4a39025b/adaptive-value-creation.md) and
+[onboarding walkthrough](https://github.com/grove/adaptive-value-creation/blob/e0be1849acfa975c087cb1132b1b354e4a39025b/how-it-works.md).
+**Evidence:** proposed cross-disciplinary coordination mechanisms and an
+explicitly hypothetical example, not measured organizational results.
+
+AVC distinguishes technical execution from product hypothesis decisions,
+operational exposure and outcome observation. It addresses stale assumptions,
+asynchronous feedback and constraints on credible evaluation. AASE applies
+these distinctions in its [context guide](../methodology/context-and-memory.md#recover-current-intent-not-just-previous-work),
+[verification guide](../methodology/verification.md#distinguish-engineering-evidence-from-value-evidence)
+and [adaptation guide](../methodology/adaptation.md#when-the-outcome-itself-needs-reconsideration).
+These are optional implementations of existing core obligations, not a new
+product-management procedure or mandatory external record. AVC does not
+establish that AASE improves user outcomes.
+
 ## From mechanisms to AASE
 
 | AASE concern | Most direct source connections | Transfer condition |

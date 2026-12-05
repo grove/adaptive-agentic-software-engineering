@@ -68,6 +68,31 @@ require introducing a new lock or lease service.
 
 A simple walk test is useful: give a fresh authorized worker the entry point and a concrete task. Can it find the relevant contract and current state, identify the next action, and state what would count as success without the previous chat? Record the actual failures. Passing once establishes navigability for that case, not universal recoverability.
 
+### Recover current intent, not just previous work
+
+A correctly reconstructed branch and task may still depend on a superseded
+product hypothesis, release condition or decision owned outside engineering.
+For work with consequential external dependencies, link the authoritative
+decision, applicable version and owner in the existing outcome record. The
+record need not duplicate customer research or operational data. Respect the
+source's access controls; a reference is not permission to read its contents.
+
+On resumption and before affected consequential actions, establish that the
+current intent, constraints and authority still apply. If a change invalidates
+an assumption, identify which work and evidence are affected, obtain the
+responsible owner's disposition where required, and reconcile the remaining
+obligations. Hold the dependent work if current authority or acceptance cannot
+be established; continue unrelated authorized work. Do not treat receipt of a
+notification as proof of reconciliation, or an inaccessible source as evidence
+that the decision has not changed.
+
+For a project with repeated stale-intent failures, try a small change to the
+existing route to the decision and test its discovery on ordinary tasks,
+including a resumed task with a changed commitment and one without a change.
+Count unnecessary interruptions as well as avoided rework.
+[Adaptive Value Creation](https://github.com/grove/adaptive-value-creation/blob/e0be1849acfa975c087cb1132b1b354e4a39025b/adaptive-value-creation.md#4-candidate-coordination-mechanisms)
+explores the interfaces between disciplines that make this exchange possible.
+
 ## Keep memory useful
 
 Retain decisions, counterexamples and reusable commands when they affect future work. Archive obsolete plans, eliminate duplicate normative text and repair broken routes as part of the relevant change. Generate inventories when an actual consumer needs them; avoid hand-maintained replicas of a tracker or dependency graph.

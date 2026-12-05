@@ -10,6 +10,28 @@ For example, an import feature might promise that repeating a submitted job crea
 
 For documentation or agent instructions, the observation boundary is often a fresh worker performing a representative task. Checking that a required sentence exists establishes presence, not whether a worker can follow it. Keep mechanical checks and behavioral evaluations distinct.
 
+### Distinguish engineering evidence from value evidence
+
+An accepted engineering outcome can establish that a capability meets its
+contract without establishing that exposing it is safe or that the intended
+user or business outcome improves. A deployment or a favorable product metric
+does not substitute for required implementation and operational assurance.
+
+For product-directed work, connect the engineering evidence to the relevant
+hypothesis and exposure or observation plan when those exist. Agree with the
+responsible owners which instrumentation, integration evidence and operating
+conditions the engineering work must supply. Report its actual revision,
+tested scope, exclusions and remaining obligations. Do not declare an observed
+customer benefit from an unexecuted experiment, a passing test suite or a
+merged PR. Where value evaluation lies outside the engineering assignment,
+return the evidence to its owner rather than inventing an acceptance gate
+or silently assuming the outcome is known.
+
+An internal engineering improvement may have its own meaningful acceptance
+and not need a customer experiment. Use proportionate evidence for the claim
+being made. [Adaptive Value Creation](https://github.com/grove/adaptive-value-creation/blob/e0be1849acfa975c087cb1132b1b354e4a39025b/adaptive-value-creation.md#6-different-evidence-different-learning)
+develops the distinction between engineering, operational and product learning.
+
 ## Derive expected behavior independently
 
 An implementation and its test can agree because they repeat the same mistake. Select an expected result from a governing contract, a small independently reasoned example, a trusted external implementation, or a separate reference algorithm whose relevant assumptions are understood.

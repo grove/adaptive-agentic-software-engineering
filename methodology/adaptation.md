@@ -63,6 +63,31 @@ After the decision, reconcile changed dependencies, assignments and acceptance o
 
 If the outcome remains achievable under existing authority, continue. If it requires a new public commitment, a missing prerequisite, unavailable independent evidence or resources beyond the authorized budget, record the specific blocker and decision required. Keep unrelated authorized work moving. Do not reduce a delivery requirement merely to close the outcome.
 
+### When the outcome itself needs reconsideration
+
+A technical finding may challenge the product hypothesis or another discipline's
+binding decision rather than the current implementation strategy. For example,
+an existing mechanism might satisfy the user's need without the proposed
+feature, or measurement limitations might make the intended product experiment
+uninterpretable. Preserve the authorized commitments while presenting the
+finding, evidence, alternatives, consequences and the decision needed to the
+responsible owner. Ask for reconsideration only where it matters; do not make
+ordinary local choices depend on product approval.
+
+If the owner revises or retires the outcome, reconcile affected scope,
+acceptance, budgets, assignments and evidence with that authorization. An
+authorized decision not to build can be a valuable discovery result without
+being an implementation success. Preserve rejected alternatives and remaining
+uncertainty. Do not assume that the engineering owner acquires authority over
+product hypotheses, operational exposure or business commitments through
+technical competence alone.
+
+The local adaptation loop can continue within its mandate while the
+cross-disciplinary decision is pending. If the limiting capacity is elsewhere,
+reduce or sequence dependent work rather than increase the queue; consider
+independent authorized work. [Adaptive Value Creation](https://github.com/grove/adaptive-value-creation)
+studies these interactions without imposing one common process on each discipline.
+
 ## Learn from the engineering process
 
 Retain material decision traces in existing records:

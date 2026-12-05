@@ -133,6 +133,28 @@ from the second benefit and report total cost. Neither a cheaper second task nor
 a successful transfer establishes sustained compounding or wider organizational
 value.
 
+## Follow an improvement across disciplines
+
+A local engineering comparison may establish better recovery, judgment or
+assurance without demonstrating improved shared outcomes. Where the hypothesis
+concerns an interface, identify the downstream decision owner, the evidence
+they need, and which work depends on it. For example, compare existing practice
+with a discoverable authoritative product decision on an ordinary task, a
+resumed task after a material decision change, and a case in which a decision
+must be escalated. Observe avoided stale work, time to a disposition, unnecessary
+interruptions, required assurance and total effort across affected teams.
+Keep the baseline when the change earns no benefit.
+
+When a wider claim is intended, follow the decision, authorized exposure and
+relevant outcome evidence (including decisions not to build). A local process
+improvement is not a causal explanation for a changed customer measure.
+The [Adaptive Value Creation research propositions](https://github.com/grove/adaptive-value-creation/blob/e0be1849acfa975c087cb1132b1b354e4a39025b/adaptive-value-creation.md#7-testable-propositions)
+provide complementary questions about shared outcomes, coordination constraints
+and capability inheritance across disciplines. Use the same local protocol
+and the appropriate product or operational evaluation; do not require a
+separate organizational study for routine engineering adoption. No combined
+effectiveness result is claimed.
+
 ## Make a bounded decision
 
 Compare the candidate with the baseline on the measures that motivated the change,
