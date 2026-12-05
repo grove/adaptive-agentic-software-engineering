@@ -11,6 +11,7 @@ Its initial release is a proposal with bounded validation, not a productivity cl
 | Change a rule or definition | [Methodology core](methodology/README.md) |
 | Assess or adopt AASE | [Assessment](assessment/README.md), [adoption](adoption/README.md) |
 | Change an agent skill | [Skills guide](skills/README.md), the affected `SKILL.md` |
+| Change an optional specialist role | [Agent guide](agents/README.md), the affected agent definition |
 | Add evidence or evaluate a practice | [Research protocol](research/README.md) |
 | Attribute an external idea | [Source register](references/README.md) |
 | Contribute or validate | [CONTRIBUTING.md](CONTRIBUTING.md) |
