@@ -1,0 +1,71 @@
+# Adaptation and learning
+
+This guide explains the adaptation and learning loops in the [core](README.md#delivery-adaptation-and-learning). Adaptation changes the route to an authorized outcome. Learning changes a working practice after examining its effects. Both preserve the current authority, constraints and acceptance until those are changed through their owners.
+
+## Recognize a material signal
+
+An observation can challenge the current strategy without proving that a redesign is needed.
+
+| Signal | Question worth investigating |
+| --- | --- |
+| Every required combination adds a special case | Is a shared representation or composition rule missing? |
+| Locally passing components fail together | Which interface assumption or integration boundary is wrong? |
+| Work grows with unrelated data | Does the algorithm meet the declared workload and resource contract? |
+| Repeated rewrites or conflicting changes | Are ownership, decomposition or dependency readiness wrong? |
+| Review or CI queues grow while output increases | Should capacity move from implementation to completion and assurance? |
+| A worker repeatedly stops despite ready authorized work | Is continuation state missing, or is execution limited by the client? |
+| The same failure survives new instructions | Is the instruction actionable, discoverable and supported by tools? |
+
+First distinguish a known correction from an unresolved structural question. Fix and verify a known defect directly. An incident may require immediate containment before investigation. Repeatedly convening an architecture review for ordinary fixes adds delay without resolving uncertainty.
+
+## Investigate without committing to a redesign
+
+Pin the observed baseline, affected contract and remaining outcome. Separate facts from explanations. Give a fresh investigator enough raw evidence to derive an explanation before supplying the author's favored solution when practical. Ask for source locations, counterexamples, assumptions and a bounded comparison.
+
+Consider three options: preserve the current mechanism, improve or consolidate it, and introduce a narrower alternative. Include the cost of migration, independent verification, reversibility and future maintenance. Reuse proven work where compatible. A prettier abstraction or successful isolated prototype does not establish a better route to the whole outcome.
+
+Make the decision explicit before experimenting:
+
+| Decision element | Example |
+| --- | --- |
+| Question | Can the existing parser composition express the next two required formats without duplicate validation? |
+| Baseline | Current integrated parser, exact revision and known supported formats. |
+| Comparison | Existing extension versus one shared validation step, under the same behavior contract. |
+| Independent result | Contract-derived accepted and rejected examples, including a further case chosen by a reviewer. |
+| Budget | A finite time or compute allowance that includes implementation and evaluation. |
+| Decision criteria | Retain the change only if required cases compose and error behavior remains correct; otherwise keep the baseline. |
+| Stop condition | Budget reached, required evidence unavailable, or the proposed mechanism introduces an unresolved contract conflict. |
+
+These are illustrative decisions, not universal thresholds. Use a few lines in the owning issue when that is enough. Do not create a parallel governance register.
+
+## Run a discriminating experiment
+
+Choose the smallest runnable experiment that could show the proposal is wrong. Match relevant guarantees and conditions. Preserve independent expectations and applicable adverse cases. Where the claim is generalization, evaluate a required composition that did not shape the initial solution. Where the claim is speed, account for preparation, integration and verification costs as well as the timed operation.
+
+An experiment may yield retain, revise, reject or inconclusive. Inconclusive is a useful boundary on knowledge. It is not permission to continue indefinitely or to present a speculative improvement as accepted. At budget exhaustion, stop the discretionary investigation, retain the safe baseline where possible, and record the next discriminating observation needed. Required acceptance obligations remain binding.
+
+Obtain independent review appropriate to the decision before integration. Updating a skill, checker or policy uses the same change discipline as product code. A proposal cannot authorize itself by modifying the rule that would have rejected it.
+
+## Continue toward the outcome
+
+After the decision, reconcile changed dependencies, assignments and acceptance obligations. Retire failed scratch work, superseded plans and competing mechanisms when safe. Link reusable assets instead of assuming a closed experiment was wasted. Choose the next ready action that advances or de-risks the authorized outcome.
+
+If the outcome remains achievable under existing authority, continue. If it requires a new public commitment, a missing prerequisite, unavailable independent evidence or resources beyond the authorized budget, record the specific blocker and decision required. Keep unrelated authorized work moving. Do not reduce a delivery requirement merely to close the outcome.
+
+## Learn from the engineering process
+
+Retain material decision traces in existing records:
+
+1. **Signal:** what was observed, when, by whom, at which revision, and which explanation was still uncertain.
+2. **Comparison:** baseline, alternatives, independent expectation, budget and decision criteria recorded before the experiment.
+3. **Disposition:** actual evidence, retained or rejected approach, remaining gaps and next action.
+4. **Outcome and cost:** later integrated behavior, total available effort, waiting and rework, including failed attempts.
+5. **Learning:** a transferable lesson or a hypothesis requiring another case; no change is a valid conclusion.
+
+Record recovered history as retrospective. Do not present a later explanation as a prediction made before the result. Keep private reasoning and transcripts out of public records; reproducible actions, inputs, findings and decisions are the useful evidence.
+
+Sample ordinary work as well as striking successes. Distinguish technical steering, mechanical restarts, product decisions and permission boundaries. A tool's execution limit is different from an agent deciding to stop, although both can consume human time. Missing intervention data is unknown rather than zero.
+
+For a proposed process improvement, hold outcome scope, risk and acceptance comparable. Use fresh contexts for behavioral evaluations, with a normal task request that does not coach the expected detection or solution. Include a routine case where adaptation is unnecessary and failure cases where evidence or budget is unavailable. Evaluate a distinct case before claiming broad applicability. See the [research protocol](../research/README.md).
+
+The desired improvement is observable: better decisions, less avoidable rework, lower total cost or stronger assurance for useful outcomes. More autonomous activity, longer plans and more agents are not outcomes in themselves. The [source synthesis](../references/README.md) identifies the practices that informed this proposal; their inclusion is a hypothesis about transferability, not proof that they compose into an effective method.

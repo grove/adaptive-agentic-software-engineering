@@ -1,0 +1,80 @@
+# Verification and independent assurance
+
+This guide operationalizes [core obligations C4–C7](README.md#core-obligations). Assurance is an argument about a particular claim, supported by observations and independent challenge. Choose methods for the failure being investigated and state what those methods leave unresolved.
+
+## Begin with a claim and observation boundary
+
+Translate an acceptance criterion into something an observer can distinguish from failure. Identify the actual caller, behavior and consequences. A component result can support a component claim; a public capability claim also needs the relevant public path.
+
+For example, an import feature might promise that repeating a submitted job creates no duplicate records. A unit test of an identifier helper does not establish that promise. Observe two submissions through the real import boundary and independently inspect the resulting records. If the promise includes recovery, test interruption at the relevant durable boundary and inspect the recovered result. An in-memory test cannot establish a restart guarantee.
+
+For documentation or agent instructions, the observation boundary is often a fresh worker performing a representative task. Checking that a required sentence exists establishes presence, not whether a worker can follow it. Keep mechanical checks and behavioral evaluations distinct.
+
+## Derive expected behavior independently
+
+An implementation and its test can agree because they repeat the same mistake. Select an expected result from a governing contract, a small independently reasoned example, a trusted external implementation, or a separate reference algorithm whose relevant assumptions are understood.
+
+Independence has several dimensions:
+
+| Dimension | Question to ask |
+| --- | --- |
+| Author or reviewer | Did a different investigator examine the actual change? |
+| Reasoning context | Could the investigator derive behavior without being led to the author's preferred explanation? |
+| Expected result | Was the expectation computed without reusing the candidate logic being evaluated? |
+| Observation | Did the checker observe the actual system, rather than a manufactured success record? |
+| Execution | Which revision, environment and path ran, and can another reviewer inspect that evidence? |
+
+A second agent, another model vendor or a fresh session can help challenge reasoning. None alone establishes an independent oracle. A separate reviewer also cannot compensate for a test that observes the wrong path. State which forms of independence were achieved and which were not.
+
+## Choose the lowest effective layer
+
+| Claim or risk | Useful starting evidence | Important limit |
+| --- | --- | --- |
+| Pure transformation | Exact examples and property tests with independent expectations | They do not establish integration or external effects. |
+| Public behavior | Contract cases through the ordinary interface | Happy-path cases do not cover failure and recovery. |
+| State, retry or recovery | Controlled faults, durable reopen, independent state observations | A process restart may not simulate the promised machine or storage failure. |
+| Security or isolation | Boundary-specific negative cases and appropriate expert review | Passing sampled attacks is not a general security proof. |
+| Performance or resource bound | Reproducible workload, matched guarantees, measured resource use | Synthetic workloads or a single run do not establish production percentiles. |
+| Protocol invariant | A model or proof with explicit assumptions and implementation mapping | The result covers the modeled or proved system and assumptions. |
+| Agent instruction quality | A fresh worker on a realistic task, with inspected actions and outcome | A successful prompt is not evidence across tasks, tools or models. |
+
+Combine layers when a claim crosses their boundaries. Keep fast, focused local feedback; select broader pre-integration checks by the affected contract. Expensive exploration can run separately when it is not a prerequisite to the claim being accepted. Use existing commands before adding a new harness.
+
+## Check that verification can detect failure
+
+For critical assertions and changes to test selection, oracles or evidence gates, demonstrate sensitivity to relevant defects. Introduce a controlled violation or supply an invalid observation and confirm that the intended check rejects it. First establish that the unmodified baseline passes.
+
+Examples include omitting a selected test, presenting a stale result, suppressing an expected side effect, or changing a production calculation. Choose a control that exercises the actual claimed boundary. A checker rejecting an obviously false standalone fixture says little about whether it detects a defect in the production path.
+
+Not every low-risk edit needs a new mutation campaign. Preserve useful existing negative controls and add the smallest discriminating control for a concrete assurance gap. Keep controls isolated, and do not merge an intentionally broken production implementation.
+
+## Retain an evidence record
+
+Use the existing PR and linked artifacts. For each material claim retain enough to answer:
+
+- **Identity:** source revision, relevant integration base or parents, artifact or binary identity where it matters.
+- **Conditions:** environment, dependencies, configuration, workload, inputs and randomness or fault schedule as applicable.
+- **Method:** actual command or reproducible procedure, observation boundary and independent expectation.
+- **Result:** observed output and status, including failed attempts and meaningful counterexamples.
+- **Limits:** omitted cases, unsupported profiles, unavailable evidence and assumptions.
+- **Assessment:** who reviewed which claim, examined revision, findings and disposition.
+
+Link authoritative run records instead of duplicating full logs. Preserve a stable minimal record if hosted artifacts will expire and the claim requires longer-lived evidence. Redact secrets and sensitive data; disclose when access restrictions prevent an independent reviewer from inspecting a result.
+
+Record evidence states accurately. `Passed` means the named check ran successfully. `Not applicable` needs a scope reason. `Missing`, `failed`, `canceled`, `stale` and `inconclusive` do not satisfy a required check. A failure of infrastructure is distinct from a product assertion failure. Diagnose and retain both; retry only when the cause and retry policy justify it.
+
+## Review and integrate the actual change
+
+Give the reviewer the scope, governing contract, actual diff, applicable results and material uncertainties. Ask for an independent assessment. For unresolved design questions, provide raw observations before presenting a preferred solution where practical. The reviewer should identify concrete findings and evidence gaps, and say which checks were actually executed.
+
+Review depth follows risk. A small correction may need a focused diff and regression review. Shared invariants, durable formats, permissions, critical dependencies and verification policy need broader scrutiny of their affected boundaries. Do not manufacture independence by relabeling the implementation agent's own conclusions.
+
+At integration, reconcile the current head and base with reviewed and tested content. Concurrent changes can introduce an interaction absent from either branch's test run. Revalidate the changed interaction and obtain required current evidence. Reuse unaffected evidence when its identity and scope remain valid; indiscriminately rerunning every campaign is not the objective.
+
+Inspect the resulting integrated revision and relevant checks. Contain regressions using the existing project policy, allowing unrelated work to continue where isolation is established. Keep integration, capability acceptance and release decisions distinct. A capability is supported only within its declared, authorized envelope.
+
+## Measure assurance without encouraging theater
+
+Track recurring defect classes, time to actionable failure, review delay, escaped failures and missing evidence for advertised claims. Test counts and review-comment counts are activity measures. Their increase does not demonstrate increased confidence.
+
+When evaluating AASE, hold acceptance and assurance comparable across baseline and candidate. A cheaper process that silently omits recovery cases has changed the question. The [research protocol](../research/README.md) governs how AASE proposes to evaluate its own recommendations. The [source register](../references/README.md) distinguishes source prescriptions and reports from locally observed results.
