@@ -2,15 +2,15 @@
 
 AASE's [core](../methodology/README.md) is platform-independent. The
 [six skills](../skills/README.md) describe procedures. These four optional
-agent definitions assign bounded responsibilities and make those procedures
+reference briefs assign bounded responsibilities and make those procedures
 convenient to invoke in a separate reasoning context.
 
 | Role | When to use it | Procedure |
 | --- | --- | --- |
-| [aase-architect](.apm/agents/aase-architect.agent.md) | A material structural problem, repeated special cases, failed composition or a costly strategy needs independent challenge | [aase-reassess](../skills/aase-reassess/SKILL.md) |
-| [aase-verifier](.apm/agents/aase-verifier.agent.md) | A change, correctness claim or acceptance decision needs independent evidence and review | [aase-review](../skills/aase-review/SKILL.md) |
-| [aase-performance](.apm/agents/aase-performance.agent.md) | A performance or resource claim needs a reproducible measurement, baseline or bounded comparison | [aase-reassess](../skills/aase-reassess/SKILL.md), [aase-review](../skills/aase-review/SKILL.md) |
-| [aase-reproducer](.apm/agents/aase-reproducer.agent.md) | A reported or intermittent failure needs a minimal real-path reproduction or regression | [aase-review](../skills/aase-review/SKILL.md) |
+| [aase-architect](aase-architect.agent.md) | A material structural problem, repeated special cases, failed composition or a costly strategy needs independent challenge | [aase-reassess](../skills/aase-reassess/SKILL.md) |
+| [aase-verifier](aase-verifier.agent.md) | A change, correctness claim or acceptance decision needs independent evidence and review | [aase-review](../skills/aase-review/SKILL.md) |
+| [aase-performance](aase-performance.agent.md) | A performance or resource claim needs a reproducible measurement, baseline or bounded comparison | [aase-reassess](../skills/aase-reassess/SKILL.md), [aase-review](../skills/aase-review/SKILL.md) |
+| [aase-reproducer](aase-reproducer.agent.md) | A reported or intermittent failure needs a minimal real-path reproduction or regression | [aase-review](../skills/aase-review/SKILL.md) |
 
 The primary coding agent remains the outcome owner. It implements directly or
 delegates ready work, evaluates the returned findings and continues within its
@@ -22,103 +22,23 @@ when the assignment benefits from its focus or independence. A routine known
 fix with an adequate regression needs neither a new reproducer nor an architect;
 a non-performance change with no material resource risk needs no benchmark
 campaign. An ordinary qualified reviewer can cover overlapping concerns. Humans
-or other qualified agents can fill these responsibilities without installing
-anything. Installing all four roles does not require invoking all four.
+or other qualified agents can fill these responsibilities directly. There is
+no required roster of roles.
 
-## Install
+## Use the briefs directly
 
-### APM: skills and optional agents
+The four role briefs are plain Markdown with name and description metadata.
+Give a qualified human or agent the relevant reviewed brief, procedure,
+project contract and assignment. Native custom-agent configuration is optional.
+If the project already has an equivalent reviewer or investigator, reuse it.
 
-Install [Agent Package Manager](https://github.com/microsoft/apm#get-started).
-From the target project's root, use one reviewed source revision for both
-packages. Replace `REVIEWED_COMMIT` with the full SHA of that revision.
-
-**If you want APM to manage both skills and roles**, install the skills first
-(for Codex):
-
-```sh
-apm install 'grove/adaptive-agentic-software-engineering#REVIEWED_COMMIT' --target codex
-```
-
-Then add the following entry to the existing `dependencies.apm` list in your
-project's `apm.yml`, without replacing its existing dependencies or settings:
-
-```yaml
-    - git: https://github.com/grove/adaptive-agentic-software-engineering.git
-      path: agents
-      ref: REVIEWED_COMMIT
-      alias: aase-agents
-```
-
-Run `apm install --no-frozen --target codex` to resolve the new dependency
-and update the lockfile. For Claude Code, choose `--target claude`
-instead on both installs. If APM already manages the skills, add the aliased
-entry to the existing manifest and run the second install only. Use the same
-reviewed revision for both packages.
-
-The alias is required when using the repository-root skill package and its
-agent subpackage together: APM 0.39.4 rejects nested package installation
-directories. The [manifest schema](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/manifest-schema.md)
-describes the object form and `alias` field. Do not add the role dependency a
-second time without the alias.
-
-**If you installed the skills with npx or manually**, install the roles alone:
-
-```sh
-apm install 'grove/adaptive-agentic-software-engineering/agents#REVIEWED_COMMIT' --target codex
-```
-
-Use `--target claude` for Claude Code. The role package is a separate
-[APM package](apm.yml) with no dependency on the skill collection; it does not
-request new skills or change their selection. Install at least
-`aase-reassess` and `aase-review` for the corresponding roles; installing the other skills is optional and depends on the outcome owner's needs.
-
-The single source for each role is its Markdown agent definition under
-`.apm/agents/`. APM translates these definitions into the client's format.
-For the two targets exercised by this repository's installation checks:
-
-| Client | Skill location | Agent definitions |
-| --- | --- | --- |
-| Codex | `.agents/skills/` | `.codex/agents/<role>.toml` |
-| Claude Code | `.claude/skills/` | `.claude/agents/<role>.md` |
-
-The package deploys all four definitions, using the role names in the table
-above. With manual installation, select only the role files you need.
-
-See APM's [target matrix](https://github.com/microsoft/apm/blob/v0.39.4/docs/src/content/docs/reference/targets-matrix.md)
-for other targets. A supported skill target does not necessarily support
-agent definitions. Only the two outputs above are checked here; actual
-client loading and invocation must be checked in your environment.
-
-Review generated files and the manifest/lockfile diff. Preserve existing
-local agents and configuration; do not overwrite a customized role with the
-same name. Commit the reviewed manifest and lockfile in a shared APM-managed
-project and use the existing frozen install procedure for teammates. Pin the
-APM version when reproducibility matters (the smoke checks use 0.39.4).
-To update, change the package ref in the manifest and review the resulting
-lockfile and deployed changes; keep role and skill revisions compatible.
-Remove just the optional role dependency through APM when no longer useful.
-Do not let two managers control the same files.
-
-### If you use npx skills or no package manager
-
-The [skills CLI installation](../skills/README.md#install-with-the-skills-cli)
-installs skills, not native custom agents. Continue to use it for selected
-skills if preferred. Use APM only for the optional role package, or read the
-relevant linked agent definitions directly in separate sessions. This combination
-does not give the two managers ownership of the same files.
-
-No APM or separate role package is required to apply the methodology. If
-you prefer manual native configuration, obtain the relevant Markdown definitions
-from a reviewed checkout. For [Codex custom agents](https://developers.openai.com/codex/subagents),
-create one project-local TOML file per role in `.codex/agents/` using its
-frontmatter name and description as string fields and its Markdown body as
-the multiline `developer_instructions` string. For
-[Claude Code subagents](https://code.claude.com/docs/en/sub-agents), copy the
-Markdown definitions to the respective `.claude/agents/<name>.md` files.
-Review the effective client settings. Preserve the [Apache 2.0 license](LICENSE)
-and applicable notices when redistributing these definitions; record the
-source revision. Do not install over existing agents of the same name.
+For recurring assignments, adapt the brief into a project-owned role using the
+client's documented configuration. Check its actual discovery, invocation,
+context separation and permissions. The reference itself supplies no
+isolation or authority. Preserve applicable license and attribution notices
+and the source revision. See the
+[distribution transition](../adoption/README.md#distribution-transition) for
+users of the earlier package-manager integrations.
 
 ## Use the specialists on real work
 
@@ -180,8 +100,8 @@ reviewer sufficient governing context, raw evidence and actual code. A
 separate context reduces inherited assumptions; it is not by itself an
 independent oracle or proof of review quality.
 
-Check that the client actually discovers and invokes the named role, that
-its underlying skill is accessible, and that it returns attributable findings.
+Check that the client actually invokes the assigned reviewer or role, that
+the relevant procedure is accessible, and that it returns attributable findings.
 Use enforced read-only access to shared work where possible, with authorized
 isolated scratch for reproductions. In Codex, custom agents inherit parent
 permissions; role prose does not enforce a separate sandbox. None of the
@@ -207,29 +127,25 @@ instead. This is a scoped operational check, not a productivity experiment.
 
 ## Adapt to your project
 
-Use the generic roles as they are first. Add project-specific expertise only
-when it helps actual decisions. For example, a database verifier may need
+Use the existing project roles first, or consult a reference brief for a
+bounded assignment. Add project-specific expertise only when it helps actual decisions. For example, a database verifier may need
 transaction, recovery and differential-query expertise; a frontend verifier
 may need accessibility, rendering and browser behavior. Point the specialist
 at the project's governing contracts and checks rather than duplicating
 them in the role.
 
-If you need a customized role, create a separately named project-owned
-definition using the generic brief as a starting point. Keep the installed
-base package managed by its owner or remove it if redundant. Preserve
+If you need a customized role, use the brief as a starting point for a
+project-owned definition. Refer to the project's own procedures and governing
+contracts rather than requiring access to AASE during normal work. Preserve
 applicable attribution/license notices and record the source revision.
-Use the same underlying AASE skill rather than copying its procedure into
-the role. Preserve authority boundaries and independent evidence. Do not
-add permanent roles or require all specialists for every change.
+Preserve authority boundaries and independent evidence. Do not add permanent
+roles or require all specialists for every change.
 
 ## Validation and limits
 
-The [installation workflow](../.github/workflows/skills-install.yml) exercises
-the optional agent package alongside the existing skill distribution paths.
-It checks deployed role identities and instructions, and that installing
-the roles does not replace the existing skills or project instructions.
-Consult the exact revision's CI results for observed outcomes. Installation
-and parsing are not evidence of independent agent behavior. Try one real
-authorized investigation or review, inspect the actual separate-context
-findings and their effect on delivery, and retain the roles only if useful.
-There is no automatic scheduling, review approval or merge authority.
+These are reference briefs, not native agent configurations or guarantees of
+client isolation. Try one real authorized investigation or review, inspect the
+actual separate-context findings and their effect on delivery, and retain
+the role only if useful. An independent human or other qualified reviewer is
+a valid alternative. There is no automatic scheduling, review approval or
+merge authority. See the [validation record](../research/validation.md).

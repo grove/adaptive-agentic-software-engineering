@@ -6,8 +6,10 @@ description: Decide how to adopt Adaptive Agentic Software Engineering in a new 
 # Adopt AASE selectively
 
 The goal is more reliable delivery of useful software, not an AASE installation.
-Use existing project mechanisms wherever they are adequate. This skill is
-self-contained; other AASE skills, tools and templates are optional.
+Use AASE as reviewed reference material, not a target-project dependency.
+Record the consulted revision. Use existing project mechanisms wherever they
+are adequate. This skill is self-contained; other reference procedures, tools
+and templates are optional.
 
 ## Establish authority and the adoption question
 
@@ -69,8 +71,9 @@ For the chosen scope, classify concrete practices and existing mechanisms:
 Do not omit a mandatory assurance or adopted core obligation and claim that it
 is fulfilled. An alternative local mechanism may fulfill the same obligation.
 Use project-native issues, tests, CI and review before introducing parallel
-records or tooling. Select only useful skills or roles; manual use, on-demand
-loading and no installation are all valid options.
+records or tooling. Consult only useful reference skills or roles. Prefer
+project-owned procedures with actual local commands, contracts and records;
+ordinary development should not need access to AASE.
 
 ## Propose one useful pilot
 
@@ -97,7 +100,10 @@ and one pilot or a reason to retain the baseline. Name any optional capabilities
 to use and why, and any necessary authority or evidence still missing.
 
 Reuse the existing work item or discussion; do not create a separate adoption
-registry or require an AASE directory structure. If the pilot is authorized,
+registry or require an AASE directory structure. For a durable improvement,
+update the project's own instructions, tests or tooling rather than introducing
+an upstream-managed dependency. Preserve applicable license notices and
+record the source revision when adapting reference material. If the pilot is authorized,
 carry it through the project's normal delivery and review path and reconcile
 the result. Otherwise stop with the recommendation. Keep an improvement only
 when its benefit warrants its ongoing cost.

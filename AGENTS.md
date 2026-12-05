@@ -1,6 +1,6 @@
 # Working on AASE
 
-AASE is a methodology and adoption toolkit for adaptive agentic software engineering.
+AASE is a reference methodology for adapting project-owned agentic engineering environments.
 Its initial release is a proposal with bounded validation, not a productivity claim.
 
 ## Find the owner
@@ -12,7 +12,7 @@ Its initial release is a proposal with bounded validation, not a productivity cl
 | Assess or adopt AASE | [Assessment](assessment/README.md), [adoption](adoption/README.md) |
 | Change an agent skill | [Skills guide](skills/README.md), the affected `SKILL.md` |
 | Change an optional specialist role | [Agent guide](agents/README.md), the affected agent definition |
-| Add evidence or evaluate a practice | [Research protocol](research/README.md) |
+| Add evidence or evaluate a practice | [Research protocol](research/README.md), [case studies](case-studies/README.md) |
 | Attribute an external idea | [Source register](references/README.md) |
 | Contribute or validate | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

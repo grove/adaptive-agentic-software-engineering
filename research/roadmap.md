@@ -4,7 +4,7 @@ The immediate deliverable is a usable **v0.1 proposal**. It can support a real
 pilot while making its evidence limits explicit. Future work should answer
 observed needs instead of adding a framework in advance.
 
-## The v0.1 package
+## The v0.1 reference
 
 | Component | Purpose |
 | --- | --- |
@@ -13,7 +13,8 @@ observed needs instead of adding a framework in advance.
 | [Assessment](../assessment/README.md) and [adoption](../adoption/README.md) | A bounded first improvement in an existing or new project |
 | [Patterns](../patterns/README.md) and [templates](../templates/README.md) | Conditional practices and optional short records |
 | [Six skills](../skills/README.md) | Operational instructions for adoption, assessment, delivery, review, reassessment and recovery |
-| [Optional specialist agents](../agents/README.md) | Bounded architecture, verification, performance and failure-reproduction assignments |
+| [Specialist briefs](../agents/README.md) | Bounded architecture, verification, performance and failure-reproduction assignments |
+| [Case studies](../case-studies/README.md) | Project-native mechanisms and reported adaptive decisions |
 | [Worked examples](../examples/README.md) | Observable behavior, adverse controls and realistic decision boundaries |
 | [Repository checks](../tools/README.md) | Affordable checks for navigation, metadata and the executable example |
 | [Evaluation protocol](README.md) and [validation record](validation.md) | Honest local evidence and a route to field evaluation |
@@ -27,6 +28,10 @@ Start with the [Rockstream2 field case](rockstream2-field-case.md), which descri
 reported adaptive decisions, recovery and a rejected optimization in a source
 project. This is retrospective evidence about the underlying practices, not a
 new AASE adoption trial or a causal claim about AASE.
+
+The [pg-trickle case study](../case-studies/pg-trickle.md) examines existing
+project-native engineering mechanisms. Neither case establishes a causal AASE
+benefit. Prioritize agent-driven project adaptation over installer maintenance.
 
 The next useful observation is one real authorized objective in a project
 without an established agent operating model. Use the [quick start](../README.md#try-aase-on-your-next-real-change)

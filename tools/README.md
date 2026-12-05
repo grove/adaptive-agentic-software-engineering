@@ -12,10 +12,8 @@ Any reported error, failed test or suite discovering zero tests produces a nonze
 exit status. It uses the standard library, no network requests, no credentials and
 no package installation.
 The same command is used by the [CI workflow](../.github/workflows/check.yml).
-A separate [skills installation workflow](../.github/workflows/skills-install.yml)
-uses pinned third-party CLI versions (skills and APM) with network access
-to check installation into disposable projects. It is not part of the offline
-checker; see the [skills guide](../skills/README.md) for scope and limitations.
+This checks reference artifacts, not third-party package-manager compatibility
+or agent runtime behavior; see the [skills guide](../skills/README.md) for limits.
 
 ## What is inspected
 

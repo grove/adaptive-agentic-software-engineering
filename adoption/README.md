@@ -4,12 +4,79 @@ AASE is useful when it helps a project deliver a valuable outcome with trustwort
 
 This guide applies the [core methodology](../methodology/README.md). Its steps are recommendations, not additional approval gates. Existing project policies, permissions and the user's authorization govern what an agent may do. The initial methodology is a proposed synthesis; adopting it does not establish a productivity improvement.
 
+## Start with a coding agent
+
+Use a reviewed AASE revision as external reference material. If remote access
+is unavailable, keep a separate checkout outside the target repository. One
+possible way to prepare that reference is to clone it into a sibling directory
+and check out an already reviewed full commit SHA:
+
+```sh
+git clone https://github.com/grove/adaptive-agentic-software-engineering.git ../aase-reference
+git -C ../aase-reference checkout --detach REVIEWED_COMMIT
+```
+
+Replace `REVIEWED_COMMIT` with the actual reviewed SHA. The agent should read,
+not modify, that checkout. Use the project's normal workspace and permissions;
+the reference checkout is not a submodule, project dependency or grant of
+authority. If the agent can read the reviewed source remotely, skip the clone.
+
+### Prompt 1 - assess and adapt
+
+Paste the following into the coding agent opened in your target project.
+If using a local reference, supply its path as well.
+
+```text
+Study Adaptive Agentic Software Engineering (AASE):
+https://github.com/grove/adaptive-agentic-software-engineering
+
+Use a reviewed revision as a read-only reference, not a dependency.
+Read methodology/README.md, adoption/README.md and
+skills/aase-adopt/SKILL.md. Record the AASE revision consulted.
+
+Assess this project's current engineering environment using one representative
+real change (or its first intended user journey if it is new). Read its
+governing instructions, contracts, work records and relevant checks.
+Identify observed constraints and unknowns. Preserve what already works.
+
+Decide what to preserve, adapt, introduce or omit. Prefer project-owned
+instructions, skills, workflows, tests, tools and documentation, adapted to
+the project's domain and risks. Do not copy the AASE repository or impose a
+new process. Preserve existing authority and required assurance.
+
+Recommend one bounded improvement or explain why no change is justified.
+State its expected benefit, cost, verification, owner, budget and criteria
+for retaining, refining or removing it. Keep this assessment read-only.
+```
+
+Read the assessment before delegating changes outside existing authority.
+Where a pilot is already authorized, it may proceed without another approval.
+
+### Prompt 2 - implement the agreed pilot
+
+```text
+Implement the agreed improvement from the AASE assessment within the
+authorized scope and budget. Reuse the project's existing instructions,
+issue, branch, tests and review process. Keep the resulting capabilities
+project-owned and usable without access to AASE. Preserve acceptance,
+authority and required assurance.
+
+Exercise the change on the agreed real task, using comparable evidence
+where possible. Report actual results, costs, failed attempts and limits.
+Recommend whether to retain, refine or remove the practice. Leave a
+reviewable change; do not commit, publish, merge or deploy unless authorized.
+```
+
+The expected output is a project-native improvement and evidence, not a copy
+of the reference. The project's issue or PR should identify the consulted AASE
+revision, what changed, why it helps, what was checked and what remains unknown.
+
 ## Decide what to adopt
 
 Start with a decision about the project, not a package installation. Read the
 core to understand the principles and its adoption boundary. The
-[aase-adopt skill](../skills/aase-adopt/SKILL.md) can guide the decision without
-installing anything.
+[aase-adopt reference procedure](../skills/aase-adopt/SKILL.md) guides this
+decision directly; no skill discovery is needed.
 
 Choose whether to use individual practices, explicitly adopt the core for a
 named scope, or leave the current workflow unchanged. Individual practices can
@@ -36,12 +103,58 @@ Record the decision in the current issue, plan or PR if it needs to survive the
 session. Choose at most one first improvement or a reason to leave the baseline
 unchanged. For a pilot, state the expected benefit, unchanged acceptance and
 assurance, comparison conditions, owner, budget and retain/refine/remove
-criterion. Select the skills, specialist agents or templates only if they help
-that pilot. Adopt no new layout, dependency or approval gate by default.
+criterion. Consult the reference skills, specialist briefs or templates only
+if they help that pilot. Adopt no new layout, dependency or approval gate by
+default.
 
 A request for an adoption recommendation does not itself authorize installation
 or edits. Implement the bounded change when authorized; use the existing
 decision authority for changes outside that scope.
+
+## Make the improvements project-owned
+
+The concrete result depends on the observed constraint. These examples are
+candidate interventions, not required artifacts:
+
+| Observed difficulty | Native change to consider | Evidence of usefulness |
+| --- | --- | --- |
+| Fresh workers miss a domain contract | Add a precise route from the existing agent instructions to its canonical source | A fresh worker locates and correctly applies it |
+| A green test suite misses a behavior | Add a real-path regression and an independent expectation to the existing suite | A known defective candidate fails for the intended reason |
+| A milestone is repeatedly left half-finished | Improve the existing roadmap procedure and owning work record | A fresh session can reconcile remaining work without duplication |
+| Architecture investigations converge too early | Adapt an existing review procedure or use a bounded specialist assignment | A discriminating comparison addresses the actual uncertainty |
+| An expensive check delays routine feedback | Improve a local test recipe while preserving required qualification | Comparable acceptance with lower total feedback cost |
+
+Keep durable instructions, tests and tools versioned with the product. A local
+skill is useful when a recurring procedure needs more detail than the entry
+instructions; it may be informed by a reference skill, but should use the
+project's actual contracts, commands, records and permissions. Preserve the
+license and applicable notices when copying or adapting reference material.
+Avoid a separate AASE directory or an upstream-managed file when the existing
+mechanism is sufficient.
+
+For a concrete mature-project example, see the
+[pg-trickle case study](../case-studies/pg-trickle.md). Its existing mechanisms
+illustrate how the principles can be realized without an AASE dependency.
+
+## Evolve without a recurring AASE dependency
+
+Once the pilot is complete, normal work should be able to continue from the
+project's own instructions, tools and issue records. AASE is a reference to
+consult again when a real constraint calls for reassessment, not a required
+startup read. Retain or remove practices using observed outcomes.
+
+When repeated friction suggests an engineering-environment change, investigate
+it through the same bounded delivery and learning loops as product changes.
+Use the project's existing review and authority rules. Do not let an agent
+unilaterally weaken the checks that judge its own work.
+
+An optional follow-up prompt, when the project has a concrete recurring problem:
+
+> Inspect the recurring delivery difficulty using actual work records. Identify
+> whether it arises from context, architecture, tools, checks or coordination.
+> Compare keeping the current mechanism with one small local improvement.
+> Preserve the acceptance and assurance contract, and evaluate the improvement
+> on the next applicable real task within the authorized budget.
 
 ## Choose an entry path
 
@@ -143,3 +256,25 @@ For the pilot, record accepted runnable outcomes, independent review findings, r
 Keep the practice if it solves an observed problem at an acceptable cost. Narrow or remove it if it mainly creates extra documents, ceremony or tooling. Expand to another representative change before adopting a larger operating model.
 
 The [skills](../skills/README.md) and [templates](../templates/README.md) are optional helpers for this process. Use them where they improve an actual decision, then measure whether that improvement survives ordinary work.
+
+## Distribution transition
+
+AASE no longer maintains package-manager integration or installer compatibility
+tests for the skills CLI (npx skills) or Agent Package Manager (APM). The
+reference procedures remain in the Agent Skills format; discovery by a
+third-party tool may still be possible, but is not a supported distribution
+contract. Specialist briefs now live directly under `agents/`.
+
+Existing users can continue to consult their reviewed pinned revision; the
+[previous distribution documentation](https://github.com/grove/adaptive-agentic-software-engineering/tree/7d92e2e479cce09c30128ad98999dcb876ea2403)
+remains in Git history. Before migrating, inspect managed files, manifests,
+lockfiles and local changes. Identify what is useful and either retain it as
+project-owned instructions or replace it with a simpler native mechanism.
+Preserve applicable license notices and record source revisions.
+
+Use the existing manager's documented removal procedure for just the AASE
+dependency or selected installed files, after protecting local adaptations.
+Keep unrelated dependencies, configuration and skills. Review the resulting
+diff, verify that normal project work still functions, and remove stale
+references only where they are no longer needed. No automatic migration or
+forced uninstall is supplied.
