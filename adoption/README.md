@@ -1,0 +1,86 @@
+# Adopt AASE through one useful change
+
+AASE is useful when it helps a project deliver a valuable outcome with trustworthy evidence and less avoidable coordination. Start with a bounded piece of real work. Use that work to discover which practices the project needs.
+
+This guide applies the [core methodology](../methodology/README.md). Its steps are recommendations, not additional approval gates. Existing project policies, permissions and the user's authorization govern what an agent may do. The initial methodology is a proposed synthesis; adopting it does not establish a productivity improvement.
+
+## Choose an entry path
+
+| Situation | Start here | First useful result |
+| --- | --- | --- |
+| An existing project has delivery friction | [Assess the current path](#assess-the-current-path) | One observed constraint and a small improvement tied to real work |
+| A new project needs a working foundation | [Start a new project](#start-a-new-project) | A runnable user journey with a clear acceptance check |
+| Work repeatedly stops or loses context | [Make continuation recoverable](#make-continuation-recoverable) | A new session can find current work, evidence and its next action |
+| A current approach is failing structurally | [Adapt when evidence warrants it](#adapt-when-evidence-warrants-it) | A bounded comparison and a decision about the implementation strategy |
+
+Read the core once to understand the operating model. Load detailed guidance only for the current question. Target repositories may require additional reading; a context budget does not waive those requirements.
+
+## Assess the current path
+
+For an existing project, follow one recently completed or currently blocked change from request through implementation, review, integration and use. Inspect its governing instructions, relevant code, actual commands and retained results. A large repository inventory is rarely the best first step.
+
+Use the [assessment guide](../assessment/README.md) to distinguish observed problems from missing information. Check where time, ambiguity or defects accumulated. Examples include an undocumented test prerequisite, conflicting ownership, a check that did not exercise the public path, or uncertainty about whether a previous run is still active.
+
+Keep useful existing conventions. Identify which document owns each contract and which issue or PR owns current work. Preserve repository layout and entry files unless a demonstrated navigation problem justifies changing them. Linking to a canonical rule often solves more than adding another instruction file.
+
+A suitable first request to an agent is:
+
+> Assess this repository for reliable autonomous delivery using AASE. Inspect one representative change and the current development path. Report observed constraints, missing evidence, and at most three prioritized improvements. Propose the smallest useful improvement, with its cost, verification and rollback. Keep this assessment read-only.
+
+An assessment is a diagnosis. It does not authorize every improvement it identifies. Implement changes already within the user's scope; ask only where a material decision falls outside it.
+
+## Authorize one outcome
+
+Choose a result a user or maintainer can recognize. “A user can export the filtered report as CSV, including an empty report” is easier to verify than “build the export subsystem.” Include relevant constraints such as permissions, supported encodings and maximum data size.
+
+Record the following in the existing issue or plan, or use the [objective template](../templates/objective.md):
+
+- The useful outcome, its boundaries and acceptance examples.
+- The contracts that remain binding and the evidence needed for acceptance.
+- The accountable delivery owner and how independent evaluation will be obtained.
+- Authorized actions, budget and genuine stop or escalation conditions.
+- The next runnable increment and current dependencies.
+
+Separate implementation authority from decisions about public guarantees, production operations and release. If routine implementation or integration is already authorized, preserve that delegation. AASE does not require repeated human permission for each task or PR.
+
+## Start a new project
+
+Establish the smallest development environment that can demonstrate one user journey. Give an agent a reliable way to locate the goal, run the project, exercise the relevant behavior and interpret failure. Document actual prerequisites and commands after checking them.
+
+Begin with a short entry guide that routes to existing contracts, work and validation. Add a design decision only when a consequential choice needs to survive the session. Create folders when there is content or a real consumer for them; copying the whole AASE repository into a product is unnecessary.
+
+Deliver through the normal entry point early. For an API, exercise the request and externally observable response. For a CLI, run the command with a representative input. For a UI, inspect the user interaction. Keep an independent expected result where correctness requires it. Internal unit tests support this evidence but do not establish that the ordinary user path works.
+
+For uncertain architecture, first build a bounded experiment that can reject a risky assumption. Record what will cause the team to keep, narrow or abandon the approach. Stop the experiment when its budget expires, and retain the simplest adequate baseline.
+
+## Run the first delivery loop
+
+Use the owner to select the next coherent increment, implement it, obtain the applicable independent evaluation, and integrate within existing authority. Responsibilities can be shared across people and agents; the reviewer must not claim independence from work they authored.
+
+Choose parallel work only when dependencies and ownership are clear. Separate workspaces reduce file collisions, but they do not resolve semantic conflicts. If review or CI is saturated, finish pending work and remove the bottleneck before increasing concurrent implementation.
+
+Scale verification to the changed contract. A text correction may need a focused review and link check. A small application's account-recovery flow may require careful abuse cases, expiry and permission checks. Project size is not a proxy for risk. See [verification](../methodology/verification.md) for evidence selection and limits.
+
+Record commands, actual outcomes and gaps in the PR or existing evidence record. Revalidate affected evidence when the integration revision changes. Keep implementation, verification, qualification and release claims distinct; a merged change is not automatically ready for every deployment.
+
+## Make continuation recoverable
+
+At a material handoff, preserve the objective, current revision, active assignments, completed evidence, unresolved findings and next action. Link to the authoritative issue and PR rather than copying their full contents into a new status report. Use the [handoff template](../templates/handoff.md) only if the existing record lacks this information.
+
+Try a fresh-session walkthrough: can an agent determine what is authorized, what is actually complete, who is still working, and what it should do next? The walkthrough may be read-only. It should not silently claim abandoned work or rerun an expensive campaign.
+
+On resumption, reconcile current code, remote work state and active execution before editing. A stale summary or elapsed session does not prove that another owner has stopped. Record any unresolved conflict and continue unaffected authorized work.
+
+## Adapt when evidence warrants it
+
+Use the [adaptation guide](../methodology/adaptation.md) when repeated specialization, integration failures, resource limits or delivery bottlenecks challenge the strategy. Resolve ordinary known defects directly; they need not become architecture investigations.
+
+For a structural question, obtain an independent explanation before presenting a preferred redesign. Compare keeping the existing approach, consolidating it and a narrow alternative. Choose a small discriminating experiment, preserve the acceptance criteria, and record the decision in the owning work item. A successful local prototype does not establish a general mechanism or justify expanding the authorized scope.
+
+## Evaluate the adoption
+
+For the pilot, record accepted runnable outcomes, total available effort, elapsed time, review and CI waiting, rework, and human interventions. Include incomplete and abandoned work. Missing costs remain unknown. Use the [experiment template](../templates/experiment.md) for a comparison; one successful pilot establishes feasibility in that setting, not a general productivity gain.
+
+Keep the practice if it solves an observed problem at an acceptable cost. Narrow or remove it if it mainly creates extra documents, ceremony or tooling. Expand to another representative change before adopting a larger operating model.
+
+The [skills](../skills/README.md) and [templates](../templates/README.md) are optional helpers for this process. Use them where they improve an actual decision, then measure whether that improvement survives ordinary work.
