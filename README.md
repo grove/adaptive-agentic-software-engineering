@@ -39,6 +39,26 @@ commit for reproducibility. Use one manager for the same installed skills.
 See the [skills guide](skills/README.md) for selection, explicit client targets,
 global installation, updates and direct use without a package manager.
 
+## Optional architect and verifier agents
+
+For consequential structural investigations or independent reviews, AASE
+also provides two optional generic specialists. They use the existing
+`aase-reassess` and `aase-review` skills. The primary coding agent retains
+outcome ownership; roles are not mandatory for every task.
+
+After installing the skills, use APM from your project root to add the role
+package, for example for Codex:
+
+```sh
+apm install grove/adaptive-agentic-software-engineering/agents --target codex
+```
+
+Pin a reviewed revision just as with skills. The skills CLI remains skills-only;
+you can use the specialists without APM by reading their definitions in
+separate contexts. See the [agent guide](agents/README.md) for exact install
+and update instructions, delegation, manual configuration, project
+specialization and permission limits.
+
 ## Try AASE on your next real change
 
 No installation or repository restructuring is required. Open your project in
@@ -90,6 +110,7 @@ to an example. See the [adoption guide](adoption/README.md) for details.
 | Improve an existing repository | [Project assessment](assessment/README.md) | Evidence-backed priorities and a bounded first improvement |
 | Adopt AASE in new or existing work | [Adoption guide](adoption/README.md) | One pilot using your current development tools |
 | Give an agent an operational procedure | [Agent skills](skills/README.md) | Five portable, separately usable skills |
+| Delegate an independent investigation or review | [Specialist agents](agents/README.md) | Optional architect and verifier definitions |
 | See a complete worked example | [Examples](examples/README.md) | An objective, runnable checks, review and adaptation decisions |
 | Reuse a short record | [Templates](templates/README.md) | Optional objective, evidence, decision and recovery formats |
 | Select a practice for a known problem | [Patterns](patterns/README.md) | Conditions, trade-offs and failure modes |

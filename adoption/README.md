@@ -77,6 +77,12 @@ Use the [adaptation guide](../methodology/adaptation.md) when repeated specializ
 
 For a structural question, obtain an independent explanation before presenting a preferred redesign. Compare keeping the existing approach, consolidating it and a narrow alternative. Choose a small discriminating experiment, preserve the acceptance criteria, and record the decision in the owning work item. A successful local prototype does not establish a general mechanism or justify expanding the authorized scope.
 
+When separate-context investigation or review would help, the optional
+[architect and verifier agents](../agents/README.md) can supply reusable role
+definitions. Use them with the existing project contracts and AASE skills;
+retain the primary agent's ownership and verify actual client isolation and
+review independence. An ordinary known fix does not require both specialists.
+
 ## Evaluate the adoption
 
 For the pilot, record accepted runnable outcomes, total available effort, elapsed time, review and CI waiting, rework, and human interventions. Include incomplete and abandoned work. Missing costs remain unknown. Use the [experiment template](../templates/experiment.md) for a comparison; one successful pilot establishes feasibility in that setting, not a general productivity gain.

@@ -18,6 +18,12 @@ adapters, not an agent runtime or a substitute for project policies. They do not
 promise background execution, review independence or a separate sandbox. Verify
 those properties in the client actually being used.
 
+For named independent investigators and reviewers, see the optional
+[architect and verifier agent definitions](../agents/README.md). They use
+these skills rather than duplicate their procedures. The skill collection and
+role package are independently installable; installing skills alone does not
+install or require custom agents.
+
 ## Install with the skills CLI
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
