@@ -82,8 +82,10 @@ conditions. It cannot isolate the skill's effect without a suitable baseline.
 The subsequently introduced [aase-adopt skill](../skills/aase-adopt/SKILL.md)
 is not covered by the recorded behavioral exercise above. It needs fresh-context
 cases with an adequate baseline, a demonstrated delivery constraint, and a new
-project. The historical mechanical counts above describe the original run, not
-this later skill inventory.
+project. For persistent adoption, exercise a fresh ordinary task without
+mentioning AASE and observe whether the client discovers and applies the
+changed practice. No such result is recorded here. The historical mechanical
+counts above describe the original run, not this later skill inventory.
 
 Static metadata validation does not establish that every client discovers a skill
 or that its permissions are enforced. Package-manager smoke tests from earlier

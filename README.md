@@ -22,6 +22,75 @@ procedures, case studies and a runnable worked example. It does not establish th
 or software quality. [Validation](research/validation.md) separates the checks
 performed here from the field evidence still needed.
 
+## Adapt AASE to your project
+
+**No installation, configuration wizard or recurring AASE prompt is required.**
+
+1. Open the project you want to adapt in your usual coding agent.
+2. Copy the prompt below into that agent. It authorizes one small, local
+   improvement to the engineering environment, not changes to product behavior.
+3. Review the resulting change and its verification. Accept it through your
+   normal project workflow, or keep the baseline if no improvement is justified.
+
+```text
+Adapt this project to Adaptive Agentic Software Engineering (AASE):
+https://github.com/grove/adaptive-agentic-software-engineering
+
+Read methodology/README.md, adoption/README.md and
+skills/aase-adopt/SKILL.md from a reviewed AASE revision. Record the revision.
+Use AASE as a reference, not a dependency.
+
+Assess one representative change, or the first intended user journey in a
+new project. Preserve what works. Identify which practices would help and
+make the smallest justified local improvement, or explain why none is needed.
+
+Make the adopted practices discoverable through AGENTS.md (or this coding
+agent's actual project entry instructions) and existing project-native skills,
+tests and workflows. Keep instructions concise and specific to this project.
+Future agents should use them without being told to use AASE.
+
+You may make bounded local engineering-environment edits and run safe local
+checks. Preserve existing policies, acceptance, assurance and unrelated work.
+Do not install AASE, change product behavior, weaken checks, commit, push,
+merge or deploy. Stop the affected work if additional authority is needed.
+
+Verify the improvement and its discoverability in a fresh agent session
+with an ordinary task, without mentioning AASE, if supported. Otherwise
+report the limitation and give me a prompt to run in a fresh session.
+Leave a reviewable change and report what changed, why, actual evidence,
+remaining limitations and how to continue normal development.
+```
+
+The agent should consult AASE, inspect the project, decide what to preserve,
+adapt, introduce or omit, and make the relevant practices discoverable to
+future agents. You do not need to decide in advance which skills or patterns
+to use. The result might be a small change to existing instructions, a local
+test or procedure, or no change at all.
+
+If you only want recommendations before allowing edits, append
+"Keep this assessment read-only; propose the change instead." For more
+detail, including unavailable source access and examples, see the
+[adoption guide](adoption/README.md).
+
+## Use your coding agent normally
+
+After the adaptation is reviewed and incorporated into your project, use your
+coding agent as usual: ask it to fix a bug, implement a feature or investigate
+a problem. You do not need to say "use AASE" or provide the reference again.
+
+The project's `AGENTS.md` (or its actual client-specific entry instructions)
+routes the agent to the relevant local contracts, procedures and checks.
+Existing instructions may already suffice; do not add a redundant file.
+AASE is provenance and a reference for future reassessment, not required
+reading for every task. A fresh session given an ordinary task should discover
+and apply the relevant adapted practices without an AASE-specific prompt.
+This depends on the client's actual instruction loading and must be checked,
+not assumed from a file's presence.
+
+A read-only assessment alone is not persistent adoption. If the agent could
+not make the agreed changes or verify their discovery, resolve the recorded
+blocker and review the result before relying on it.
+
 ## The operating idea
 
 An authorized objective has stable acceptance conditions and an adaptable plan.
@@ -76,99 +145,13 @@ patterns and templates provide implementations. AASE fits existing issue tracker
 CI and review processes; adopters choose an explicit scope and map their existing
 records to the method.
 
-## Adapt AASE to your project
-
-Open the target repository in your usual coding agent. Give the agent this
-prompt and access to a reviewed AASE revision. No installation is required.
-
-```text
-Study Adaptive Agentic Software Engineering (AASE):
-https://github.com/grove/adaptive-agentic-software-engineering
-
-Use a reviewed revision as a read-only reference, not a dependency.
-Read methodology/README.md, adoption/README.md and
-skills/aase-adopt/SKILL.md. Record the AASE revision consulted.
-
-Assess this project's current engineering environment using one representative
-real change (or its first intended user journey if it is new). Read its
-governing instructions, contracts, work records and relevant checks.
-Identify observed constraints and unknowns. Preserve what already works.
-
-Decide what to preserve, adapt, introduce or omit. Prefer project-owned
-instructions, skills, workflows, tests, tools and documentation, adapted to
-the project's domain and risks. Do not copy the AASE repository or impose a
-new process. Preserve existing authority and required assurance.
-
-Recommend one bounded improvement or explain why no change is justified.
-State its expected benefit, cost, verification, owner, budget and criteria
-for retaining, refining or removing it. Keep this assessment read-only.
-```
-
-Review the recommendation. Authorize the smallest useful improvement if one
-is justified; the [adoption guide](adoption/README.md) includes a follow-up
-prompt and concrete examples. Keep the current approach if it already works.
-
-The agent may recommend selected practices or explicit adoption of the core
-for a named scope. Full-core adoption maps its obligations to existing
-mechanisms; deliberate variations are recorded instead of claiming
-conformance. Neither path requires an AASE-named file or layout.
-
-If the agent cannot read the remote repository, give it a separate read-only
-checkout of a reviewed AASE commit outside the target repository. Do not add
-AASE as a submodule or runtime dependency just to make the reference available.
-
-## Try AASE on your next real change
-
-No installation or repository restructuring is required. Open your project in
-your usual coding agent. Choose a real issue, feature or fix that you can
-authorize, and paste the following prompt (fill in the brackets):
-
-```text
-Use Adaptive Agentic Software Engineering (AASE) for this objective.
-Reference: https://github.com/grove/adaptive-agentic-software-engineering
-Read skills/aase-deliver/SKILL.md and consult other relevant reference
-procedures as needed. Read methodology/README.md when adopting the full core.
-Record the reviewed source revision. Prefer the target project's own
-instructions and capabilities over introducing new ones.
-
-Objective: [existing issue or desired observable outcome]
-Acceptance: [required behavior and checks, or link to existing criteria]
-Scope and budget: [authorized changes, limits, and where to stop]
-
-Read this project's own instructions and current work. Keep its existing
-conventions, contracts and review requirements. Identify the most important
-obstacle to delivering the objective. Improve the way you work only where
-there is an observed problem and the change is within scope. If the current
-approach is adequate, keep it.
-
-Own the authorized outcome: deliver working increments, adapt when evidence
-challenges the approach, run the applicable checks, and obtain the required
-independent review. Preserve enough state to resume without the old chat.
-Use the existing issue, branch and PR; do not create a parallel process.
-
-Finish at the authorized endpoint (patch, PR, or integration), or record a
-precise blocker. Report actual results, remaining limitations, and whether
-any new practice helped enough to retain. Do not invent verification.
-```
-
-If the agent cannot access the reference, provide a separate read-only checkout.
-The reference skills are usable individually; reading them does not adopt the
-full core. For a read-only diagnosis instead of implementation, use
-[aase-assess](skills/aase-assess/SKILL.md) and ask for the smallest useful
-improvement, without authorizing edits.
-
-The useful result is functioning, verified software or a resolved engineering
-decision—not an AASE installation. Try one objective first. Keep changes to
-working practices only when they help; do not add artifacts just to conform
-to an example. Make improvements discoverable in existing project instructions
-or tools when they need to persist beyond this task. See the
-[adoption guide](adoption/README.md) for details.
+## Explore the reference
 
 | Your next step | Start here | What you will have |
 | --- | --- | --- |
 | Understand the method | [Core methodology](methodology/README.md) | A compact operating agreement and vocabulary |
 | Improve an existing repository | [Project assessment](assessment/README.md) | Evidence-backed priorities and a bounded first improvement |
-| Adopt AASE in new or existing work | [Adoption guide](adoption/README.md), [aase-adopt](skills/aase-adopt/SKILL.md) | A project-specific adoption decision and one useful pilot |
+| Adapt AASE in new or existing work | [Adoption guide](adoption/README.md), [aase-adopt](skills/aase-adopt/SKILL.md) | A project-native, discoverable improvement or a justified no-change decision |
 | Give an agent an operational procedure | [Reference skills](skills/README.md) | Six portable procedures to read or adapt |
 | Delegate an independent investigation or review | [Specialist responsibilities](agents/README.md) | Four optional reference briefs |
 | See a complete worked example | [Examples](examples/README.md) | An objective, runnable checks, review and adaptation decisions |
@@ -184,7 +167,9 @@ The [skills](skills/README.md) and [specialist briefs](agents/README.md) can be
 read directly, used for a single assignment or adapted into project-native
 instructions. They are not a prescribed roster or an installation bundle.
 Keep useful existing capabilities, and add a durable one only when real work
-justifies it. For older package-manager users, see
+justifies it. If you want only a task-specific experiment before adapting the
+project, see [try AASE on one change](adoption/README.md#try-aase-on-one-change).
+For older package-manager users, see
 [distribution transition](adoption/README.md#distribution-transition).
 
 ## Try the runnable example

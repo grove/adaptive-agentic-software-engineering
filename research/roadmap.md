@@ -34,8 +34,9 @@ project-native engineering mechanisms. Neither case establishes a causal AASE
 benefit. Prioritize agent-driven project adaptation over installer maintenance.
 
 The next useful observation is one real authorized objective in a project
-without an established agent operating model. Use the [quick start](../README.md#try-aase-on-your-next-real-change)
-and the project's current workflow and verification. Keep acceptance unchanged.
+without an established agent operating model. Use the [adoption quick start](../README.md#adapt-aase-to-your-project)
+and the project's current workflow and verification. Observe whether a fresh
+session discovers the adapted practice without an AASE-specific prompt. Keep acceptance unchanged.
 Observe useful outcomes, interruptions, avoidable steering and total effort
 where available. If a material question calls for a comparison, use the
 [research protocol](README.md). Do not require a controlled experiment before
