@@ -20,15 +20,19 @@ observed needs instead of adding a framework in advance.
 This package is not a released orchestration service, a background scheduler,
 a runtime compatibility certification, or a measured improvement claim.
 
-## Next: G1 behavioral qualification
+## Next: qualify through actual engineering
 
-The [G1 pilot](g1/README.md) registers a bounded baseline comparison for
-structural adaptation and interruption recovery. Calibrate the apparatus
-before participant runs. Qualification remains open until actual fresh
-contexts deliver and recover within the declared contract and budget.
-Calibration alone does not qualify adaptive autonomy.
+The [Rockstream2 field case](rockstream2-field-case.md) records actual adaptive
+engineering, continuation, a failed context optimization and scoped outcomes in
+a source project. It is retrospective evidence for the underlying practices,
+not an AASE adoption trial or causal evidence for AASE's incremental effect.
 
-## Then: two contrasting pilots
+Prioritize real authorized objectives over further research infrastructure.
+The [G1 synthetic smoke test](g1/README.md) remains optional and can detect
+regressions in bounded skill behavior; its execution or success is not a gate
+for field adoption. Do not expand it unless an observed problem warrants it.
+
+## Two contrasting pilots
 
 Choose one small project with a short feedback loop and one established project
 with real integration or compatibility constraints. These are proposed pilot

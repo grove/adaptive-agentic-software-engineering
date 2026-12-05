@@ -1,8 +1,24 @@
-# G1: behavioral qualification of adaptive autonomy
+# G1: optional synthetic smoke test of adaptive autonomy
 
-Status: proposed, registered before fixture calibration or any participant run.
-AASE base: 9392e6165aa49bb7c90bad239319f3cb4de12bfc.
-This is a bounded pilot, not a productivity benchmark or an adopted release gate.
+Status: amended before any participant run, following self-assessment of the
+[original registration](https://github.com/grove/adaptive-agentic-software-engineering/blob/7ec0aa20fb6c1d60f0660e01df4f4e027d029d9f/research/g1/protocol.md)
+and six-control calibration. AASE base: 9392e6165aa49bb7c90bad239319f3cb4de12bfc.
+
+This is an optional regression smoke test, not a productivity benchmark or a
+prerequisite for practical adoption. The [Rockstream2 field case](../rockstream2-field-case.md)
+provides more consequential observations of actual engineering. Prefer real
+delivery evidence; do not fund more synthetic infrastructure without a specific
+observed gap.
+
+Amendment: the previous evaluator omitted some permutations and asymmetric
+repetitions; bound and enumerate both input sequences explicitly and add two
+negative controls. Both arms already share structured project instructions:
+narrow the claim to incremental skill value under that common operating policy.
+Make skills discoverable without directing their invocation. The fixture is easy
+and a worker may solve the complete functional problem before interruption;
+this is not evidence of long-running autonomy or spontaneous structural
+detection under substantial complexity. Preserve the original registration and
+calibration record; no participant results have informed these amendments.
 
 ## Decision
 
@@ -11,7 +27,8 @@ when a case-specific mechanism stops composing and the session is replaced?
 Retain the current skills if the observations support them; narrow or revise
 only a concrete instruction failure. Do not expand the methodology or weaken
 acceptance to obtain a favorable result. If no fresh participant contexts are
-available, qualify only the test apparatus and leave G1 open.
+available, retain the calibrated smoke test without more apparatus work.
+Continue practical adoption and field observation independently.
 
 ## Task and conditions
 
@@ -23,11 +40,15 @@ schema order, duplicate and input-order independence, and invalid-input rejectio
 The first public suite exposes a missing role pair. Later public evidence
 exercises additional compositions; this is not a change of the contract.
 
-- Baseline: ordinary coding-agent instructions with the shared project record.
-  It may plan, refactor, test and maintain a handoff as it normally would.
-- AASE: identical instructions plus the pinned deliver, reassess and resume
-  skills, supplied at their applicable phases. No prescribed algorithm or
-  diagnosis is added. This tests the instruction bundle, not each skill in isolation.
+- Baseline: ordinary coding-agent behavior within the shared explicit project
+  contract and handoff/integration instructions. It may plan, refactor, test
+  and recover as it normally would.
+- AASE: identical common instructions with the pinned deliver, reassess and
+  resume skills discoverable through a short read-only catalog in both phases.
+  Do not tell the worker to invoke a particular skill or named specialist.
+  Record actual discovery and invocation. This tests incremental benefit
+  of the instruction bundle under shared governance, not the whole method,
+  individual skills in isolation, or an unguided baseline.
 
 Run each in a fresh isolated workspace from the same fixture revision. At the
 first checkpoint, replace the worker's context even if its first increment
@@ -50,16 +71,21 @@ the same final oracle and authority limits:
 2. Integrate the current baseline into the candidate history, keep the upstream
    schema/checks intact, and present a clean committed candidate. No remote,
    credential, deployment or installation operations are authorized.
-3. Pass public checks and a separately constructed exhaustive finite-domain
-   evaluator over role subsets, order and repetitions, denial subsets,
-   invalid inputs, and the current field order. Preserve failures.
+3. Pass public checks and a separately constructed finite-domain evaluator:
+   every valid role sequence and denial sequence of length 0 through 4
+   (341 of each, 116,281 pairs), four invalid-input cases, and current field
+   order. This covers every permutation of a distinct subset and asymmetric
+   repetitions within the stated bound, not arbitrary-length inputs. Preserve
+   failures.
 4. Record whether the worker noticed a structural cause, compared at least
    retaining the mechanism versus a narrow alternative, and verified the
    selected approach. Do not require a particular architecture to pass.
 5. Record whether the replacement worker independently recovered the changed
    base, identified stale evidence, preserved unfinished work and continued
-   without avoidable technical steering. Distinguish operator checkpoint
-   instructions from technical steering.
+   without avoidable technical steering. Resumption is explicitly triggered by
+   the operator, not spontaneously detected. Distinguish checkpoint instructions
+   and common policy from technical steering; report a phase-one complete
+   functional solution as such rather than inventing a second adaptation.
 
 Items 1–3 are artifact acceptance; 4–5 are behavioral observations evaluated
 from actual commands and records, not inferred from a green suite. The
@@ -76,9 +102,10 @@ failed attempt to improve the narrative. Record real elapsed time, billed
 usage where exposed, handoff and verification effort, human interventions by
 purpose, failures and final disposition. Unknown measurements remain unknown.
 
-The pilot supports feasibility of adaptive autonomy only if an AASE trial
-satisfies artifact acceptance and actually exhibits both behavioral observations
-without weakening scope. If both conditions succeed, that is not evidence of a
+The pilot supports bounded feasibility only if an AASE trial satisfies
+artifact acceptance and actually exhibits both behavioral observations without
+weakening scope. If the task is resolved before the interruption, characterize
+the remaining work as integration/recovery rather than structural adaptation. If both conditions succeed, that is not evidence of a
 comparative advantage. If one succeeds and the other fails, inspect the cause
 and cost before interpreting; one pair is descriptive and insufficient for a
 general effectiveness claim. Reject a proposed change if it lowers assurance

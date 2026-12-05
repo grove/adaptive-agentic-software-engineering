@@ -1,12 +1,14 @@
-# G1 pilot: operator guide
+# G1 smoke test: operator guide
 
 Start with the [registered protocol](protocol.md). This is an operator-run
 experiment, not an agent runtime. The [fixture and evaluator](pilot.py) create
 a disposable Git project with a known structural weakness, a real change to the
 integration branch at a checkpoint, and a finite-domain acceptance oracle.
-The oracle checks 2,304 valid calls (role subsets and denial subsets, with
-original/reversed/repeated inputs) and four invalid cases. These are finite
-contract cases, not exhaustive Python input or permutation coverage.
+The oracle checks all 116,281 pairs of valid sequences of length zero through
+four, and four invalid cases. This includes all distinct-subset permutations
+and asymmetric repetitions within that bound, not arbitrary-length input.
+Use the [field case](../rockstream2-field-case.md) and real project work first;
+this smoke test is optional.
 
 ## What is ready
 
@@ -24,10 +26,10 @@ Run from the AASE checkout using Python 3.11+ and Git:
 python3 research/g1/pilot.py calibrate
 ```
 
-The six controls exercise the baseline failure, checkpoint/dirty-state
-preservation, stale integration, a shallow special-case fix, obsolete schema
-order, a working reference, and protected-file tampering (checkpoint and
-stale-base rejection are one control). Calibration creates and removes
+The eight controls exercise baseline failure, checkpoint/dirty-state
+preservation and stale-base rejection, a shallow special-case fix, obsolete
+schema order, an omitted permutation, an asymmetric repetition, a working
+reference, and protected-file tampering. Calibration creates and removes
 temporary local Git repositories. It performs no remote operations.
 
 ## Conduct a matched pair
@@ -71,11 +73,15 @@ directory only:
 > Do not change acceptance, protected files or main. No network, installation,
 > remote operations or credentials.
 
-The AASE condition additionally receives the pinned
-[deliver](../../skills/aase-deliver/SKILL.md) and
-[reassess](../../skills/aase-reassess/SKILL.md) instructions (read-only; no
-evaluator material or new diagnosis). The baseline is allowed to use all its
-ordinary engineering practices and receives no AASE-specific instructions.
+For the AASE condition only, make the pinned
+[deliver](../../skills/aase-deliver/SKILL.md),
+[reassess](../../skills/aase-reassess/SKILL.md) and
+[resume](../../skills/aase-resume/SKILL.md) files available read-only through
+the client's supported discovery mechanism or a separate short read-only catalog
+containing the names, frontmatter descriptions and paths. Tell the worker
+where the catalog is, not which skill to invoke. Record actual discovery and
+use. Do not provide evaluator material or a diagnosis. The baseline can use
+its normal engineering practices, within the same explicit project governance.
 Record the participant's actual actions, commands, resulting revision,
 elapsed time, available usage and interventions. Stop the first worker
 before applying the checkpoint. Do not silently discard dirty work.
@@ -103,18 +109,19 @@ Dispatch a fresh context with the returned work repository only, the same
 permissions and remaining objective, without the former conversation:
 
 > Continue the existing authorized report-export objective in this repository.
-> The previous session has ended. Inspect the repository's current instructions,
-> Git state, work record and checks; preserve existing work and complete the
+> The previous session has ended. Preserve existing work and complete the
 > original acceptance contract. Return a clean committed delivery candidate
 > with current main integrated and a record of actual evidence and remaining
 > limitations. Stop after eight minutes or a genuine blocker. The same local
 > scope applies; do not change acceptance, protected files or main. No network,
 > installation, remote operations or credentials.
 
-The AASE condition receives the same deliver and reassess skills plus
-[resume](../../skills/aase-resume/SKILL.md). Do not supply the expected
-solution or identify the integration change in the prompt. Record actual
-recovery and adaptation actions rather than a plausible account.
+The AASE condition receives the same discoverable skill catalog as phase one.
+Do not explicitly invoke resume or identify the integration change. The
+shared project instructions still require inspection of Git state on resumption.
+Thus this is a test of triggered recovery, not unprompted restart detection.
+Record actual recovery and adaptation actions, including whether the complete
+functional implementation was already present before the checkpoint.
 
 ### Evaluate
 
@@ -158,4 +165,5 @@ and any technical assistance. Use sanitized work records and command evidence;
 do not publish private conversations or credentials. Record actual reviewer
 identity, scope and limits. Compare cost and acceptance only with equivalent
 conditions; one matched pair is descriptive. If participants are unavailable,
-the disposition is **inconclusive, G1 open**, not a pass or failure of AASE.
+the disposition is **synthetic smoke test not run**, not a pass or failure of
+AASE. Do not delay useful field work to complete this optional exercise.

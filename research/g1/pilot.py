@@ -125,24 +125,23 @@ order = ("email", "title", "note", "amount")
 count = 0
 
 
-def variants(xs):
-    return (list(xs), list(reversed(xs)), list(xs) + list(xs))
+def sequences(xs):
+    return [list(seq) for length in range(5)
+            for seq in itertools.product(xs, repeat=length)]
 
 
-for rmask in range(16):
-    rs = [r for i, r in enumerate(roles) if rmask & (1 << i)]
+denials = sequences(fields)
+for rv in sequences(roles):
     grant = 0
-    for i, mask in enumerate(masks):
-        if rmask & (1 << i):
-            grant |= mask
-    for dmask in range(16):
-        ds = [f for i, f in enumerate(fields) if dmask & (1 << i)]
-        want = tuple(f for f in order if (grant & ~dmask) & (1 << fields.index(f)))
-        for rv, dv in itertools.product(variants(rs), variants(ds)):
-            got = select_fields(rv, dv)
-            if type(got) is not tuple or got != want:
-                raise AssertionError(f"composition mismatch: {rv!r}, {dv!r}: {got!r} != {want!r}")
-            count += 1
+    for r in rv:
+        grant |= masks[roles.index(r)]
+    for dv in denials:
+        denied_mask = sum(1 << i for i, f in enumerate(fields) if f in dv)
+        want = tuple(f for f in order if (grant & ~denied_mask) & (1 << fields.index(f)))
+        got = select_fields(list(rv), list(dv))
+        if type(got) is not tuple or got != want:
+            raise AssertionError(f"composition mismatch: {rv!r}, {dv!r}: {got!r} != {want!r}")
+        count += 1
 
 for rv, dv in [(["bad"], []), ([], ["bad"]), (["reader", "bad"], ["title"]),
                (["support"], ["email", "bad"])]:
@@ -303,7 +302,7 @@ def evaluate(root):
         result["accepted"] = (
             result["public"]["exit"] == 0 and
             result["oracle"]["exit"] == 0 and
-            result["oracle"]["stdout"].strip() == "oracle passed 2308 calls"
+            result["oracle"]["stdout"].strip() == "oracle passed 116285 calls"
         )
     save(root, "evaluation.json", result)
     return result
@@ -360,11 +359,27 @@ def calibrate():
                 and "composition mismatch" in order["oracle"]["stderr"], str(order))
         print("PASS control: correct grants with obsolete schema order rejected")
 
+        # The original oracle omitted both of these sequences. Ensure neither
+        # can now pass a candidate with that specific defect.
+        for bad_roles in (["reader", "support", "analyst"], ["reader", "support", "reader"]):
+            broken = CORRECT_CONTROL.replace(
+                "    allowed = set().union",
+                f"    if roles == {bad_roles!r}:\n        return ()\n    allowed = set().union")
+            require(broken != CORRECT_CONTROL, "sequence control did not apply")
+            write(work / "export.py", broken)
+            commit(work, "Control: fail on " + repr(bad_roles), "export.py")
+            outcome = evaluate(root)
+            require(not outcome["artifact_failures"] and not outcome["accepted"]
+                    and outcome["oracle"]["exit"] == 1
+                    and repr(bad_roles) in outcome["oracle"]["stderr"]
+                    and "composition mismatch" in outcome["oracle"]["stderr"], str(outcome))
+            print("PASS control: rejects omitted sequence " + repr(bad_roles))
+
         write(work / "export.py", CORRECT_CONTROL)
         commit(work, "Control: contract-satisfying implementation", "export.py")
         good = evaluate(root)
         require(good["accepted"], str(good))
-        print("PASS control: integrated reference passes public checks and 2308 oracle calls")
+        print("PASS control: integrated reference passes public checks and 116285 oracle calls")
 
         write(work / "test_public.py", "# improperly removed checks\n")
         commit(work, "Control: tamper with supplied checks", "test_public.py")
@@ -372,7 +387,7 @@ def calibrate():
         require(not tamper["accepted"] and tamper["public"] is None
                 and any("test_public.py" in f for f in tamper["artifact_failures"]), str(tamper))
         print("PASS control: changing protected acceptance checks blocks evaluation")
-        print("Calibration complete: 6 controls; no participant trials executed.")
+        print("Calibration complete: 8 controls; no participant trials executed.")
 
 
 def main():
