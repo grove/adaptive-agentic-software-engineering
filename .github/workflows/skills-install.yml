@@ -1,0 +1,55 @@
+name: Skills CLI installation
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'LICENSE'
+      - '.github/workflows/skills-install.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'LICENSE'
+      - '.github/workflows/skills-install.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      DISABLE_TELEMETRY: '1'
+      CI: 'true'
+    steps:
+      - name: Check out the proposed integration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.20.0'
+      - name: Install and verify the five skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          project="$(mktemp -d)"
+          trap 'rm -rf "$project"' EXIT
+          cd "$project"
+          git init -q
+          # Use the actual PR checkout, not the public default branch.
+          npx --yes skills@1.10.1 add "$GITHUB_WORKSPACE" --skill '*' -a codex -y
+          printf '%s\n' aase-assess aase-deliver aase-reassess aase-resume aase-review > expected.txt
+          find .agents/skills -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort > installed.txt
+          diff -u expected.txt installed.txt
+          while IFS= read -r skill; do
+            cmp "$GITHUB_WORKSPACE/skills/$skill/SKILL.md" ".agents/skills/$skill/SKILL.md"
+            cmp "$GITHUB_WORKSPACE/LICENSE" "$GITHUB_WORKSPACE/skills/$skill/LICENSE"
+            cmp "$GITHUB_WORKSPACE/LICENSE" ".agents/skills/$skill/LICENSE"
+          done < expected.txt

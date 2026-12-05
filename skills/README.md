@@ -18,6 +18,74 @@ adapters, not an agent runtime or a substitute for project policies. They do not
 promise background execution, review independence or a separate sandbox. Verify
 those properties in the client actually being used.
 
+## Install with the skills CLI
+
+The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+discovers the five existing skill directories. No AASE-specific npm package or
+installer is needed. With Node.js 22.20+ and npm, run from your target project's
+root:
+
+```sh
+npx skills@latest add grove/adaptive-agentic-software-engineering
+```
+
+Choose the skills and coding agents in the interactive prompts. For example:
+
+```sh
+# Discover available skills without installing them
+npx skills@latest add grove/adaptive-agentic-software-engineering --list
+
+# Install only assessment and delivery for Codex
+npx skills@latest add grove/adaptive-agentic-software-engineering --skill aase-assess --skill aase-deliver -a codex
+
+# Install all five for Claude Code
+npx skills@latest add grove/adaptive-agentic-software-engineering --skill '*' -a claude-code
+
+# Install in user scope rather than the current project
+npx skills@latest add grove/adaptive-agentic-software-engineering -g
+```
+
+Use the CLI's agent selection for other clients. Consult its
+[agent paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+rather than assuming a single installation location.
+
+Review the source before installing. The default repository ref and
+`@latest` CLI can change. To select a reviewed AASE revision, replace
+`REVIEWED_COMMIT` with its full Git commit SHA:
+
+```sh
+npx skills@latest add grove/adaptive-agentic-software-engineering@REVIEWED_COMMIT
+```
+
+A reviewed release tag can also be used once one has been published. Record
+the source revision and CLI version; pin the CLI version instead of
+`@latest` for reproducibility. Retain the project lock file where applicable.
+Use the same pinned source to reinstall instead of silently advancing to main.
+
+After installation, ask your agent to use `aase-assess` for a read-only
+assessment or `aase-deliver` for one authorized outcome. For example:
+
+> Use aase-deliver to implement the outcome in this issue. Preserve its
+> acceptance conditions, work within the given scope and budget, use the
+> other AASE skills when needed, and return actual evidence or a precise
+> blocker. Do not merge unless authorized.
+
+To inspect installed skills and check for updates:
+
+```sh
+npx skills@latest list
+npx skills@latest check
+```
+
+Review changes before updating. Reinstall a chosen reviewed revision, or use
+`npx skills@latest update aase-deliver` when you intend to update that skill
+according to the CLI's update policy. Select the relevant project or global
+scope. Preserve any local adaptations. Remove a skill when it no longer helps.
+
+The CLI is a third-party tool; it does not enforce AASE's methodology, grant
+permissions or provide an independent reviewer. To opt out of its telemetry,
+set `DISABLE_TELEMETRY=1` before running it.
+
 ## Use directly
 
 Check out a reviewed AASE revision. Supply the agent with the relevant skill and
@@ -34,7 +102,7 @@ the delegated action ends in a patch, a PR or an authorized integration. Reuse
 the [objective template](../templates/objective.md) only if there is no adequate
 existing record.
 
-## Optional installation in a project
+## Manual installation in a project
 
 Use the skill location supported by your client. The following is an example for
 a client configured to discover project skills in `.agents/skills`; the format
@@ -46,14 +114,14 @@ From the AASE checkout, replace the destination with the actual project path:
 skills_dest=/path/to/project/.agents/skills
 mkdir -p "$skills_dest"
 test ! -e "$skills_dest/aase-assess" &&
-  cp -R skills/aase-assess "$skills_dest/aase-assess" &&
-  cp LICENSE "$skills_dest/aase-assess/LICENSE"
+  cp -R skills/aase-assess "$skills_dest/aase-assess"
 ```
 
 Inspect an existing skill before updating it; compare the reviewed versions and
 preserve project-specific instructions. Keep the directory name equal to the
-frontmatter `name`. When redistributing copied skills, include LICENSE and
-preserve applicable notices. Record the source commit so later updates are
+frontmatter `name`. Each skill directory includes a copy of the repository's
+Apache 2.0 LICENSE so it remains available when distributed independently.
+Preserve that file and applicable notices. Record the source commit so later updates are
 reviewable. Do not replace a project's entry file or install every skill by
 default.
 
@@ -65,7 +133,12 @@ configuration, additional package or orchestration service is required. Clients
 that do not support skill discovery can read the file directly.
 
 `python3 tools/check.py` checks this repository's metadata conventions and links.
-It is a bounded validator, not a full client compatibility test. The
-[validation record](../research/validation.md) describes the behavioral exercises
+It is a bounded validator, not a full client compatibility test. The separate
+[CLI installation smoke test](../.github/workflows/skills-install.yml)
+installs the checked-out revision in a disposable project and checks that all
+five skill files and their licenses survive installation. It does not test
+agent-side discovery, invocation or permissions, nor the public GitHub fetch
+path. Consult the workflow results for the actual tested revision and result.
+The [validation record](../research/validation.md) describes the behavioral exercises
 performed and remaining gaps. Adopters should try a skill on one real objective
 before broad rollout.
