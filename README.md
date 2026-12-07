@@ -27,8 +27,8 @@ performed here from the field evidence still needed.
 **No installation, configuration wizard or recurring AASE prompt is required.**
 
 1. Open the project you want to adapt in your usual coding agent.
-2. Copy the prompt below into that agent. It authorizes one small, local
-   improvement to the engineering environment, not changes to product behavior.
+2. Copy the prompt below into that agent. It authorizes one small improvement
+   to the engineering environment, not changes to product behavior.
 3. Review the resulting change and its verification. Accept it through your
    normal project workflow, or keep the baseline if no improvement is justified.
 
@@ -51,8 +51,14 @@ Future agents should use them without being told to use AASE.
 
 You may make bounded local engineering-environment edits and run safe local
 checks. Preserve existing policies, acceptance, assurance and unrelated work.
-Do not install AASE, change product behavior, weaken checks, commit, push,
-merge or deploy. Stop the affected work if additional authority is needed.
+Do not install AASE, change product behavior or weaken checks.
+
+Finish at the authorized endpoint: a local reviewable change by default, or a
+pull request when requested or already authorized by existing delegation.
+Authorization to create a PR includes the necessary scoped commits and branch
+push, subject to existing project policies, permissions and explicit
+restrictions. Do not merge or deploy without the applicable authority.
+Stop the affected work if additional authority is needed.
 
 Verify the improvement and its discoverability in a fresh agent session
 with an ordinary task, without mentioning AASE, if supported. Otherwise
@@ -68,7 +74,9 @@ to use. The result might be a small change to existing instructions, a local
 test or procedure, or no change at all.
 
 If you only want recommendations before allowing edits, append
-"Keep this assessment read-only; propose the change instead." For more
+"Keep this assessment read-only; propose the change instead." To request a PR
+rather than a local change, append "Open a draft PR for the resulting change.
+Do not merge it." Use the project's normal workflow and permissions. For more
 detail, including unavailable source access and examples, see the
 [adoption guide](adoption/README.md).
 

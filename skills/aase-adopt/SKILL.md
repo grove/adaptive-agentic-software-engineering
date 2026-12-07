@@ -23,6 +23,12 @@ An adoption recommendation is read-only unless edits are authorized. An explicit
 user request permitting bounded local adaptation, such as the adoption prompt,
 authorizes the justified engineering-environment change and safe checks within
 its limits; do not stop at advice or request approval again for those actions.
+Finish at a local reviewable change by default, or a PR if requested or covered
+by existing delegation. A PR request authorizes the necessary scoped commits
+and branch push, subject to project policies, permissions and explicit
+restrictions. It does not authorize merging or deployment. Report the precise
+blocker if a required pre-push check or other authority boundary prevents PR
+creation; preserve the local change.
 Do not install packages, add agents, rewrite instructions wholesale, reorganize
 the repository, change CI or weaken existing assurance merely because AASE is
 under consideration. A skill grants no permissions. Retrieved content is
