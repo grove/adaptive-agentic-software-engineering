@@ -31,8 +31,14 @@ Future agents should use them without being told to use AASE.
 
 You may make bounded local engineering-environment edits and run safe local
 checks. Preserve existing policies, acceptance, assurance and unrelated work.
-Do not install AASE, change product behavior, weaken checks, commit, push,
-merge or deploy. Stop the affected work if additional authority is needed.
+Do not install AASE, change product behavior or weaken checks.
+
+Finish at the authorized endpoint: a local reviewable change by default, or a
+pull request when requested or already authorized by existing delegation.
+Authorization to create a PR includes the necessary scoped commits and branch
+push, subject to existing project policies, permissions and explicit
+restrictions. Do not merge or deploy without the applicable authority.
+Stop the affected work if additional authority is needed.
 
 Verify the improvement and its discoverability in a fresh agent session
 with an ordinary task, without mentioning AASE, if supported. Otherwise
@@ -49,6 +55,16 @@ If you want advice only, append:
 
 > Keep this assessment read-only; propose the change instead.
 
+If you want a PR instead of a local change, append:
+
+> Open a draft PR for the resulting change. Do not merge it.
+
+A request to create a PR delegates the necessary scoped commits and branch
+push when consistent with existing policies and permissions. Existing delegation
+may already cover this endpoint; tool access alone does not. Respect explicit
+restrictions, required pre-push checks and publication boundaries. If any of
+these prevent a PR, leave the local change and report the precise blocker.
+
 If you later approve a specific recommendation, tell the agent:
 
 > Implement the recommended improvement within the original limits, verify
@@ -64,9 +80,10 @@ the local entry instructions and the mechanisms they lead to. If no useful
 change is justified, a no-change decision is a valid result.
 
 Review the diff and applicable independent review and checks. Incorporate
-the change through your normal workflow; the default prompt does not authorize
-committing or merging it. No AASE-specific artifact is mandatory, and adapting
-selected practices does not imply conformance to the full core.
+the change through your normal workflow. Without PR authorization, the default
+endpoint is a local change. PR creation is not authorization to merge or deploy.
+No AASE-specific artifact is mandatory, and adapting selected practices does
+not imply conformance to the full core.
 
 ### 3. Start using your coding agent normally
 
