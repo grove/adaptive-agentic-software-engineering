@@ -54,6 +54,15 @@ Link to facts already available through tools. Avoid copying full logs or consta
 
 On resumption, validate the record against reality. Check whether branches moved, work merged, policies changed, checks became stale, or a previous owner remains active. Continue from the reconciled state. A handoff summary is a claim to verify, not a lock or proof that execution stopped. Resolve uncertain overlapping ownership before starting the same mutation.
 
+For coupled work, inspect the owning outcome, the current integration base and
+actual candidate (including unpublished changes), and relevant active issues,
+assignments and change requests. Inspect their diffs and acceptance criteria
+for shared behavioral guarantees, dependencies and fixtures, not just common
+files. Account for filtered or truncated listings and inaccessible records;
+an empty or partial search does not establish absence of conflicting work.
+Reconcile combined acceptance and required verification with the accountable
+owner before treating individually complete changes as a complete outcome.
+
 Use the project's existing authoritative coordination mechanism. Confirm the
 prior owner has stopped or relinquished the assignment, or is enforceably
 excluded from affecting it, then establish the single current owner. Where

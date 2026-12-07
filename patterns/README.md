@@ -48,7 +48,7 @@ Derive expected outcomes separately from the candidate implementation. For an im
 
 Attach a material claim to the examined revision, relevant integration base, environment, procedure, observed outcome and limitations. At integration, reconcile identities and revalidate affected interactions. Reuse unaffected evidence only with a scoped justification.
 
-**Cost and failure mode:** manually copying every run creates stale paperwork. Link authoritative artifacts and preserve only the durable minimum. An exact commit identifier alone does not establish that a test exercised the claimed behavior.
+**Cost and failure mode:** manually copying every run creates stale paperwork. Link authoritative artifacts and preserve only the durable minimum. An exact commit identifier alone does not establish that a test exercised the claimed behavior or even ran the corresponding installed artifact. See [candidate binding](../methodology/verification.md#bind-evidence-to-the-actual-candidate).
 
 **Evaluate:** introduce a changed interaction or missing required result in an isolated check and confirm it cannot be mistaken for accepted current evidence.
 
@@ -76,7 +76,7 @@ Pin the evidence and ask an independent investigator to derive the problem. Comp
 
 **Use when:** interrupted sessions cause duplicate work, lost findings or uncertain next steps.
 
-Keep the outcome, live assignments, current revisions, remaining acceptance and next action discoverable through existing records. On resumption, compare those records with actual code, checks and active workers. Resolve overlapping ownership before another mutation starts.
+Keep the outcome, live assignments, current revisions, remaining acceptance and next action discoverable through existing records. On resumption, compare those records with actual code, checks and active workers. Inspect the relevant changes for semantic overlap and combined acceptance, not just common files; resolve overlapping ownership before another mutation starts.
 
 **Cost and failure mode:** a handoff document can become a stale parallel tracker. An expired session does not prove that a remote worker has stopped, and a summary is not a lock.
 
@@ -110,6 +110,7 @@ Inspect a bounded sample of completed, failed and abandoned work. Record the obs
 | Agent-generated completion reports stand in for results | A report can assert behavior that never ran. | Inspect an actual caller and independently observed result. |
 | More agents are the default optimization | Coordination and assurance may already constrain throughput. | Measure the current bottleneck before adding work. |
 | A fresh session is called an independent oracle | It may inherit the same unsupported assumptions. | Derive expectations from an independent authority or method. |
+| An alternate tool bypasses a required prerequisite | Capability is mistaken for authority; later success cannot establish the missing pre-action check. | Preserve the reviewable candidate and stop the affected action until its prerequisite is met or an exception is authorized. |
 | A plan becomes immutable | New evidence cannot improve the route to the objective. | Keep commitments fixed while revising the supported strategy. |
 | An agent rewrites acceptance to finish | The reported outcome no longer answers the original request. | Restore the contract or seek its existing authorized change decision. |
 | Missing measurements are recorded as zero | Unknown cost or failure becomes false evidence of success. | Mark the gap explicitly and name the next useful observation. |

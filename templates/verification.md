@@ -1,7 +1,7 @@
 # Verification: [bounded claim]
 
 - Governing contract and acceptance: [links; supported and excluded cases]
-- Subject identity: [commit/tree, integration base and artifact digest as applicable]
+- Subject identity: [actual head/tree and integration base; identify any dirty-tree inputs; built/installed artifact identity and source binding when relevant]
 - Environment: [toolchain, dependencies, configuration, backend and relevant resource limits]
 - Expected result: [independent derivation, oracle, reference or accepted examples]
 - Executor / evaluator: [actual identities, roles, independence and review scope]
@@ -10,10 +10,10 @@
 
 | Check or case | Exact command / reproduction | Result | Evidence and limits |
 | --- | --- | --- | --- |
-| [check] | [command, input/seed and prerequisites] | [pass / fail / missing / canceled / stale / inconclusive / legitimately not applicable] | [retained output, observation and exclusions] |
+| [check] | [command, input/seed and prerequisites] | [passed / failed / skipped / pending / not run / missing / canceled / stale / inconclusive / not applicable with reason; observed counts if available] | [retained output, observation and exclusions] |
 
 - Relevant negative control: [what deliberately wrong behavior was detected, or why not applicable]
-- Public path and integration: [what actually ran; what component-only results cannot establish]
+- Public path and integration: [what actually ran; which claims each layer supports, what remains required, and any justified equivalence]
 - Findings and resolution: [severity, affected contract, reproduction and disposition]
 - Validity after change: [which changes require revalidation]
 

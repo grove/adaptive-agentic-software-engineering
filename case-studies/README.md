@@ -7,7 +7,7 @@ observed artifacts, reported results, hypotheses and unavailable evidence.
 
 | Study | What it illustrates |
 | --- | --- |
-| [pg-trickle](pg-trickle.md) | Project-native instructions, domain-specific checks, risk-based qualification and local skills without an AASE dependency |
+| [pg-trickle](pg-trickle.md) | Project-native mechanisms, a selective adaptation, review findings and an observed workflow deviation without an AASE dependency |
 | [Rockstream2](../research/rockstream2-field-case.md) | Reported adaptive decisions, continuity, independent challenge and a rejected optimization |
 
 Use a case to ask what a similar project already does well and what one

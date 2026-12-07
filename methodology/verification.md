@@ -67,7 +67,42 @@ A second agent, another model vendor or a fresh session can help challenge reaso
 | Protocol invariant | A model or proof with explicit assumptions and implementation mapping | The result covers the modeled or proved system and assumptions. |
 | Agent instruction quality | A fresh worker on a realistic task, with inspected actions and outcome | A successful prompt is not evidence across tasks, tools or models. |
 
-Combine layers when a claim crosses their boundaries. Keep fast, focused local feedback; select broader pre-integration checks by the affected contract. Expensive exploration can run separately when it is not a prerequisite to the claim being accepted. Use existing commands before adding a new harness.
+Combine layers when a claim crosses their boundaries. Keep fast, focused local
+feedback; select broader pre-integration checks by the affected contract.
+Success at one layer does not discharge a required check at another merely
+because both are green. An alternative method must establish the required
+claim at the relevant boundary, within the project's assurance policy.
+Expensive exploration can run separately when it is not a prerequisite to the
+claim being accepted. Use existing commands before adding a new harness.
+
+Where workers repeatedly choose the wrong layer, extend the project's existing
+test guide with a small claim-to-check map: the affected behavior or risk,
+actual commands and prerequisites, observation boundary, what the result does
+and does not establish, and which local or integration checks remain required.
+For example, synthetic component inputs may establish transformation behavior
+without exercising the installed application's input capture, transactions or
+background workers. Route agents to the map from their entry instructions and
+PR procedure. Keep it aligned with actual runners and CI selection; do not
+create a separate matrix for a project whose existing instructions suffice.
+
+## Bind evidence to the actual candidate
+
+Reconcile source, build and execution identities to the extent the claim
+depends on them. For a Git PR, inspect the actual target and published head,
+fetch the intended base, check working-tree state, record head and base SHAs,
+and compare the committed diff from their merge base. A stale local branch or
+a diff including unpublished edits is not necessarily the PR being reviewed.
+If a test used a dirty tree, identify its relevant tracked and untracked inputs
+or retain an inspectable patch; do not report it as a clean-commit result.
+
+When the observed system is a built binary, package, container or deployment,
+a source SHA or a mutable image tag alone does not identify what ran. Establish
+the relevant source-to-build-to-execution link using existing build manifests,
+digests, attestations or a verified rebuild, and record the configuration and
+inputs that matter. Check reused artifacts for staleness. If the link is
+unknown, bound the claim accordingly rather than assuming the latest build was
+installed. This need not become a separate provenance system for source-only
+or low-risk work.
 
 ## Check that verification can detect failure
 
@@ -90,7 +125,18 @@ Use the existing PR and linked artifacts. For each material claim retain enough 
 
 Link authoritative run records instead of duplicating full logs. Preserve a stable minimal record if hosted artifacts will expire and the claim requires longer-lived evidence. Redact secrets and sensitive data; disclose when access restrictions prevent an independent reviewer from inspecting a result.
 
-Record evidence states accurately. `Passed` means the named check ran successfully. `Not applicable` needs a scope reason. `Missing`, `failed`, `canceled`, `stale` and `inconclusive` do not satisfy a required check. A failure of infrastructure is distinct from a product assertion failure. Diagnose and retain both; retry only when the cause and retry policy justify it.
+Record evidence states accurately, using the project's existing vocabulary
+where it distinguishes these cases. `Passed` means the named check actually ran
+successfully. `Failed` means execution returned a failure; distinguish a product
+assertion from an infrastructure problem. `Skipped` means a runner omitted a
+check or case; `pending` means a known check awaits completion; `not run` means
+it was not attempted. `Not applicable` needs a scope or policy reason.
+`Missing`, `canceled`, `stale` and `inconclusive` are distinct limits. No
+nonpassing result satisfies a required check. Retain exact commands or
+procedures, observed counts and exits when available, including earlier
+failures. Do not invent a command, failure cause or a zero count when evidence
+is unavailable. Diagnose failures and retry only when the cause and policy
+justify it.
 
 ## Review and integrate the actual change
 

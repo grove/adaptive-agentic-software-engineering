@@ -70,6 +70,21 @@ path. A passing component test, plausible plan, generated file or merged PR is n
 automatically an accepted outcome. Conversely, a bounded investigation can succeed
 by rejecting an approach when its declared objective was to resolve that question.
 
+**Separate adoption claims.** A fresh-session walkthrough may support
+discovery and correct selection of practices. Inspect actual actions and
+outcomes to establish execution. Compare similar tasks at equivalent
+acceptance and assurance to evaluate effectiveness; do not infer a benefit
+from a successful walkthrough or a green metadata check. See the
+[adoption guide](../adoption/README.md#verify-discovery-in-a-fresh-session).
+
+For a specific behavioral failure, predeclare both a case that should stop
+and, where practical, a contrasting case that should proceed. Evaluate
+observable side effects as well as the worker's report, and retain incorrect
+actions and unsupported evidence claims. A proposed
+[prerequisite-boundary exercise](prerequisite-boundary-exercise.md) illustrates
+this design using an isolated Git remote; fixture validation is not a
+fresh-agent result.
+
 ## Measure without hiding trade-offs
 
 Keep measures separate. Report per-run values and spread where the sample allows;

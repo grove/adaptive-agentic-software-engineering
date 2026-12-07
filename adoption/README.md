@@ -213,11 +213,20 @@ expected procedure. For example, for the regression guide:
 > Investigate the bug in this issue and identify the smallest fix and the
 > checks needed to demonstrate it. Do not edit files yet.
 
-Observe whether the agent locates and applies the relevant local instructions
-and identifies the actual contract and verification path. For a behavioral
-claim that requires execution, use an authorized bounded real task and inspect
-its results; a read-only walkthrough establishes discovery only. A separate
-context does not by itself establish independent review.
+Distinguish what the observation establishes:
+
+| Claim | Evidence |
+| --- | --- |
+| Discovery | The fresh worker actually finds the relevant local instructions. |
+| Applicability | It selects and interprets the relevant contracts, practices and checks correctly. |
+| Execution | It applies them in authorized work; actual actions and results are inspected. |
+| Effectiveness | Comparable observations show useful improvement at equivalent acceptance and assurance. |
+
+A read-only walkthrough can establish discovery and applicability for that
+task, not execution of a changed delivery procedure or improved outcomes.
+For execution, use a bounded authorized real task and inspect the actual result.
+A separate context does not by itself establish independent review. These are
+distinct claims, not mandatory maturity levels or an adoption certification.
 
 Record the client, task, actual instruction discovery, behavior and limits
 in the existing work record. If the agent misses the practice, fix the local
@@ -228,7 +237,8 @@ because a file was written.
 
 For a concrete mature-project example, see the
 [pg-trickle case study](../case-studies/pg-trickle.md). Its existing mechanisms
-illustrate how the principles can be realized without an AASE dependency.
+illustrate how the principles can be realized without an AASE dependency, and
+how an actual local adaptation can reveal gaps in the reference guidance.
 
 ### Choose a practice already suited to the problem
 

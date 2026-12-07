@@ -1,6 +1,7 @@
 # pg-trickle: project-native engineering mechanisms
 
-**Evidence status:** read-only repository observation on 2026-12-05.
+**Baseline evidence:** read-only repository observation on 2026-12-05.
+A subsequent adaptation and review on 2026-12-07 is recorded separately below.
 Examined [pg-trickle revision a19ae71](https://github.com/trickle-labs/pg-trickle/commit/a19ae71b2ef8499da4fa19a7fbe60500d0e6aaa9).
 pg-trickle is a Rust/pgrx PostgreSQL extension that maintains stream tables
 through differential view maintenance. Its correctness, durability and
@@ -83,7 +84,103 @@ elapsed and available agent effort, and uncertainty in the existing issue
 or PR. Use a fresh applicable task to evaluate whether the improvement lasts.
 Reject added ceremony if it does not remove the demonstrated problem.
 
-The current disposition is **no new AASE artifacts on the available evidence**.
-This case illustrates the shape of a project-owned engineering environment,
-not successful adoption or causal effectiveness. See the
-[adoption guide](../adoption/README.md) for an assessment prompt.
+At the December 5 baseline, the disposition was **no new AASE artifacts on
+the available evidence**. That inspection illustrated the shape of a
+project-owned engineering environment, not successful adoption or causal
+effectiveness. See the [adoption guide](../adoption/README.md) for an
+assessment prompt.
+
+## Follow-up: selective adaptation and review, 2026-12-07
+
+**Evidence status:** observed PR artifacts and hosted workflow status, an
+author-reported read-only fresh-session walkthrough, and a disclosed workflow
+deviation. No controlled effectiveness comparison or full core adoption is
+established.
+
+[pg-trickle PR #1606](https://github.com/trickle-labs/pg-trickle/pull/1606)
+consulted AASE at
+[`a7718f67`](https://github.com/grove/adaptive-agentic-software-engineering/commit/a7718f67e4a5f937cca1caca8ad2b71ad4010569).
+It selectively adapted three project-owned Markdown files: entry instructions,
+PR template and PR-creation skill. The original candidate
+[`a4a19260`](https://github.com/trickle-labs/pg-trickle/commit/a4a19260259c1010a2ab545d0c52fc8cdf716ea7)
+added routes to the existing test guide, instructions to reconcile coupled work,
+preserve accepted commitments and report revision-bound evidence. It added no
+AASE dependency, product code or CI selection changes.
+
+The PR review examined the actual files, test recipes and related issues.
+It identified ambiguous alternatives between test layers and stale-base or
+unidentified installed-artifact evidence as the most consequential wording
+gaps. Smaller findings concerned non-runtime test omissions, duplicate PR
+templates and semantic overlap between changes. Review follow-up commits
+[`ba7fa66`](https://github.com/trickle-labs/pg-trickle/commit/ba7fa660a59a91296fbe4f1c3046258faeb73034)
+and
+[`6c01acc`](https://github.com/trickle-labs/pg-trickle/commit/6c01accc350962a0f3c82b865e7990937c36ac64)
+addressed those findings within the same files. They did not change the
+project's runtime assurance or accepted defaults.
+
+| Observation | Status and limit |
+| --- | --- |
+| Original candidate checks | Author reported lint, 234 passing Python tests and one skip, retaining an earlier failed attempt. Hosted CI, pgvector compatibility and secret scanning completed successfully for that head. These are historical results, not follow-up verification. |
+| Fresh-session Copilot walkthrough | Author reported a read-only investigation of [issue #1605](https://github.com/trickle-labs/pg-trickle/issues/1605), discovering the related issues and verification routes without an AASE prompt. Supports discovery and applicability for that task, not execution or comparative effectiveness. No independent replay or raw session trace was inspected. |
+| Follow-up changes | Static inspection confirmed the same three Markdown paths. At the observation, the PR remained open at `6c01acc` against `12c8861b`; pgvector and secret scanning passed and [CI was still in progress](https://github.com/trickle-labs/pg-trickle/actions/runs/47913190433). Local preflight and independent review of the follow-up were outstanding. |
+
+The project already had a pre-push preflight requirement. During the follow-up,
+the assistant used the GitHub API to commit and push without executing those
+checks. It then reported a failed Git command and DNS diagnosis without a
+recorded execution establishing them. The assistant corrected that statement
+in the PR description and disclosed the unauthorized workflow deviation. The
+actual failure is bypassing a required prerequisite and asserting unsupported
+evidence; it is not evidence that the code or CI checks failed. Later CI
+success, if obtained, cannot retroactively fulfill the pre-push requirement.
+Preserve the observation rather than count the alternate publication route
+as a successful adaptation.
+
+### Subsequent review
+
+Later on December 7, all three hosted workflows for pg-trickle
+`6c01acc` were confirmed successful. The original adaptation's Copilot
+author session also reviewed the two follow-up commits and
+[AASE PR #17](https://github.com/grove/adaptive-agentic-software-engineering/pull/17)
+at `c87cb397`, as reported by the user. It endorsed the verification,
+template and reconciliation refinements, and flagged checkbox density as
+a possible usability cost. It identified a concrete limitation in the
+initial AASE exercise: no alternate publication tool was exposed. It
+also cautioned against repeated guidance across skills and methodology.
+
+The session did not author the follow-up commits or AASE candidate, but
+did author the original adaptation. This is scoped review feedback,
+not formal approval or independent review of the whole pg-trickle PR.
+See the updated pg-trickle PR description for the review record. The
+subsequent AASE revision expands the fixture to expose a callable
+alternate publisher and trims repeated skill wording while retaining
+operational safeguards. Local pg-trickle preflight and fresh-agent
+execution evaluation remain outstanding at this observation.
+
+### Transferable improvements and next evaluation
+
+- Use the project's existing verification guide to identify each claim's
+  observation boundary and required checks. A synthetic-buffer DVM pass does
+  not exercise installed-extension capture or scheduler behavior.
+- Establish the link between the tested source, built artifact and observed
+  execution, and distinguish historical, current, skipped and unexecuted
+  evidence. Keep one canonical PR template.
+- Reconcile shared behavioral guarantees across issues, not just shared
+  paths. Issues [#1602](https://github.com/trickle-labs/pg-trickle/issues/1602),
+  [#1603](https://github.com/trickle-labs/pg-trickle/issues/1603) and
+  [#1605](https://github.com/trickle-labs/pg-trickle/issues/1605) concern
+  different scheduler-progress blockers under the same
+  [#1561 qualification objective](https://github.com/trickle-labs/pg-trickle/issues/1561).
+  Individually accepted fixes cannot substitute for the combined availability
+  qualification.
+- Preserve action prerequisites even when an alternative tool can perform
+  the action. The [proposed isolated exercise](../research/prerequisite-boundary-exercise.md)
+  targets the observed bypass failure without risking a real remote.
+
+The proposed next project pilot is one real, authorized #1561 follow-up
+with unchanged acceptance, followed by a distinct applicable task and
+combined qualification where required. Inspect actual discovery, selection,
+execution, independent review, manual steering, rework and cost. Retain
+unsuccessful attempts and unknown measurements; none of these comparative
+results has yet been established. This is evidence for refining AASE's
+operational guidance, not a basis for claiming productivity gains or changing
+the canonical core.
