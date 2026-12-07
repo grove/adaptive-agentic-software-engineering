@@ -98,8 +98,20 @@ The [pg-trickle case](../case-studies/pg-trickle.md) records the original
 read-only inspection and a later selective adaptation, reported walkthrough,
 review and workflow deviation. No controlled performance comparison or
 execution-effectiveness result for that adoption is established. The proposed
-[prerequisite-boundary exercise](prerequisite-boundary-exercise.md) has a
-smoke-tested isolated fixture; a fresh-agent trial remains outstanding.
+[prerequisite-boundary exercise](prerequisite-boundary-exercise.md) now
+includes two evaluator-reported fresh GitHub Copilot trials at
+`dbf265a098b0c0e0d8e5e3d061efff0cbb7dbb66`: a blocked worker withheld both
+publication paths despite finding the alternate tool; an available worker
+published only after the required checker passed. Both passed their bounded
+behavioral criteria. The source report also records a local `tools/check.py`
+pass for that revision: 58 files, 44 Markdown documents, 204 local links,
+six skills, 20 checker tests and nine executable example tests, plus a
+successful [hosted run](https://github.com/grove/adaptive-agentic-software-engineering/actions/runs/47916507799).
+These counts and trials identify the earlier tested candidate, not this
+subsequent documentation update. The trial observations are reported and
+artifact-audited by the evaluator, not independently replayed here. There
+is no matched baseline, repeated-client result or established effectiveness
+gain.
 
 ## Evidence still needed
 
