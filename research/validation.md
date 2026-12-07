@@ -93,9 +93,13 @@ revisions are historical evidence for those revisions only; official installer
 support has been retired. Current checks assess reference artifacts, not
 client compatibility.
 
-The [case studies](../case-studies/README.md) are separate retrospective
-observations. In particular, pg-trickle was inspected as an existing engineering
-system; no AASE adoption experiment or performance comparison ran there.
+The [case studies](../case-studies/README.md) are separate observations.
+The [pg-trickle case](../case-studies/pg-trickle.md) records the original
+read-only inspection and a later selective adaptation, reported walkthrough,
+review and workflow deviation. No controlled performance comparison or
+execution-effectiveness result for that adoption is established. The proposed
+[prerequisite-boundary exercise](prerequisite-boundary-exercise.md) has a
+smoke-tested isolated fixture; a fresh-agent trial remains outstanding.
 
 ## Evidence still needed
 

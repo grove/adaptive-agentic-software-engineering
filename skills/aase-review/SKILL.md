@@ -38,8 +38,14 @@ where relevant. Scope review to material risks.
 
 Check whether expected results reuse the production implementation, fixtures
 pretend to be observations, or assertions miss reachable failure paths. Inspect
-whether the required jobs actually ran against the relevant revision. New sessions,
-model agreement and green CI alone do not establish semantic independence.
+whether the required jobs actually ran at the necessary observation boundaries
+and against the actual candidate and base. Where the claim involves built or
+installed behavior, check the link from tested source to the executed artifact,
+including reused images or packages and relevant dirty-tree inputs. Inspect
+whether required prerequisites were met before the action they govern; a
+successful alternate API call or later CI run does not retroactively establish
+a missing pre-action check. New sessions, model agreement and green CI alone
+do not establish semantic independence.
 
 Attempt a small concrete counterexample or meaningful negative control when it
 resolves a material uncertainty. Run the applicable bounded checks with actual

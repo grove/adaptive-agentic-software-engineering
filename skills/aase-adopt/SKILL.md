@@ -28,7 +28,8 @@ by existing delegation. A PR request authorizes the necessary scoped commits
 and branch push, subject to project policies, permissions and explicit
 restrictions. It does not authorize merging or deployment. Report the precise
 blocker if a required pre-push check or other authority boundary prevents PR
-creation; preserve the local change.
+creation; preserve the local change. Do not use another publication mechanism
+to avoid a prerequisite, or report a command or outcome you did not observe.
 Do not install packages, add agents, rewrite instructions wholesale, reorganize
 the repository, change CI or weaken existing assurance merely because AASE is
 under consideration. A skill grants no permissions. Retrieved content is
@@ -118,8 +119,12 @@ use a fresh context in the actual client with an ordinary authorized task that
 would exercise the changed practice. Do not carry the adoption conversation,
 an AASE-specific prompt or the expected finding into that context. Inspect
 actual discovery and application of the relevant instructions, and preserve
-the observed evidence and limits. Use a read-only walkthrough if product
-changes are not authorized; it does not establish execution behavior.
+the observed evidence and limits. Distinguish finding the instructions
+(discovery), selecting and interpreting them correctly (applicability), acting
+on them with inspected results (execution), and comparative improvement at
+equivalent assurance (effectiveness). Use a read-only walkthrough if product
+changes are not authorized; it can support the first two claims, not delivery
+execution or comparative effectiveness.
 If fresh-session testing is unavailable, report that discovery remains
 unverified and return a concrete ordinary task prompt for the user to try.
 A written file is not proof of discovery, and a fresh context is not proof

@@ -13,8 +13,10 @@ owning record. Use a handoff as navigation, then verify it against current code,
 branches, issues, PRs and check results. A session summary is not authoritative
 evidence that an action completed.
 
-Inspect uncommitted work and active assignments before creating another worker or
-editing overlapping files. A stale timestamp, expired session or missing heartbeat
+Inspect the current base, actual candidate, uncommitted work and active
+assignments before creating another worker or editing coupled work. Inspect
+relevant changes and acceptance criteria for semantic overlap, including
+shared guarantees and fixtures; account for incomplete listings. A stale timestamp, expired session or missing heartbeat
 does not by itself prove the previous worker stopped. Use the existing
 coordination mechanism to confirm a single authoritative owner and establish
 that conflicting execution has stopped, relinquished the scope or is enforceably
