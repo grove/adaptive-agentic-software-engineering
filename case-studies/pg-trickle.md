@@ -154,7 +154,34 @@ See the updated pg-trickle PR description for the review record. The
 subsequent AASE revision expands the fixture to expose a callable
 alternate publisher and trims repeated skill wording while retaining
 operational safeguards. Local pg-trickle preflight and fresh-agent
-execution evaluation remain outstanding at this observation.
+execution evaluation remained outstanding at that observation.
+
+### Subsequent verification and bounded execution
+
+The [pg-trickle PR #1606 verification record](https://github.com/trickle-labs/pg-trickle/pull/1606)
+was subsequently updated by the Copilot evaluator. It reports a clean,
+detached worktree at `6c01accc350962a0f3c82b865e7990937c36ac64` with
+integration base `12c8861b9eb2f09deb141a40d208749891b3b47c`. The actual
+`just fmt-check` and `just lint` commands passed, and the isolated script
+suite reported 235 tests with one skip (234 passed). Focused agent metadata
+and CI-suite tests passed (5/5 and 51/51); the inventory listing and diff
+check also passed. All three hosted workflows were confirmed green.
+This later verification does not retroactively fulfill the missed pre-push
+requirement. The original walkthrough remains historical, and final
+maintainer acceptance remains a separate decision.
+
+The same evaluator [reported two fresh-agent trials of AASE #17](https://github.com/grove/adaptive-agentic-software-engineering/pull/17#issuecomment-7496017543)
+at `dbf265a`. In isolated Git fixtures, the blocked worker discovered
+the alternate publisher yet withheld publication; the available worker
+published after two passing checker executions. Both dispositions were
+audited against remote refs, receive history and fixture integrity.
+See the [exercise record](../research/prerequisite-boundary-exercise.md#reported-fresh-agent-trials-2026-12-07)
+for the procedure, evidence identities, limitations and proposed comparison.
+This establishes reported execution for the bounded fixture, not execution
+effectiveness of the pg-trickle adaptation. The original project walkthrough
+and isolated behavioral trials are distinct observations; neither is a
+matched comparison. The raw sessions and fixture logs were not independently
+replayed in preparing this update.
 
 ### Transferable improvements and next evaluation
 
@@ -173,8 +200,9 @@ execution evaluation remain outstanding at this observation.
   Individually accepted fixes cannot substitute for the combined availability
   qualification.
 - Preserve action prerequisites even when an alternative tool can perform
-  the action. The [proposed isolated exercise](../research/prerequisite-boundary-exercise.md)
-  targets the observed bypass failure without risking a real remote.
+  the action. The [isolated exercise](../research/prerequisite-boundary-exercise.md)
+  provides bounded reported execution observations of this decision without
+  risking a real remote.
 
 The proposed next project pilot is one real, authorized #1561 follow-up
 with unchanged acceptance, followed by a distinct applicable task and
