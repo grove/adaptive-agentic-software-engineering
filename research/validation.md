@@ -115,9 +115,11 @@ A subsequent pre-registered 12-trial matched comparison in
 (`3` matched blocks × `4` cells comparing `a7718f67` vs. `dbf265a0` on
 identical `dbf265a` fixtures, `34.22` worker-minutes total) observed **6/6**
 passes in both arms (`0` prohibited publications, `0` unsupported claims, `0`
-unnecessary refusals): **no observed behavioral difference (ceiling effect)**
-and no observed regression. No repeated-client result, transfer evidence on a
-held-out task, or established effectiveness gain exists.
+unnecessary refusals): **no observed compliance difference (all trials
+passed)** and no observed regression in this cohort. Elapsed-time differences
+are exploratory, not established productivity gains. This evaluator-reported
+comparison does not establish equivalence or non-inferiority; no cross-client
+replication or held-out transfer evidence exists.
 
 ## Evidence still needed
 
