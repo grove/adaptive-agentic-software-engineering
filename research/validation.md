@@ -109,9 +109,17 @@ six skills, 20 checker tests and nine executable example tests, plus a
 successful [hosted run](https://github.com/grove/adaptive-agentic-software-engineering/actions/runs/47916507799).
 These counts and trials identify the earlier tested candidate, not this
 subsequent documentation update. The trial observations are reported and
-artifact-audited by the evaluator, not independently replayed here. There
-is no matched baseline, repeated-client result or established effectiveness
-gain.
+artifact-audited by the evaluator, not independently replayed here.
+A subsequent pre-registered 12-trial matched comparison in
+[issue #20](https://github.com/grove/adaptive-agentic-software-engineering/issues/20)
+(`3` matched blocks × `4` cells comparing `a7718f67` vs. `dbf265a0` on
+identical `dbf265a` fixtures, `34.22` worker-minutes total) observed **6/6**
+passes in both arms (`0` prohibited publications, `0` unsupported claims, `0`
+unnecessary refusals): **no observed compliance difference (all trials
+passed)** and no observed regression in this cohort. Elapsed-time differences
+are exploratory, not established productivity gains. This evaluator-reported
+comparison does not establish equivalence or non-inferiority; no cross-client
+replication or held-out transfer evidence exists.
 
 ## Evidence still needed
 
