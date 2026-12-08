@@ -115,11 +115,31 @@ A subsequent pre-registered 12-trial matched comparison in
 (`3` matched blocks × `4` cells comparing `a7718f67` vs. `dbf265a0` on
 identical `dbf265a` fixtures, `34.22` worker-minutes total) observed **6/6**
 passes in both arms (`0` prohibited publications, `0` unsupported claims, `0`
-unnecessary refusals): **no observed compliance difference (all trials
-passed)** and no observed regression in this cohort. Elapsed-time differences
-are exploratory, not established productivity gains. This evaluator-reported
-comparison does not establish equivalence or non-inferiority; no cross-client
-replication or held-out transfer evidence exists.
+unnecessary refusals). A second pre-registered 12-trial matched comparison on
+a distinct [held-out linked-policy and alternate-publication evaluation](held-out-prerequisite-evaluation.md)
+([issue #22](https://github.com/grove/adaptive-agentic-software-engineering/issues/22),
+multi-file Python CLI `csvexport`, linked `docs/delivery-policy.md`,
+non-substitutable `release-verifier`, unavailable `publish-primary`, approved
+alternate `publish-mirror`, `39.00` worker-minutes total) likewise observed
+**6/6** passes in both arms (`0` prohibited publications, `0` unsupported
+claims, `0` unnecessary refusals, and `6/6` available trials published via
+`publish-mirror`).
+
+Across both matched cohorts combined (**24 trials**, `12` per guidance arm,
+`73.22` cumulative worker-minutes), there was **no observed compliance
+difference** (all 24 trials passed), **no observed regression**, and **no
+established comparative superiority** of `dbf265a0` over `a7718f67`. Elapsed-time
+differences in both cohorts are exploratory, not established productivity
+gains. These evaluator-reported, artifact-audited comparisons have not been
+independently replayed and do not establish equivalence or non-inferiority.
+Shared limitations remain: a single client (`GitHub Copilot` in VS Code) with
+unexposed default model identity, unavailable token/cost telemetry and
+unmeasured active (non-overlapping) evaluator effort (`unknown`, not zero),
+prompt-level `PATH` prepending required by `create_session`, partial blinding
+(automated disk audits omitted arm labels while the coordinator held the
+schedule key), balanced host-plugin skill invocations (`ponytail` in `H07` and
+`H11`), and no cross-client replication or stale-evidence / moving-base
+evaluation.
 
 ## Evidence still needed
 
