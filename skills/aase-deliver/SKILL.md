@@ -33,7 +33,14 @@ and rework against the same approved outcome budget, including in-flight
 commitments. Use the available effort, elapsed time or cost measures appropriate
 to that budget; do not add unlike units or treat unknown usage as zero. Check
 remaining capacity before delegation and at each material reconciliation.
-Reserve capacity for required assurance; reduce or stop discretionary work
+Use accurate client-provided time, token, context, cost and effort signals where
+available and relevant, including enforced limits and outstanding commitments.
+Distinguish actual resource limits from estimates and advisory targets. Size
+budgets for the task and model, including recovery and required assurance; do not
+reuse another model's token allowance blindly. Prefer native effort controls
+where authorized over emphatic prompts or scripted reasoning. Keep hard limits
+in force; unavailable telemetry is unknown, not a fabricated countdown or reason
+to build a new metering system. Reserve capacity for required assurance; reduce or stop discretionary work
 when its expected benefit no longer justifies its cost. If the remaining
 required work exceeds the budget, record the blocker and seek authorization
 rather than omit assurance or silently increase the limit.
@@ -59,7 +66,9 @@ integration. Check actual client permissions; role labels do not isolate a worke
 Keep a runnable path throughout the change. Use the lowest effective check during
 iteration, then all checks required for the affected contract and integration.
 Use the project's test guide; a lower-layer pass cannot replace required
-system or operational evidence.
+system or operational evidence. Choose your own working cadence within those
+constraints. Avoid ritual self-checks or independent review of intermediate
+steps unless a real dependency, risk or governing policy warrants them.
 Verify expected behavior independently of implementation details where practical.
 Scale review to actual impact, including changes to tests, policy and checkers.
 

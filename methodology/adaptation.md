@@ -15,6 +15,7 @@ An observation can challenge the current strategy without proving that a redesig
 | Review or CI queues grow while output increases | Should capacity move from implementation to completion and assurance? |
 | A worker repeatedly stops despite ready authorized work | Is continuation state missing, or is execution limited by the client? |
 | The same failure survives new instructions | Is the instruction actionable, discoverable and supported by tools? |
+| A model, client or tool upgrade changes the cost or capability of a practice | Does the practice still solve a current problem, or does it duplicate a native capability? |
 
 First distinguish a known correction from an unresolved structural question. Fix and verify a known defect directly. An incident may require immediate containment before investigation. Repeatedly convening an architecture review for ordinary fixes adds delay without resolving uncertainty.
 
@@ -122,6 +123,33 @@ cases that formerly needed it and ordinary cases it may have slowed down.
 If the required outcome and assurance are preserved and the burden falls,
 propose retiring the rule through its owner. Do not disable a governing check
 or change the evaluation standard to justify the experiment.
+
+A material model, client or tool change is an opportunity to reassess existing
+scaffolding, not a requirement to audit every task or a reason to remove rules
+on reputation alone. Distinguish governing commitments from discretionary
+procedures and compensations for earlier model limitations. Inspect the actual
+loaded instructions, tool interfaces and delegation behavior; the repository's
+intended configuration may not match the runtime. Look for repeated checks,
+scripted reasoning, fixed sequences, overlapping tools, required delegation
+without an independent-assurance need, and artificial effort cues. Prefer a
+simpler native or general-purpose mechanism when it serves the same need within
+the existing permission and isolation boundaries. Keep narrow tools that enforce
+a real boundary or demonstrably improve outcomes.
+
+Compare removal, replacement and retention against the same acceptance and
+assurance on representative work, including the original failure mode and a
+further case not used to tune the alternative. Account for any work displaced
+to a reviewer or another tool. Record the affected model/client configuration,
+reason for retaining or retiring the practice, and how to restore it if needed.
+Make retained guidance conditional where appropriate, explaining its purpose
+and applicability. Use the [harness ablation pilot](../research/harness-ablation-pilot.md)
+when a cross-model comparison is worth the cost.
+
+For unattended work, an existing issue, log or scoped reporting tool can expose
+missing context, misleading resource signals, broken tools or unnecessary
+instructions to the learning loop. Preserve observations and their limits;
+reports are evidence for investigation, not permission to change the harness.
+Do not introduce a separate reporting system without a demonstrated need.
 
 ### Look beyond recurring savings
 

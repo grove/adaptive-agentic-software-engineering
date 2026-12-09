@@ -136,6 +136,7 @@ For the sampled delivery path, decide what to:
 | Adapt | Improve a local mechanism in place, using project conventions. |
 | Introduce | Add the smallest missing practice or optional capability that addresses a demonstrated problem or necessary first-project condition. |
 | Omit or defer | Avoid additions with no demonstrated need, defer uncertain benefits to a later case, and identify any remaining required assurance or blockers. |
+| Retire or simplify | Compare removing an existing discretionary practice or replacing it with an adequate native capability; preserve governing commitments and required assurance. |
 
 These decisions are not a checklist of artifacts to create. Existing issue
 trackers, CI, review rules, instructions and team conventions may already meet
@@ -144,7 +145,8 @@ same as satisfying its obligation through an alternative mechanism.
 
 Record the decision in the current issue, plan or PR if it needs to survive the
 session. Choose at most one first improvement or a reason to leave the baseline
-unchanged. For a pilot, state the expected benefit, unchanged acceptance and
+unchanged. An improvement can be subtractive; see the
+[adaptation guide](../methodology/adaptation.md#direct-learning-at-a-constraint). For a pilot, state the expected benefit, unchanged acceptance and
 assurance, comparison conditions, owner, budget and retain/refine/remove
 criterion. Consult the reference skills, specialist briefs or templates only
 if they help that pilot. Adopt no new layout, dependency or approval gate by
