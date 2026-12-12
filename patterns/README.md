@@ -102,6 +102,18 @@ Inspect a bounded sample of completed, failed and abandoned work. Record the obs
 
 **Evaluate:** report sample and observation limits, preserve counterexamples, and retire an ineffective practice. Use the [research protocol](../research/README.md) when making broader claims.
 
+## 11. Cost-aware adaptive execution
+
+**When to use it.** Routine work and consequential decisions alternate within a task. A handoff can cost more than finishing a small step with context already in hand.
+
+**How to choose.** Ask what is uncertain, what a mistake would cost and how reliably an independent check would expose it. Use deterministic tools where they suffice. Compare direct work with delegation, including required reading, coordination and likely corrections. Choose model capability and reasoning effort for the current question. Preserve [required context](../methodology/README.md#c3-load-sufficient-context), [independent assurance](../methodology/README.md#c6-apply-independent-assurance) and [budget limits](../methodology/README.md#c8-bound-adaptation-and-its-claims).
+
+**Illustration.** Running the [receipt tests](../examples/delivery/README.md#3-verify-from-expectations) is mechanical. Suppose a check accepts a retry that returns the current total. Investigate the expected result before trying another patch. If a later event changed the total from 5 to 3, the original receipt still says 5. Once that distinction is independently established, a worker can reuse the example’s literal receipts and replay the fixture.
+
+**Cost and failure modes.** Repeated cheap attempts can shift work to reviewers. Escalate the unresolved question when checks disagree or attempts produce no new evidence. Lower effort again when the answer makes execution routine. If the same question keeps returning, consider simplifying the design or encoding the answer in a reusable check.
+
+**Evaluation.** Compare [delivery cost at equivalent assurance](../research/README.md#compare-execution-choices). A lower model price can coexist with more rework or missed defects.
+
 ## Common anti-patterns
 
 | Symptom | Why it fails | Small corrective action |

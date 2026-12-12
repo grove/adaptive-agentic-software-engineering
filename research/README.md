@@ -159,6 +159,44 @@ from the second benefit and report total cost. Neither a cheaper second task nor
 a successful transfer establishes sustained compounding or wider organizational
 value.
 
+## Compare execution choices
+
+**Optional hypothesis.** [Choosing effort for each step](../patterns/README.md#11-cost-aware-adaptive-execution)
+can reduce the cost of independently accepted outcomes. Start with one matched
+comparison under the [local pilot protocol](#design-a-fair-local-pilot). Hold
+required reading, acceptance and independent evaluation constant. Include a
+routine case and a case where a plausible solution fails an independent check.
+Observe whether the worker recognizes the failure and changes course within budget.
+
+If the project also wants to test how workers receive context, consider a
+four-way comparison within the same reading rules and budget.
+
+| Allocation | Current context delivery | Proposed context delivery |
+| --- | --- | --- |
+| Current | A | B |
+| Adaptive | C | D |
+
+Compare A with C and B with D to assess allocation. Compare A with B and C
+with D to assess context delivery. Report whether the effect of one change
+depends on the other. Comparing only A with D cannot isolate either effect.
+
+For each condition report how many assigned outcomes were independently
+accepted and the disposition of every attempt. Where costs
+are attributable, divide total agent and infrastructure cost across **all**
+attempts, including handoffs, review, corrections and abandoned work, by the
+number of equivalent independently accepted outcomes. With no acceptances,
+report spend and zero successes. The ratio is undefined in that case. If billing
+is unknown, report available input and output by model and effort, separating cached
+from uncached input and counting each response once across delegates and owner.
+Keep elapsed time, human intervention, rework and missed defects visible alongside
+cost. Reject apparent savings achieved by weakening assurance.
+
+To test [capability inheritance](#evaluate-capability-inheritance), hold allocation
+fixed first and compare the effort to develop a distinct capability with and
+without a previously built check or tool. Then test whether a less costly
+executor can deliver that capability with the same assurance. Include the
+original investment and upkeep before claiming a net saving.
+
 ## Follow an improvement across disciplines
 
 A local engineering comparison may establish better recovery, judgment or
