@@ -7,7 +7,8 @@ python3 tools/check.py
 ```
 
 The command prints the Python and Git versions, inspects local documentation and
-skill metadata, runs checker controls, then runs the receipt example's tests.
+skill metadata, runs checker controls, then runs the receipt and empirical
+decision examples' tests.
 Any reported error, failed test or suite discovering zero tests produces a nonzero
 exit status. It uses the standard library, no network requests, no credentials and
 no package installation.
@@ -106,8 +107,10 @@ python3 -B -m unittest discover -s tools -p 'test_*.py' -v
 
 The receipt suite exercises the tutorial's bounded behavior and deliberately
 broken variants. See the [delivery example](../examples/delivery/README.md) for the
-contract and limits. Both suites run as subprocesses with an explicit repository
-working directory and a 60-second timeout; Git commands have a 15-second timeout.
+contract and limits. The [empirical decision example](../examples/empirical-decision/README.md)
+tests a deterministic FIFO/LRU trace model and its CLI, not agent judgment.
+Each suite runs as a subprocess with an explicit repository working directory
+and a 60-second timeout; Git commands have a 15-second timeout.
 The child runner inspects the discovered test count and the unittest result
 directly. It rejects an empty suite instead of accepting unittest's default
 successful exit when no tests are discovered. The standalone unittest command
