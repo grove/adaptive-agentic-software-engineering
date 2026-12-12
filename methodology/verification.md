@@ -150,7 +150,16 @@ Give the reviewer access to the minimum evidence handoff, in the existing issue 
 
 Link existing records rather than create a form or copy logs. The reviewer derives expectations from the governing contract and raw evidence before relying on the author's explanation or preferred solution, where practical. A handoff is not a verdict: independently inspect the actual path, evidence and gaps, and identify the checks actually executed. If required inputs cannot be recovered, report the missing evidence and do not clear the affected claim.
 
-Review depth follows risk. A small correction may need a focused diff and regression review. Shared invariants, durable formats, permissions, critical dependencies and verification policy need broader scrutiny of their affected boundaries. Do not manufacture independence by relabeling the implementation agent's own conclusions.
+Review depth follows risk. Distinguish discretionary feedback during an agent's
+work from required independent assurance at meaningful engineering boundaries.
+Let the owner choose the internal feedback cadence; repeated self-confirmation
+or review of every intermediate action is not additional evidence by itself.
+Retain earlier review when a dependency, irreversible action, applicable policy
+or material risk requires it. A final review cannot repair a missed required
+precondition. When evaluating a simpler review cadence, keep required evidence,
+independence and approval boundaries fixed.
+
+A small correction may need a focused diff and regression review. Shared invariants, durable formats, permissions, critical dependencies and verification policy need broader scrutiny of their affected boundaries. Do not manufacture independence by relabeling the implementation agent's own conclusions.
 
 At integration, reconcile the current head and base with reviewed and tested content. Concurrent changes can introduce an interaction absent from either branch's test run. Revalidate the changed interaction and obtain required current evidence. Reuse unaffected evidence when its identity and scope remain valid; indiscriminately rerunning every campaign is not the objective.
 

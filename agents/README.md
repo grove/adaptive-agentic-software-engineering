@@ -23,7 +23,11 @@ fix with an adequate regression needs neither a new reproducer nor an architect;
 a non-performance change with no material resource risk needs no benchmark
 campaign. An ordinary qualified reviewer can cover overlapping concerns. Humans
 or other qualified agents can fill these responsibilities directly. There is
-no required roster of roles.
+no required roster of roles. Let the outcome owner choose the work division
+and context needed for each assignment; a general-purpose delegate or direct
+execution may be a better fit than a predefined specialty. Where independent
+assurance is required, retain the actual independence and permission boundaries
+regardless of how capable the primary model becomes.
 
 ## Use the briefs directly
 

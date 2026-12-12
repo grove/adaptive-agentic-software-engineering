@@ -78,9 +78,15 @@ For the chosen scope, classify concrete practices and existing mechanisms:
 | Adapt | A local change can close an observed gap without replacing what works. |
 | Introduce | A missing capability addresses an observed need or a necessary first-project condition. |
 | Omit or defer | A proposed addition has no justified benefit or needs more evidence. |
+| Retire or simplify | An existing discretionary mechanism appears redundant or has an adequate native replacement; compare it with the baseline before retaining the change. |
 
 Do not omit a mandatory assurance or adopted core obligation and claim that it
 is fulfilled. An alternative local mechanism may fulfill the same obligation.
+Inspect the instructions and capabilities the actual client loads. Consider
+removing stale model-specific guidance, redundant checks or unnecessary mandatory
+delegation before adding more structure. Preserve governing constraints and
+required independent assurance. A model upgrade alone is not evidence that a
+practice can be removed; exercise the failure mode it was intended to address.
 Use project-native issues, tests, CI and review before introducing parallel
 records or tooling. Consult only useful reference skills or roles. Prefer
 project-owned procedures with actual local commands, contracts and records;
@@ -131,7 +137,7 @@ of independent review.
 ## Return a compact adoption decision
 
 Return the examined scope and revision, observed evidence and unknowns, proposed
-adoption scope, the relevant preserve/adapt/introduce/omit decisions with reasons,
+adoption scope, the relevant preserve/adapt/introduce/omit/retire decisions with reasons,
 and one pilot or a reason to retain the baseline. Name any optional capabilities
 to use and why, and any necessary authority or evidence still missing.
 

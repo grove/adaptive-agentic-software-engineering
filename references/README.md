@@ -5,7 +5,8 @@ understandable, verifiable and adaptable. These sources supply useful mechanisms
 and failure reports. They do not establish that AASE, a particular tool, or a
 larger agent team improves delivery performance.
 
-The register records the material inspected on **2026-12-05**. Repository links
+The register records the material initially inspected on **2026-12-05**, with
+later additions identified by their inspection dates. Repository links
 pin the inspected revision; article links identify the dated publication. Follow
 the pinned links when checking a claim. Follow upstream separately when assessing
 current behavior. The extraction and conflict-resolution method is described in
@@ -256,6 +257,35 @@ available as work passes between responsibilities.
 agent, document or meeting. Use specialist work where it contributes expertise or
 independent observation. Describing current BMad as invariably requiring a large
 simulated team would ignore its documented small-change path.
+
+### 13. Anthropic: reassess scaffolding as models improve
+
+**Inspected 2026-12-09:** Lance Martin,
+[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/),
+2026-12-08. **Evidence:** reported controlled variations on a toy support-desk
+benchmark, engineering examples and current Claude-specific recommendations.
+
+The article identifies costs from obsolete checks, overprescribed workflows,
+forced delegation, narrow overlapping tools and inaccurate or poorly sized
+resource cues. It recommends evaluating the effect of removing such structure,
+using native effort controls and exposing accurate runtime limits. Its
+`prompt-audit` and `harness-audit` commands are optional provider-specific
+ways to identify candidates; retained observations from unattended runs can
+help identify additional problems.
+
+**AASE adopts:** use [subtractive learning](../methodology/adaptation.md#direct-learning-at-a-constraint)
+to compare the current approach with a simpler one after material capability
+changes. Preserve actual acceptance, authorization, independent assurance and
+enforced limits while allowing agents to choose execution. The
+[harness ablation pilot](../research/harness-ablation-pilot.md) proposes testing
+these choices across models at equivalent guarantees.
+
+**Conditional:** prefer native controls where available and supported by the
+project. Normative obligations are commitments, not effort boosters; a narrow
+tool may enforce a necessary boundary. The reported benchmark is not a software
+engineering evaluation of AASE and does not establish its productivity, an
+optimal budget or the general superiority of a smaller harness. AASE has not
+executed the article's audits or replicated its measurements.
 
 ## Related engineering research
 

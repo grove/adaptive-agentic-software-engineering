@@ -111,6 +111,17 @@ budget-exhausted and abandoned runs in the denominator, with their dispositions.
 Explain exclusions and when they were decided. A broad claim based only on the
 successful cases is misleading even when those cases are reproducible.
 
+## Evaluate model-dependent scaffolding
+
+A practice that helped an earlier model can be redundant or harmful after a
+model or runtime change. Test removal as well as addition. The optional
+[harness ablation pilot](harness-ablation-pilot.md) compares the native baseline,
+a minimal outcome contract, selected procedures and a calibrated configuration
+across model versions. Start with a single matched contrast when that can answer
+the decision; preserve acceptance, permissions and required assurance. Treat
+resource usage, model configuration and independent outcomes as observations,
+not a claim that less scaffolding is always better.
+
 ## Evaluate capability inheritance
 
 **Status: optional research direction, no comparative results.** The

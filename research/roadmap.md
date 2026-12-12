@@ -60,6 +60,7 @@ conditional on that evidence, includes:
 | Recovery duplicates active work | Improve reconciliation or add an enforced ownership mechanism | Interruption cases including delayed or ambiguous workers |
 | Required evidence is too costly to run often | Separate fast feedback from full qualification | Equal acceptance with measured lower total feedback cost |
 | More agents increase integration delay | Reduce parallelism or assign review capacity | Comparable outcomes and full elapsed/effort measurements |
+| A model or runtime change may make guidance redundant | Test removal or a native replacement | [Matched harness ablation](harness-ablation-pilot.md) at equivalent acceptance and assurance |
 
 Add client adapters or tooling only after an observed need. Preserve portable
 semantics and make enforcement claims specific to the actual runtime. Do not
