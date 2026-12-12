@@ -8,6 +8,7 @@ AASE adoption or measurements of agent productivity.
 | --- | --- |
 | [Receipt ledger](delivery/README.md) | One observable contract, runnable implementation, independent expected results and deliberate defect controls |
 | [Existing service](existing-project.md) | Improve one delivery constraint without restructuring the repository |
+| [Empirical decision](empirical-decision/README.md) | Choose between alternatives using a small workload probe, and evaluate whether an agent acquires the evidence |
 
 The [validation record](../research/validation.md) identifies the exercises
 actually performed on this package. The [research protocol](../research/README.md)
