@@ -37,6 +37,10 @@ Examine:
 - Whether isolation and permissions are enforced or only requested in text.
 - Whether an interrupted worker could resume without duplicating active work.
 - Whether recurring special cases, rework or waiting have an evidenced cause.
+- How the owner [allocated effort](../../methodology/README.md#c9-allocate-resources-to-the-work)
+  as uncertainty changed. Compare available and observed model, effort, tool
+  and delegation choices with the checks, failed attempts and reviewer work.
+  What should carry over to a similar task? Mark unobserved choices unknown.
 
 Classify each relevant finding as adequate for this scope, observed concern,
 unknown, or out of scope with a reason. Missing evidence is unknown; it is not

@@ -94,7 +94,7 @@ flowchart TD
 
 ### Delivery
 
-Recover the current objective, integrated baseline, active work and applicable policies. Choose a ready increment that advances the critical path or removes a material risk. Assign one owner to a coupled change. Parallelize work when prerequisites, ownership and integration boundaries permit it.
+Recover the current objective, integrated baseline, active work and applicable policies. Choose a ready increment that advances the critical path or removes a material risk. [Allocate effort](#c9-allocate-resources-to-the-work) as the work changes. Assign one owner to a coupled change. Parallelize work when prerequisites, ownership and integration boundaries permit it.
 
 Implement the increment, run the lowest effective checks, obtain the required independent assessment, and integrate only within the delegated authority. After integration, reconcile actual state and outstanding obligations. Continue ready authorized work; completion of a task or agent session is not automatically completion of the outcome.
 
@@ -145,6 +145,14 @@ Before integration, the integrator MUST verify applicable successful checks and 
 ### C8. Bound adaptation and its claims
 
 Material investigations MUST have an explicit question, a baseline, a finite budget and a disposition. The owner MUST stop or redirect an investigation when its limit is reached or evidence no longer supports its value. Budget exhaustion does not waive required assurance. Preserve the result and next action once in the owning record. Describe an untested improvement as a hypothesis and a single successful application as a scoped observation.
+
+### C9. Allocate resources to the work
+
+For each task, the outcome owner MUST choose how to execute it, including the model and reasoning effort wherever those choices are available and authorized. Consider deterministic tools, direct work and delegation within the approved budget. Weigh uncertainty, consequences of error and how reliably checks can expose mistakes against expected total delivery cost, including context, coordination, review and rework. Reserve capacity for required assurance. Keep suitable defaults. With fixed settings, adapt the work using the controls that remain available.
+
+The owner MUST use relevant prior outcomes when available and revisit the choice when evidence changes that balance. Focus extra effort on unresolved questions and scale back when routine execution suffices. For decisions that materially affect delivery, the owner MUST preserve the result, including failures or corrections, its limits and what to keep or change next time in the existing work record. Unknown costs stay unknown. Routine choices need no separate report.
+
+The [execution pattern](../patterns/README.md#11-cost-aware-adaptive-execution) illustrates one approach. Projects choose their own models and mechanisms.
 
 ## Apply proportionate assurance
 

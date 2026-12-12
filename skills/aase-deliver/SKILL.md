@@ -52,6 +52,14 @@ material uncertainty. State its independent expected result and required failure
 behavior before implementation. Keep later work coarse. Inspect suitable existing
 code and dependencies before adding a mechanism.
 
+[Allocate effort](../../methodology/README.md#c9-allocate-resources-to-the-work)
+for the task at hand. Check which settings you can actually change. Choose
+tools, direct work or delegation and, where authorized and supported, select the model and
+reasoning effort. Use comparable outcomes, including failed attempts. Weigh
+uncertainty, impact and the ability to detect errors against setup, handoff,
+review and correction costs. Keep suitable defaults. With fixed settings,
+adjust tools, task breakdown or sequencing.
+
 Use one accountable owner per coupled change. Confirm ownership before shared
 mutations; reconcile current work and semantic dependencies, not just paths.
 Use aase-resume for interrupted or contested assignments. If exclusive
@@ -93,6 +101,13 @@ Integrate only if authorized, ownership is confirmed and the applicable checks
 and review cover the actual integration revision and current base. If the head or
 base changes, assess the interaction and revalidate affected evidence. Reuse justified unaffected results.
 Merge, capability acceptance and release remain separate acts.
+
+Revisit allocation when a check exposes a gap, attempts stall or the hard
+question is resolved. Target the uncertainty, then reduce effort for routine
+work. If the choice materially affected delivery, record what happened,
+including failed attempts, known costs or gaps and what to keep or change
+next time in the existing work record. Distinguish settings actually used
+from requested ones.
 
 After a subtask or PR finishes, reconcile outstanding acceptance and proceed with
 the next defensible authorized action. While waiting, advance unaffected ready

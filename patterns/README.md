@@ -104,6 +104,8 @@ Inspect a bounded sample of completed, failed and abandoned work. Record the obs
 
 ## 11. Cost-aware adaptive execution
 
+This is one way to meet the [owner’s allocation duty](../methodology/README.md#c9-allocate-resources-to-the-work).
+
 **When to use it.** Routine work and consequential decisions alternate within a task. A handoff can cost more than finishing a small step with context already in hand.
 
 **How to choose.** Ask what is uncertain, what a mistake would cost and how reliably an independent check would expose it. Use deterministic tools where they suffice. Compare direct work with delegation, including required reading, coordination and likely corrections. Choose model capability and reasoning effort for the current question. Preserve [required context](../methodology/README.md#c3-load-sufficient-context), [independent assurance](../methodology/README.md#c6-apply-independent-assurance) and [budget limits](../methodology/README.md#c8-bound-adaptation-and-its-claims).

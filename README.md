@@ -108,8 +108,9 @@ agent personas.
 
 The owner runs three connected loops:
 
-1. **Delivery:** understand the current state, choose a ready increment, implement,
-   verify and integrate within the delegated authority.
+1. **Delivery:** understand the current state, choose a ready increment,
+   [allocate effort](methodology/README.md#c9-allocate-resources-to-the-work),
+   implement, verify and integrate within the delegated authority.
 2. **Adaptation:** investigate a material problem with the approach, compare a
    bounded alternative against the current approach, and act on the result.
 3. **Learning:** inspect recurring delivery failures and test a change to the

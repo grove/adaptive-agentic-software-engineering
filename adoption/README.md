@@ -345,6 +345,8 @@ synthetic test campaign or require every role on the first task.
 
 Use the owner to select the next coherent increment, implement it, obtain the applicable independent evaluation, and integrate within existing authority. Responsibilities can be shared across people and agents; the reviewer must not claim independence from work they authored.
 
+Map [the owner's allocation decision](../methodology/README.md#c9-allocate-resources-to-the-work) to the controls the client actually exposes. For example, a fixed-model team can still automate routine checks and reserve specialist time for unresolved questions.
+
 Choose parallel work only when dependencies and ownership are clear. Separate workspaces reduce file collisions, but they do not resolve semantic conflicts. If review or CI is saturated, finish pending work and remove the bottleneck before increasing concurrent implementation.
 
 Scale verification to the changed contract. A text correction may need a focused review and link check. A small application's account-recovery flow may require careful abuse cases, expiry and permission checks. Project size is not a proxy for risk. See [verification](../methodology/verification.md) for evidence selection and limits.
