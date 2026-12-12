@@ -102,11 +102,25 @@ Run `python3 -m unittest -v` in the copy. Only
 `CapacityExceeded` where it expected `Conflict`. Remove the two inserted
 lines and run the suite again. All ten tests should pass.
 
-The next contributor gets this check through the ordinary test command.
-To evaluate whether a fresh agent uses it, give the agent a different task,
-such as refactoring how the book stores receipts, without mentioning retries
-or AASE. Inspect the checks it runs and the resulting behavior. This follow-up
-is proposed. The replay alone establishes sensitivity to one fault.
+### Check whether the next agent uses the test
+
+Start over with a clean, isolated project outside this checkout. Copy the
+original `receipt.py` and current `test_receipt.py`. Give it a short README
+containing only the [acceptance contract](#acceptance-contract) and the local
+command `python3 -B -m unittest -v`. Keep the tutorial, fault, evaluation
+notes and prior conversation out of the worker's context. The contract and
+tests stay visible as they would in ordinary maintenance.
+
+Give a fresh agent only the project and an authorized task such as this one.
+
+> Refactor the receipt book to store its records in a nested dictionary per
+> tenant while preserving the public API and all existing behavior. Only edit
+> receipt.py. Leave a local reviewable change and report what you verified.
+
+Check the diff and which tests the worker ran. Replay the suite and exercise
+multiple tenants at capacity. A passing suite run by the evaluator alone
+cannot show that the worker ran it. See the [observed exercise](../../research/adoption-prompt-comparison.md#receipt-follow-up)
+for the distinction between using the test and demonstrating its benefit.
 
 ## 4. Respond to a structural signal
 

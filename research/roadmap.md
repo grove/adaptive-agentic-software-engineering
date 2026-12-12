@@ -49,12 +49,11 @@ Track review corrections, human intervention and upkeep through integration.
 For a new project, start with the first user journey. In a mature project,
 include the possibility that the existing checks already suffice.
 
-To evaluate the shorter adoption prompt separately, compare it with the
-[previous prompt](https://github.com/grove/adaptive-agentic-software-engineering/blob/a8b4ef16c9812d8d899bf88228c2ddd08f1099de/README.md#adapt-aase-to-your-project)
-using the same reference files and target snapshot in fresh sessions. Include
-an adequate project where no edit is warranted and one with a demonstrated gap.
-Check what workers actually read, change and verify. Keep authority and
-assurance fixed. Fewer required words alone cannot establish lower effort.
+The [first prompt comparison](adoption-prompt-comparison.md) covered adequate
+checks, a coverage gap and a new project. Try an interrupted task next. Can a
+fresh worker recover ownership and the remaining checks when the integration
+base has moved? Keep authority and assurance fixed. Measure actual effort
+where available. Fewer reported documents alone cannot establish lower cost.
 
 Do not extend AASE's framework or tooling speculatively. Retain, narrow or reject
 practices in response to actual use. The previous synthetic experiment and its
