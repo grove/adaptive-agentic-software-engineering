@@ -34,7 +34,7 @@ For example:
 > the target project's current delivery path and recommend the smallest
 > useful project-native improvement, or no change. Keep it read-only.
 
-For persistent adoption, use the [default adoption prompt](../adoption/README.md#start-with-a-coding-agent). After adaptation, future agents should discover the local practices through their normal project instructions without being told to use AASE.
+For persistent adoption, use the [default adoption prompt](../README.md#adapt-aase-to-your-project). After adaptation, future agents should discover the local practices through their normal project instructions without being told to use AASE.
 
 For a delivery assignment, provide `skills/aase-deliver/SKILL.md`, the
 authorized objective, acceptance, budget and endpoint. A reference skill can

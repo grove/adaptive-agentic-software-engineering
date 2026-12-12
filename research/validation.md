@@ -27,10 +27,12 @@ constructs are checked. A successful check validates that stated subset, the
 checker controls and the receipt contract cases. It does not inspect external
 URL availability or judge the methodology's semantic correctness.
 
-The receipt suite contains eight contract tests and one negative-control test
+The receipt suite in that run contained eight contract tests and one negative-control test
 with three deliberately broken implementations. The three controls must fail
 their intended assertion with no harness error. See the
-[example](../examples/delivery/README.md) for the contract and limits.
+[example](../examples/delivery/README.md) for the contract and limits. A later
+[regression exercise](../examples/delivery/README.md#turn-a-missed-interaction-into-a-regression-test)
+covers conflicting retries at capacity.
 
 ## Independent artifact review
 

@@ -22,10 +22,10 @@ the task. A production system would need a different, explicitly accepted scope.
 | --- | --- |
 | First `(tenant, event_id, delta)` | Apply delta to that tenant and return its new total |
 | Same identity and same delta | Return the original receipt, even after later events |
-| Same identity and different delta | Raise `Conflict`; preserve every record and total |
+| Same identity and different delta, even at capacity | Raise `Conflict` and preserve every record and total |
 | Same event ID in different tenants | Treat each event independently |
 | New event when retention capacity is full | Raise `CapacityExceeded`; preserve all state |
-| Retry when capacity is full | Return its original receipt without consuming capacity |
+| Same identity and same delta at capacity | Return its original receipt without consuming capacity |
 | Invalid input | Raise `ValueError` before changing state |
 
 Identifiers contain 1–64 characters. Delta is an integer in the inclusive range
@@ -75,6 +75,38 @@ data derivation independent of the production calculation; **they do not create
 independent authorship**. A separate reviewer should derive further cases from
 the contract and inspect both the implementation and the assertions. The validation
 record identifies any such review actually performed.
+
+### Turn a missed interaction into a regression test
+
+In the [PR #26 exercise](https://github.com/grove/adaptive-agentic-software-engineering/pull/26),
+a deliberately faulty ledger passed all nine original tests. They checked a
+conflict with room to spare and an identical retry at capacity. What happens
+when the payload changes **and** the book is full?
+
+Fill a one-event book with `("a", "1", 5)`. A retry with delta `6` reuses an
+existing identity, so the book must raise `Conflict` and leave its snapshot
+unchanged. Only a new identity needs another slot. The implementation already
+handles this correctly. The missing piece was a test that would catch a regression.
+
+To replay the fault, use a disposable copy of this directory. Inside the
+`previous.delta != delta` branch in `receipt.py`, insert these lines just
+before `raise Conflict`, at the same indentation as that statement.
+
+```python
+if len(self._records) >= self.max_events:
+    raise CapacityExceeded("event capacity reached")
+```
+
+Run `python3 -m unittest -v` in the copy. Only
+`test_conflicting_retry_at_capacity` should report an error, with
+`CapacityExceeded` where it expected `Conflict`. Remove the two inserted
+lines and run the suite again. All ten tests should pass.
+
+The next contributor gets this check through the ordinary test command.
+To evaluate whether a fresh agent uses it, give the agent a different task,
+such as refactoring how the book stores receipts, without mentioning retries
+or AASE. Inspect the checks it runs and the resulting behavior. This follow-up
+is proposed. The replay alone establishes sensitivity to one fault.
 
 ## 4. Respond to a structural signal
 

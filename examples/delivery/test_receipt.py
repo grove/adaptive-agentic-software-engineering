@@ -33,6 +33,14 @@ class ReceiptContract(unittest.TestCase):
             book.apply("a", "1", 6)
         self.assertEqual(book.snapshot(), before)
 
+    def test_conflicting_retry_at_capacity(self):
+        book = self.book_type(max_events=1)
+        book.apply("a", "1", 5)
+        before = book.snapshot()
+        with self.assertRaises(Conflict):
+            book.apply("a", "1", 6)
+        self.assertEqual(book.snapshot(), before)
+
     def test_capacity_failure_does_not_change_state(self):
         book = self.book_type(max_events=1)
         book.apply("a", "1", 5)
