@@ -6,46 +6,12 @@ This guide applies the [core methodology](../methodology/README.md). Its steps a
 
 ## Start with a coding agent
 
-### 1. Open your project and paste this prompt
+### 1. Open your project and use the adoption prompt
 
-Open the target repository in your usual coding agent (not the AASE
-repository). Start with the project's normal workspace and permissions.
-The same prompt works for an existing project or a new one.
-
-```text
-Adapt this project to Adaptive Agentic Software Engineering (AASE):
-https://github.com/grove/adaptive-agentic-software-engineering
-
-Read methodology/README.md, adoption/README.md and
-skills/aase-adopt/SKILL.md from a reviewed AASE revision. Record the revision.
-Use AASE as a reference, not a dependency.
-
-Assess one representative change, or the first intended user journey in a
-new project. Preserve what works. Identify which practices would help and
-make the smallest justified local improvement, or explain why none is needed.
-
-Make the adopted practices discoverable through AGENTS.md (or this coding
-agent's actual project entry instructions) and existing project-native skills,
-tests and workflows. Keep instructions concise and specific to this project.
-Future agents should use them without being told to use AASE.
-
-You may make bounded local engineering-environment edits and run safe local
-checks. Preserve existing policies, acceptance, assurance and unrelated work.
-Do not install AASE, change product behavior or weaken checks.
-
-Finish at the authorized endpoint: a local reviewable change by default, or a
-pull request when requested or already authorized by existing delegation.
-Authorization to create a PR includes the necessary scoped commits and branch
-push, subject to existing project policies, permissions and explicit
-restrictions. Do not merge or deploy without the applicable authority.
-Stop the affected work if additional authority is needed.
-
-Verify the improvement and its discoverability in a fresh agent session
-with an ordinary task, without mentioning AASE, if supported. Otherwise
-report the limitation and give me a prompt to run in a fresh session.
-Leave a reviewable change and report what changed, why, actual evidence,
-remaining limitations and how to continue normal development.
-```
+Open the target repository in your usual coding agent with the project's
+normal permissions. Paste the [adoption prompt](../README.md#adapt-aase-to-your-project).
+It starts with the self-contained [adoption procedure](../skills/aase-adopt/SKILL.md).
+Use this guide for questions that arise as you work.
 
 The prompt delegates the assessment, selection of one useful improvement,
 bounded local edits and safe checks. The agent should do these within the
@@ -116,15 +82,11 @@ agent can read the reviewed reference remotely, no clone is needed.
 
 ## Decide what to adopt
 
-Start with a decision about the project, not a package installation. Read the
-core to understand the principles and its adoption boundary. The
-[aase-adopt reference procedure](../skills/aase-adopt/SKILL.md) guides this
-decision directly; no skill discovery is needed.
-
 Choose whether to use individual practices, explicitly adopt the core for a
 named scope, or leave the current workflow unchanged. Individual practices can
-be useful without a full-core commitment. When adopting the core, map its
-obligations to existing mechanisms and risk policy; record deliberate variations
+be useful without a full-core commitment. When evaluating core adoption, read
+the [core](../methodology/README.md) and map its obligations to existing
+mechanisms and risk policy. Record deliberate variations
 and resolve conflicts with the responsible authority. Do not equate installing
 skills with adopting the core.
 
@@ -292,7 +254,8 @@ An optional follow-up prompt, when the project has a concrete recurring problem:
 | Work repeatedly stops or loses context | [Make continuation recoverable](#make-continuation-recoverable) | A new session can find current work, evidence and its next action |
 | A current approach is failing structurally | [Adapt when evidence warrants it](#adapt-when-evidence-warrants-it) | A bounded comparison and a decision about the implementation strategy |
 
-Read the core once to understand the operating model. Load detailed guidance only for the current question. Target repositories may require additional reading; a context budget does not waive those requirements.
+Consult the core for applicable rules and load detailed guidance for the
+current question. Always complete the target project's required reading.
 
 ## Assess the current path
 
@@ -423,7 +386,7 @@ any new practice helped enough to retain. Do not invent verification.
 ```
 
 Review the actual result and consider whether any local practice warrants
-persistent adaptation. The default [adoption prompt](#start-with-a-coding-agent)
+persistent adaptation. The default [adoption prompt](../README.md#adapt-aase-to-your-project)
 is the route for making a lasting project-native improvement.
 
 ## Distribution transition

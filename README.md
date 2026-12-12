@@ -2,25 +2,21 @@
 
 **Stable intent. Adaptive execution. Verified outcomes. Continuous learning.**
 
-Adaptive Agentic Software Engineering (AASE) is a methodology for giving agents
-responsibility for meaningful software outcomes. People establish the purpose,
-constraints and decision authority. Agents organize the work, deliver runnable
-increments, verify their results, and change their approach when evidence shows
-that a better approach is needed.
+**Adaptive Agentic Software Engineering (AASE) helps coding agents improve
+how a project builds and verifies software.** People set the outcome,
+constraints and decision authority. Agents deliver runnable increments,
+verify the results and adapt their approach when evidence challenges it.
 
-AASE makes that responsibility recoverable across sessions and reviewable by
-someone who did not do the work. It applies to an individual developer, a team,
-or an existing engineering organization, with assurance scaled to the actual risk.
+When an agent finds a gap, it can leave a small improvement in the project's
+own instructions, tools or tests. In the [receipt example](examples/delivery/README.md#turn-a-missed-interaction-into-a-regression-test),
+a deliberately faulty ledger passed nine tests because none covered a
+conflicting retry at full capacity. One new test catches that fault. The next
+developer or agent gets the check without needing to know about AASE.
 
-**AASE is a reference methodology, not a project dependency.** Coding agents
-use it to improve a project's own engineering environment: its instructions,
-context, feedback loops, work records, review and tooling. The project owns
-and evolves the result; ordinary development need not consult AASE again.
-
-**Status: v0.1 proposal.** This repository contains a usable core, adoption
-procedures, case studies and a runnable worked example. It does not establish that AASE improves productivity
-or software quality. [Validation](research/validation.md) separates the checks
-performed here from the field evidence still needed.
+**Status: v0.1 proposal.** AASE is a reference methodology. Projects choose
+which practices to adopt and maintain them locally. The [validation record](research/validation.md)
+describes the evidence so far. Effects on productivity and software quality
+remain open questions.
 
 ## Adapt AASE to your project
 
@@ -36,42 +32,30 @@ performed here from the field evidence still needed.
 Adapt this project to Adaptive Agentic Software Engineering (AASE):
 https://github.com/grove/adaptive-agentic-software-engineering
 
-Read methodology/README.md, adoption/README.md and
-skills/aase-adopt/SKILL.md from a reviewed AASE revision. Record the revision.
-Use AASE as a reference, not a dependency.
+Start with skills/aase-adopt/SKILL.md at a reviewed AASE revision and
+record the revision. Consult methodology/README.md for governing rules
+when relevant and always before evaluating full core adoption.
 
-Assess one representative change, or the first intended user journey in a
-new project. Preserve what works. Identify which practices would help and
-make the smallest justified local improvement, or explain why none is needed.
+Follow this project's instructions. Inspect one representative change
+or a new project's first user journey. Make the smallest justified local
+improvement or explain why none is needed. Make it discoverable through
+the instructions this agent loads and the project's own tools and tests.
 
-Make the adopted practices discoverable through AGENTS.md (or this coding
-agent's actual project entry instructions) and existing project-native skills,
-tests and workflows. Keep instructions concise and specific to this project.
-Future agents should use them without being told to use AASE.
-
-You may make bounded local engineering-environment edits and run safe local
-checks. Preserve existing policies, acceptance, assurance and unrelated work.
+You may make bounded local engineering-environment edits and run safe
+local checks. Preserve policies, acceptance, assurance and unrelated work.
 Do not install AASE, change product behavior or weaken checks.
 
-Finish at the authorized endpoint: a local reviewable change by default, or a
-pull request when requested or already authorized by existing delegation.
-Authorization to create a PR includes the necessary scoped commits and branch
-push, subject to existing project policies, permissions and explicit
-restrictions. Do not merge or deploy without the applicable authority.
-Stop the affected work if additional authority is needed.
+Leave a local reviewable change by default. Open a PR if requested or
+already authorized. This includes the necessary scoped commits and branch
+push, subject to project policies, permissions, restrictions and required
+checks. Stop affected work if further authority is needed. Merge and
+deployment each require their own authority.
 
-Verify the improvement and its discoverability in a fresh agent session
-with an ordinary task, without mentioning AASE, if supported. Otherwise
-report the limitation and give me a prompt to run in a fresh session.
-Leave a reviewable change and report what changed, why, actual evidence,
-remaining limitations and how to continue normal development.
+Verify the change. If supported, use an ordinary task in a fresh session
+within scope, without mentioning AASE, to check discovery and use.
+Otherwise report the gap and give me a task prompt to try. Report what
+changed, why, the evidence, limitations and how to continue.
 ```
-
-The agent should consult AASE, inspect the project, decide what to preserve,
-adapt, introduce or omit, and make the relevant practices discoverable to
-future agents. You do not need to decide in advance which skills or patterns
-to use. The result might be a small change to existing instructions, a local
-test or procedure, or no change at all.
 
 If you only want recommendations before allowing edits, append
 "Keep this assessment read-only; propose the change instead." To request a PR

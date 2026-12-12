@@ -102,9 +102,12 @@ Use the aase-review skill at /workspace/scratch/03f680fd0259/adaptive-agentic-so
 
 ## Reproduce the input fixture
 
-From the AASE repository root, the following creates the participant's files in
-a new directory. The constructor is evaluator material; it was not supplied to
-the implementation worker. The recorded local starting commit was
+Run the following from the root of a checkout of
+[`db395650`](https://github.com/grove/adaptive-agentic-software-engineering/tree/db395650c699e71cf4be30f31b72aa556b8aa5b6).
+That revision matches the six source identities below. Later revisions of the
+receipt example include an additional regression test. The script creates the
+participant's files in a new directory. The evaluator kept the constructor
+out of the implementation worker's context. The recorded local starting commit was
 `5f46f9e755de48c0848791ece3bb44285bc0cee1`. Git metadata is not claimed to be
 reproducible; the file contents below are identified separately.
 

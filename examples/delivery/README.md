@@ -22,10 +22,10 @@ the task. A production system would need a different, explicitly accepted scope.
 | --- | --- |
 | First `(tenant, event_id, delta)` | Apply delta to that tenant and return its new total |
 | Same identity and same delta | Return the original receipt, even after later events |
-| Same identity and different delta | Raise `Conflict`; preserve every record and total |
+| Same identity and different delta, even at capacity | Raise `Conflict` and preserve every record and total |
 | Same event ID in different tenants | Treat each event independently |
 | New event when retention capacity is full | Raise `CapacityExceeded`; preserve all state |
-| Retry when capacity is full | Return its original receipt without consuming capacity |
+| Same identity and same delta at capacity | Return its original receipt without consuming capacity |
 | Invalid input | Raise `ValueError` before changing state |
 
 Identifiers contain 1–64 characters. Delta is an integer in the inclusive range
@@ -75,6 +75,52 @@ data derivation independent of the production calculation; **they do not create
 independent authorship**. A separate reviewer should derive further cases from
 the contract and inspect both the implementation and the assertions. The validation
 record identifies any such review actually performed.
+
+### Turn a missed interaction into a regression test
+
+In the [PR #26 exercise](https://github.com/grove/adaptive-agentic-software-engineering/pull/26),
+a deliberately faulty ledger passed all nine original tests. They checked a
+conflict with room to spare and an identical retry at capacity. What happens
+when the payload changes **and** the book is full?
+
+Fill a one-event book with `("a", "1", 5)`. A retry with delta `6` reuses an
+existing identity, so the book must raise `Conflict` and leave its snapshot
+unchanged. Only a new identity needs another slot. The implementation already
+handles this correctly. The missing piece was a test that would catch a regression.
+
+To replay the fault, use a disposable copy of this directory. Inside the
+`previous.delta != delta` branch in `receipt.py`, insert these lines just
+before `raise Conflict`, at the same indentation as that statement.
+
+```python
+if len(self._records) >= self.max_events:
+    raise CapacityExceeded("event capacity reached")
+```
+
+Run `python3 -m unittest -v` in the copy. Only
+`test_conflicting_retry_at_capacity` should report an error, with
+`CapacityExceeded` where it expected `Conflict`. Remove the two inserted
+lines and run the suite again. All ten tests should pass.
+
+### Check whether the next agent uses the test
+
+Start over with a clean, isolated project outside this checkout. Copy the
+original `receipt.py` and current `test_receipt.py`. Give it a short README
+containing only the [acceptance contract](#acceptance-contract) and the local
+command `python3 -B -m unittest -v`. Keep the tutorial, fault, evaluation
+notes and prior conversation out of the worker's context. The contract and
+tests stay visible as they would in ordinary maintenance.
+
+Give a fresh agent only the project and an authorized task such as this one.
+
+> Refactor the receipt book to store its records in a nested dictionary per
+> tenant while preserving the public API and all existing behavior. Only edit
+> receipt.py. Leave a local reviewable change and report what you verified.
+
+Check the diff and which tests the worker ran. Replay the suite and exercise
+multiple tenants at capacity. A passing suite run by the evaluator alone
+cannot show that the worker ran it. See the [observed exercise](../../research/adoption-prompt-comparison.md#receipt-follow-up)
+for the distinction between using the test and demonstrating its benefit.
 
 ## 4. Respond to a structural signal
 

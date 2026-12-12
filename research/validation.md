@@ -27,10 +27,12 @@ constructs are checked. A successful check validates that stated subset, the
 checker controls and the receipt contract cases. It does not inspect external
 URL availability or judge the methodology's semantic correctness.
 
-The receipt suite contains eight contract tests and one negative-control test
+The receipt suite in that run contained eight contract tests and one negative-control test
 with three deliberately broken implementations. The three controls must fail
 their intended assertion with no harness error. See the
-[example](../examples/delivery/README.md) for the contract and limits.
+[example](../examples/delivery/README.md) for the contract and limits. A later
+[regression exercise](../examples/delivery/README.md#turn-a-missed-interaction-into-a-regression-test)
+covers conflicting retries at capacity.
 
 ## Independent artifact review
 
@@ -79,13 +81,13 @@ tasks, artifact identities, observed behavior and limits. A bounded exercise can
 show that a particular agent used an instruction successfully under the recorded
 conditions. It cannot isolate the skill's effect without a suitable baseline.
 
-The subsequently introduced [aase-adopt skill](../skills/aase-adopt/SKILL.md)
-is not covered by the recorded behavioral exercise above. It needs fresh-context
-cases with an adequate baseline, a demonstrated delivery constraint, and a new
-project. For persistent adoption, exercise a fresh ordinary task without
-mentioning AASE and observe whether the client discovers and applies the
-changed practice. No such result is recorded here. The historical mechanical
-counts above describe the original run, not this later skill inventory.
+The later [adoption prompt comparison](adoption-prompt-comparison.md)
+exercised [aase-adopt](../skills/aase-adopt/SKILL.md) on three paired cases.
+Both prompts met the case criteria. Workers using the shorter prompt reported
+consulting fewer reference documents in each pair. A separate receipt exercise
+tested a fresh worker's use of an existing suite. Discovery of the changes
+made during the adoption trials and their effects on real work remain open.
+The mechanical counts above describe the original run.
 
 Static metadata validation does not establish that every client discovers a skill
 or that its permissions are enforced. Package-manager smoke tests from earlier

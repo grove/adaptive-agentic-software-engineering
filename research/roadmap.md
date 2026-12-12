@@ -42,6 +42,19 @@ where available. If a material question calls for a comparison, use the
 [research protocol](README.md). Do not require a controlled experiment before
 doing useful work.
 
+Follow the improvement into a second, distinct task. For example, if a missed
+interaction led to a [regression test](../examples/delivery/README.md#turn-a-missed-interaction-into-a-regression-test),
+observe whether the next worker runs it and acts on a failure without prompting.
+Track review corrections, human intervention and upkeep through integration.
+For a new project, start with the first user journey. In a mature project,
+include the possibility that the existing checks already suffice.
+
+The [first prompt comparison](adoption-prompt-comparison.md) covered adequate
+checks, a coverage gap and a new project. Try an interrupted task next. Can a
+fresh worker recover ownership and the remaining checks when the integration
+base has moved? Keep authority and assurance fixed. Measure actual effort
+where available. Fewer reported documents alone cannot establish lower cost.
+
 Do not extend AASE's framework or tooling speculatively. Retain, narrow or reject
 practices in response to actual use. The previous synthetic experiment and its
 calibration are preserved on the [archive branch](https://github.com/grove/adaptive-agentic-software-engineering/tree/archive/g1-synthetic-smoke-test);
@@ -58,6 +71,8 @@ conditional on that evidence, includes:
 | Users cannot find the next instruction | Simplify navigation or combine documents | Fresh-worker task success with less rediscovery |
 | A skill repeatedly stops at an already authorized action | Clarify the continuation rule | Uncoached cases that continue and still respect genuine boundaries |
 | Recovery duplicates active work | Improve reconciliation or add an enforced ownership mechanism | Interruption cases including delayed or ambiguous workers |
+| An integration base changes after checks pass | Reassess which results still apply | Paired base changes where one invalidates a result and the other leaves it usable |
+| Repeated patches fail to resolve the same constraint | Compare the current design with one bounded alternative | A decision grounded in unchanged acceptance, including when to keep the original design |
 | Required evidence is too costly to run often | Separate fast feedback from full qualification | Equal acceptance with measured lower total feedback cost |
 | More agents increase integration delay | Reduce parallelism or assign review capacity | Comparable outcomes and full elapsed/effort measurements |
 | A model or runtime change may make guidance redundant | Test removal or a native replacement | [Matched harness ablation](harness-ablation-pilot.md) at equivalent acceptance and assurance |
