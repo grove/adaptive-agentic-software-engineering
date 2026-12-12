@@ -36,7 +36,7 @@ python3 tools/check.py
 ```
 
 This is the same entry point used by CI. It runs the documented local-link and
-skill checks, checker negative controls and the receipt example tests. Read
+skill checks, checker negative controls and both runnable example test suites. Read
 [tool coverage](tools/README.md) before making claims about the result.
 
 For prose changes, also read the changed document as a new adopter: can they find

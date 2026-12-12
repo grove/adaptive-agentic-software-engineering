@@ -52,6 +52,20 @@ material uncertainty. State its independent expected result and required failure
 behavior before implementation. Keep later work coarse. Inspect suitable existing
 code and dependencies before adding a mechanism.
 
+For a consequential choice, identify uncertain assumptions and what evidence
+could change the decision, even when existing checks pass. Reuse applicable
+prior evidence or acquire the cheapest sufficient evidence when the expected
+reduction in risk or rework justifies the effort. Inspect actual artifacts or
+use an authorized discriminating probe. Before an experiment, state the
+question, what observations would favor or rule out the viable alternatives,
+the decision rule and finite budget. Stop discretionary investigation when
+further evidence is unlikely to change the choice or its cost exceeds its
+value or remaining budget; required
+assurance still applies. Keep routine, reversible choices cheap. If evidence is
+insufficient, retain a safe baseline or make an explicitly provisional choice
+within authority. Retain reusable findings and their limits in existing records,
+tests or tools when they are likely to help subsequent work.
+
 [Allocate effort](../../methodology/README.md#c9-allocate-resources-to-the-work)
 for the task at hand. Check which settings you can actually change. Choose
 tools, direct work or delegation and, where authorized and supported, select the model and

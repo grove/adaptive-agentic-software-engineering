@@ -290,7 +290,8 @@ def main() -> int:
           f"{report.local_links} local links, {report.skills} skill files.", flush=True)
     for error in report.errors:
         print(f"ERROR: {error}", file=sys.stderr)
-    suites_ok = [run_suite(ROOT, "tools"), run_suite(ROOT, "examples/delivery")]
+    suites_ok = [run_suite(ROOT, "tools"), run_suite(ROOT, "examples/delivery"),
+                 run_suite(ROOT, "examples/empirical-decision")]
     if report.errors or not all(suites_ok):
         print("\nRepository checks FAILED.", flush=True)
         return 1
