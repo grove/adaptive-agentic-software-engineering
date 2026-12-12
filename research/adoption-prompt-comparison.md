@@ -101,6 +101,54 @@ test and no observed regression for the worker to repair.
 The starting Git tree was `6c0206330fb8c0217b2f4ed1f9506316ea81ae80`.
 The refactored file had Git blob ID `58bf74320e14aa9ee5498159026f1dc22497da3c`.
 
+### Verification can constrain adaptation
+
+The test-only negative controls in
+[test_receipt.py](../examples/delivery/test_receipt.py) access the private
+`_records` and `_totals` representation. With edits limited to `receipt.py`,
+the worker retained a flat projection for those controls even though the
+public contract did not require that storage layout. This is an observed
+adaptation cost of the existing verification design, not of the new
+conflicting-retry test. Its effect on time, complexity and maintenance cost
+was not measured.
+
+Keep the contract cases and their defect-detection guarantees. If the
+coupling recurs, compare the existing controls with equivalent fault
+injection in disposable implementations, so the production representation
+need not accommodate the test harness. Require the alternative to detect
+the same named defects without counting unrelated harness errors as
+successful detection. Any change to the checks needs separate review.
+Neither the implementation nor the controls are changed by this follow-up.
+
+### Proposed comparison on a later task
+
+Use the [local pilot protocol](README.md#design-a-fair-local-pilot) to test
+whether retaining the new regression improves subsequent delivery. This
+comparison has not been run.
+
+- Start two fresh workers from isolated copies of the same product revision
+  and clarified acceptance contract. Give one the original nine-test suite
+  and the other the ten-test suite. The additional regression is the only
+  intended difference in worker-visible artifacts.
+- Assign the same ordinary maintenance task, permissions, model settings and
+  finite budget, without the AASE reference, prior conversation or diagnosis.
+  Include a routine case and a matched challenge where the relevant fault
+  can arise or is present. Do not tell either worker which behavior to check.
+  Repeat with fresh contexts and counterbalanced assignments if resources
+  permit.
+- Inspect the commands actually executed, whether the defect is detected and
+  corrected, review findings, human intervention and total available effort,
+  including verification upkeep. Evaluate both results against the same
+  independent acceptance checks, including the conflicting retry at capacity,
+  and retain all failures, inconclusive runs and missing measurements.
+
+If both workers deliver equivalent results with no material difference,
+record that result rather than inferring a benefit from the extra test.
+A difference in detection or correction effort would support a scoped claim
+about the recurring value of the retained regression. It would not establish
+[capability inheritance](README.md#evaluate-capability-inheritance) for a
+distinct capability, sustained compounding or real-project effectiveness.
+
 ## Limits
 
 The prompt author designed the fixtures and evaluated the results with
