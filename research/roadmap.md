@@ -134,9 +134,9 @@ recovery and assurance gaps. Include failed and incomplete runs. An increase
 in autonomous activity alone is not a benefit.
 
 If the comparison supports standing delegation, determine whether the existing
-core already accommodates it. Otherwise consider a narrowly reviewed C9
-clarification that permits bounded allocation decisions to be delegated while
-retaining the owner's accountability and all existing assurance obligations.
+core already accommodates it. Consider a narrowly reviewed C9 clarification
+only if the evidence supports the practice and the current rule prevents its
+use. Retain the owner's accountability and all existing assurance obligations.
 Only investigate adaptive team structure if a further observed constraint
 warrants it. Retaining the baseline, or making no methodology change, is a
 valid result.
