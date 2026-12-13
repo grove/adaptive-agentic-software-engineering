@@ -86,9 +86,9 @@ create an AASE-specific tracker when an existing issue or PR suffices.
 **Status: research hypothesis, not an adopted practice.** The
 [owner-with-delegates pattern](../patterns/README.md#2-outcome-owner-with-bounded-delegates)
 identifies a possible coordination bottleneck, not an observed field result.
-Start with an actual outcome where owner coordination delays ready work.
-Rule out missing context, authority, runtime limits and review capacity;
-try existing practices before adding a mechanism.
+Start with an actual outcome where the organization of work may constrain
+progress, such as delayed assignments or slow response to new dependencies.
+Check competing explanations and try existing practices first.
 
 Use the [research protocol](README.md) for successive matched comparisons,
 changing one decision mechanism at a time where practical:
@@ -98,9 +98,12 @@ changing one decision mechanism at a time where practical:
 - **Allocation:** if assignment remains a constraint, compare owner assignment
   with workers claiming ready work under standing delegation; keep discovery
   and peer coordination arrangements equivalent.
-- **Adaptation:** if fixed coordination becomes a constraint, compare it with
-  evidence-driven changes to work distribution or team structure, including
-  a return to simpler coordination or single-agent execution.
+- **Adaptation:** if fixed coordination becomes a constraint, compare fixed
+  coordination, owner-directed adaptation and workers initiating and deciding
+  organizational changes within delegated authority. Match the starting
+  configuration, disturbances and available choices; include simplification
+  or a return to single-agent execution. Record who identifies the problem,
+  proposes changes and decides them.
 
 Use existing project mechanisms and comparable starting state, models,
 resource envelopes, acceptance and assurance. Preserve the
@@ -120,8 +123,9 @@ For example, reject a candidate that violates authority or required
 assurance, or saves owner effort at a higher total cost without a
 predeclared compensating benefit. Retain failed and inconclusive runs.
 
-The longer-term question is whether workers can identify and change an
-ineffective organization, not merely operate a decentralized work queue.
+The longer-term question is whether workers can improve their own
+organization while the outcome owner remains accountable, rather than
+whether owner-directed adaptation or a decentralized queue alone helps.
 Consider a narrow C9 clarification only if evidence supports the practice
 and the current rule prevents it. No methodology change is a valid result.
 
