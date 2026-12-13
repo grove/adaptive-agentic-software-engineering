@@ -83,63 +83,47 @@ create an AASE-specific tracker when an existing issue or PR suffices.
 
 ## Evaluate standing delegation
 
-**Status: conditional research proposal, not an adopted practice or a measured
-benefit.** The question is whether delegating routine coordination decisions
-can reduce an outcome owner's workload without weakening delivery or assurance.
-The [owner-with-delegates pattern](../patterns/README.md#2-outcome-owner-with-bounded-delegates)
-identifies central coordination as a possible bottleneck; this is not evidence
-that it has occurred in a particular AASE adoption.
+**Status: research hypothesis, not an adopted practice.** The
+[owner-with-delegates pattern](../patterns/README.md#2-outcome-owner-with-bounded-delegates)
+identifies a possible coordination bottleneck, not an observed field result.
+Start with an actual outcome where owner coordination delays ready work.
+Rule out missing context, authority, runtime limits and review capacity;
+try existing practices before adding a mechanism.
 
-Start with a real authorized outcome where workers repeatedly wait for useful
-assignments or the owner spends disproportionate effort coordinating them.
-Check whether the constraint is actually allocation, rather than missing
-context, authority, execution continuity or review capacity. Try existing
-practices first. If a material constraint remains, use the
-[research protocol](README.md) to compare:
+Use the [research protocol](README.md) for successive matched comparisons,
+changing one decision mechanism at a time where practical:
 
-- Baseline: the owner assigns individual tasks.
-- Candidate: the owner establishes a bounded standing delegation under which
-  workers can discover, claim and coordinate ready work that advances the
-  remaining acceptance obligations.
+- **Discovery:** compare owner-discovered tasks with worker-proposed tasks;
+  keep assignment authority with the owner in both conditions.
+- **Allocation:** if assignment remains a constraint, compare owner assignment
+  with workers claiming ready work under standing delegation; keep discovery
+  and peer coordination arrangements equivalent.
+- **Adaptation:** if fixed coordination becomes a constraint, compare it with
+  evidence-driven changes to work distribution or team structure, including
+  a return to simpler coordination or single-agent execution.
 
-Keep the models, worker capacity, starting state, total budget, acceptance,
-required assurance, integration authority and available tools comparable.
-Test the allocation policy before changing team composition or adding
-infrastructure. Use fresh contexts and include an ordinary case where direct
-assignment is sufficient, as well as emerging dependencies or interrupted work.
+Use existing project mechanisms and comparable starting state, models,
+resource envelopes, acceptance and assurance. Preserve the
+[core obligations](../methodology/README.md#core-obligations), including
+enforceable ownership, budget reconciliation and capacity for independent
+assurance. Confirm actual authority and runtime support for the candidate;
+hold contested work or fall back to owner coordination when needed.
+Assess [C9](../methodology/README.md#c9-allocate-resources-to-the-work) before
+a trial and obtain an explicit authorized variation if the candidate conflicts
+with it. This proposal grants no authority.
 
-The candidate must establish actual authority, priorities, scope, resource
-limits (including in-flight commitments and reserved assurance capacity),
-and stop or escalation conditions. Work discovery does not itself authorize
-execution. Preserve the owner's responsibility for collective allocation,
-dependencies and outstanding acceptance. Apply
-[C2 ownership reconciliation](../methodology/README.md#c2-keep-state-recoverable-and-ownership-clear)
-before coupled mutations; a visible claim is not an enforceable one.
-Resolve conflicting claims and consequential priority changes through an
-authorized mechanism. Keep required independent assurance, integration and
-release separate. Verify that the actual client and project can support the
-proposed coordination; where they cannot, retain owner-directed allocation
-for affected work. Reuse existing records rather than creating a tracker.
+Predeclare thresholds for useful improvement and unacceptable regressions.
+Include ordinary work and relevant interruption or dependency changes.
+Measure accepted outcomes, owner coordination effort, elapsed time, total
+cost (including reorganization and review), rework and assurance gaps.
+For example, reject a candidate that violates authority or required
+assurance, or saves owner effort at a higher total cost without a
+predeclared compensating benefit. Retain failed and inconclusive runs.
 
-Before the trial, assess whether the standing grant satisfies
-[C9](../methodology/README.md#c9-allocate-resources-to-the-work). If it does not,
-obtain and record an explicit experimental variation from the responsible
-authority. Neither this roadmap nor an agent's local policy grants that
-variation. Do not claim full core conformance for a conflicting configuration.
-
-Predeclare useful improvement thresholds, unacceptable regressions and a finite
-budget. Compare independently assessed outcomes, elapsed time, total cost,
-owner and human coordination effort, duplicate work, integration rework,
-recovery and assurance gaps. Include failed and incomplete runs. An increase
-in autonomous activity alone is not a benefit.
-
-If the comparison supports standing delegation, determine whether the existing
-core already accommodates it. Consider a narrowly reviewed C9 clarification
-only if the evidence supports the practice and the current rule prevents its
-use. Retain the owner's accountability and all existing assurance obligations.
-Only investigate adaptive team structure if a further observed constraint
-warrants it. Retaining the baseline, or making no methodology change, is a
-valid result.
+The longer-term question is whether workers can identify and change an
+ineffective organization, not merely operate a decentralized work queue.
+Consider a narrow C9 clarification only if evidence supports the practice
+and the current rule prevents it. No methodology change is a valid result.
 
 ## Contribution priorities
 
