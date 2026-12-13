@@ -81,6 +81,66 @@ Add client adapters or tooling only after an observed need. Preserve portable
 semantics and make enforcement claims specific to the actual runtime. Do not
 create an AASE-specific tracker when an existing issue or PR suffices.
 
+## Evaluate standing delegation
+
+**Status: conditional research proposal, not an adopted practice or a measured
+benefit.** The question is whether delegating routine coordination decisions
+can reduce an outcome owner's workload without weakening delivery or assurance.
+The [owner-with-delegates pattern](../patterns/README.md#2-outcome-owner-with-bounded-delegates)
+identifies central coordination as a possible bottleneck; this is not evidence
+that it has occurred in a particular AASE adoption.
+
+Start with a real authorized outcome where workers repeatedly wait for useful
+assignments or the owner spends disproportionate effort coordinating them.
+Check whether the constraint is actually allocation, rather than missing
+context, authority, execution continuity or review capacity. Try existing
+practices first. If a material constraint remains, use the
+[research protocol](README.md) to compare:
+
+- Baseline: the owner assigns individual tasks.
+- Candidate: the owner establishes a bounded standing delegation under which
+  workers can discover, claim and coordinate ready work that advances the
+  remaining acceptance obligations.
+
+Keep the models, worker capacity, starting state, total budget, acceptance,
+required assurance, integration authority and available tools comparable.
+Test the allocation policy before changing team composition or adding
+infrastructure. Use fresh contexts and include an ordinary case where direct
+assignment is sufficient, as well as emerging dependencies or interrupted work.
+
+The candidate must establish actual authority, priorities, scope, resource
+limits (including in-flight commitments and reserved assurance capacity),
+and stop or escalation conditions. Work discovery does not itself authorize
+execution. Preserve the owner's responsibility for collective allocation,
+dependencies and outstanding acceptance. Apply
+[C2 ownership reconciliation](../methodology/README.md#c2-keep-state-recoverable-and-ownership-clear)
+before coupled mutations; a visible claim is not an enforceable one.
+Resolve conflicting claims and consequential priority changes through an
+authorized mechanism. Keep required independent assurance, integration and
+release separate. Verify that the actual client and project can support the
+proposed coordination; where they cannot, retain owner-directed allocation
+for affected work. Reuse existing records rather than creating a tracker.
+
+Before the trial, assess whether the standing grant satisfies
+[C9](../methodology/README.md#c9-allocate-resources-to-the-work). If it does not,
+obtain and record an explicit experimental variation from the responsible
+authority. Neither this roadmap nor an agent's local policy grants that
+variation. Do not claim full core conformance for a conflicting configuration.
+
+Predeclare useful improvement thresholds, unacceptable regressions and a finite
+budget. Compare independently assessed outcomes, elapsed time, total cost,
+owner and human coordination effort, duplicate work, integration rework,
+recovery and assurance gaps. Include failed and incomplete runs. An increase
+in autonomous activity alone is not a benefit.
+
+If the comparison supports standing delegation, determine whether the existing
+core already accommodates it. Otherwise consider a narrowly reviewed C9
+clarification that permits bounded allocation decisions to be delegated while
+retaining the owner's accountability and all existing assurance obligations.
+Only investigate adaptive team structure if a further observed constraint
+warrants it. Retaining the baseline, or making no methodology change, is a
+valid result.
+
 ## Contribution priorities
 
 The most valuable next contributions are a failed adoption with a clear cause, a
