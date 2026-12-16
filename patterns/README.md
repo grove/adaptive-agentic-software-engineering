@@ -118,34 +118,17 @@ This is one way to meet the [owner’s allocation duty](../methodology/README.md
 
 ### Disagreement-driven adaptive investigation
 
-**Optional hypothesis.** When consequential uncertainty survives ordinary
-investigation, the owner may obtain multiple initially separate interpretations
-of the same question. Give investigators the contract, revision and raw evidence
-before exposing preferred explanations. Invite reciprocal challenge; use material
-disagreements to identify discriminating observations rather than rank answers.
-A plausible minority finding may warrant the next test.
+**Optional hypothesis.** When consequential uncertainty persists, obtain initially
+separate explanations where justified. Give investigators the governing contract,
+revision and raw evidence before sharing preferred explanations, within
+authorized scope. If material disagreements remain, consider reciprocal
+challenge to identify the cheapest useful observation that could distinguish
+the explanations, rather than rank answers. Preserve initial findings and
+consequential dissent; agreement is not verification. Scale the effort to its
+expected value and stop when a simpler check suffices or the budget is exhausted.
 
-One possible strategy is direct work where a check suffices, one bounded
-investigator when the explanation needs challenge, or reciprocal challenge of
-several perspectives when consequential competing hypotheses remain. Skip stages
-or reduce effort when a cheaper decisive observation exists. Expand only if the
-expected benefit justifies the cost given the consequence and reversibility of
-error. Stop when evidence suffices, more effort is unlikely to help, or the
-budget is exhausted. Refer ambiguous commitments, value trade-offs and missing
-authority to the responsible decision owner.
-
-**Illustration (hypothetical).** Intermittent duplicate processing despite
-green component tests might involve persistence failure, overlapping retries or
-a blind verifier. Challenge these hypotheses with a controlled interruption
-after a committed effect, competing retries or injection of a known duplicate
-observed through an independent sink. Choose a low-cost discriminating
-observation; the problems may coexist.
-
-Separate contexts and models may share mistakes; agreement is not verification.
-Preserve consequential dissent, required independent assurance and the owner's
-authority; share evidence only with authorized parties. No standing panel or
-new role is needed. See the existing
-[reassessment guidance](../methodology/adaptation.md) and the proposed
+This is an optional refinement of [reassessment](../methodology/adaptation.md),
+not a new role or assurance procedure. See the
 [research comparison](../research/README.md#evaluate-disagreement-driven-adaptive-investigation).
 
 ## Common anti-patterns
