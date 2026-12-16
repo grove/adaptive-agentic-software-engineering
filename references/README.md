@@ -287,6 +287,32 @@ engineering evaluation of AASE and does not establish its productivity, an
 optimal budget or the general superiority of a smaller harness. AASE has not
 executed the article's audits or replicated its measurements.
 
+### 14. Karpathy: compare independent model opinions
+
+**Inspected 2026-12-16:** Andrej Karpathy,
+[LLM Council README](https://github.com/karpathy/llm-council/blob/92e1fccb1bdcf1bab7221aa9ed90f9dc72529131/README.md).
+**Evidence:** documented experimental application; not an evaluated engineering
+workflow or an independent replication.
+
+The application obtains separate answers from a configured collection of models,
+asks them to evaluate anonymized peer responses, and assigns a model to combine
+the answers. The author describes it as an exploratory project without a
+maintenance commitment.
+
+**Conditional transfer (hypothesis):** use the separation of initial
+investigations from subsequent challenge to explore alternatives when a real
+engineering decision warrants additional reasoning. The
+[adaptive council pattern](../patterns/README.md#12-adaptive-council-for-material-uncertainty)
+changes the goal from synthesized answers to evidence-backed decisions by an
+accountable outcome owner. The [research hypothesis](../research/README.md#evaluate-adaptive-councils)
+compares it with simpler arrangements.
+
+**Do not infer:** that model agreement is independent evidence, that different
+providers guarantee independence, or that a fixed council outperforms a strong
+individual agent at comparable cost and assurance. The README was inspected;
+the application was not executed and no code, provider integration or prescribed
+ranking procedure is imported.
+
 ## Related engineering research
 
 These complementary projects were inspected for this refinement, not treated

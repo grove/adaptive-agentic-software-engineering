@@ -116,6 +116,60 @@ This is one way to meet the [owner’s allocation duty](../methodology/README.md
 
 **Evaluation.** Compare [delivery cost at equivalent assurance](../research/README.md#compare-execution-choices). A lower model price can coexist with more rework or missed defects.
 
+## 12. Adaptive council for material uncertainty
+
+**Use when:** a consequential engineering decision remains uncertain after
+direct investigation, independent findings conflict, or plausible alternatives
+have substantially different failure modes. An extra perspective may help
+identify what would distinguish them. For routine work or a question an
+existing check can resolve, use the simpler route.
+
+**How to choose and run it.** The outcome owner can convene several bounded
+investigations within the existing [resource allocation duty](../methodology/README.md#c9-allocate-resources-to-the-work).
+Start with the decision, unchanged contract, examined revision, raw evidence,
+budget and stop condition. Choose investigators for the particular uncertainty:
+different models, separate reasoning contexts, or qualified people. Reuse
+existing [specialists](../agents/README.md) where useful; no standing roster
+or multi-provider service is needed.
+
+One possible sequence:
+
+1. Give investigators the governing context and a common question separately.
+   Ask for their own explanation, competing options, assumptions, source
+   locations and potential counterexamples before sharing preferred answers.
+2. Compare findings and invite focused challenges where views differ. Preserve
+   material dissent and evidence gaps; ranking opinions is not verification.
+3. Select the least costly discriminating observation: a contract-derived
+   test, adverse control, prototype or measurement against the baseline.
+   Apply the existing [reassessment](../methodology/adaptation.md) and
+   [verification](../methodology/verification.md) practices.
+4. Reconcile the evidence and choose the next action within the owner's
+   authority. Retain unresolved uncertainty and the decision in the existing
+   work record. Stop when the question is resolved, further investigation
+   is unlikely to help, or the budget is exhausted.
+
+**Illustration (not a field result).** Faced with disputed retry semantics in
+a receipt ledger, one investigator might examine the contract while another
+looks for an invalid state transition. A replay of an earlier successful
+request after a later state change distinguishes returning the original
+receipt from returning the current total. Once the expectation is established,
+a regression test can carry it into future work without convening a council.
+
+**Cost and failure modes.** Model diversity and separate contexts can reduce
+anchoring but do not establish an independent oracle: shared inputs, learned
+assumptions and persuasive explanations can produce correlated mistakes.
+A synthesis can suppress a correct minority finding. Do not substitute a
+panel vote for required [independent assurance](../methodology/README.md#c6-apply-independent-assurance)
+or give investigators authority over acceptance or integration. Share material
+only with authorized people, tools and providers. Extra reading, deliberation
+and coordination compete with delivery; stop or revert to direct work or a
+single investigator when the additional assignments no longer earn their cost.
+
+**Evaluate:** compare the effect on a real decision or accepted outcome, at
+equivalent assurance, with simpler execution choices. See
+[the council hypothesis](../research/README.md#evaluate-adaptive-councils)
+and [source attribution](../references/README.md#14-karpathy-compare-independent-model-opinions).
+
 ## Common anti-patterns
 
 | Symptom | Why it fails | Small corrective action |

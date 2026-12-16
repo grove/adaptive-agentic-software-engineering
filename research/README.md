@@ -197,6 +197,60 @@ without a previously built check or tool. Then test whether a less costly
 executor can deliver that capability with the same assurance. Include the
 original investment and upkeep before claiming a net saving.
 
+## Evaluate adaptive councils
+
+**Status: optional research hypothesis, no comparative results.** Selectively
+using several independent perspectives and resolving their disagreements
+through observations may improve consequential engineering decisions enough
+to justify the additional effort. A fixed panel may waste effort on routine
+work; different model providers may add useful diversity, or merely repeat
+shared errors. See the [adaptive council pattern](../patterns/README.md#12-adaptive-council-for-material-uncertainty).
+
+Start with an observed uncertainty or repeated failure that existing direct work
+or review has not resolved. Use the [local pilot protocol](#design-a-fair-local-pilot).
+The comparison can begin with the current approach and the smallest council
+candidate. If further investigation is justified, separate the effects of
+extra reasoning, model diversity and adaptive invocation through matched
+contrasts:
+
+| Condition | Additional investigation beyond required assurance |
+| --- | --- |
+| A. Direct | Outcome owner investigates directly with its available reasoning effort and tools. |
+| B. Fixed, same-model | A bounded set of separate contexts using the owner's model investigates, challenges findings and proposes discriminating observations. |
+| C. Fixed, diverse models | The same number of investigators and procedure as B, with authorized different models. |
+| D. Adaptive | The owner allocates the same available investigation budget, choosing direct work, one investigator or a council as evidence warrants. |
+
+A versus B tests the added arrangement, not delegation alone: match available
+effort where practical and record actual usage. B versus C tests provider or
+model diversity under the same procedure; record capability and pricing
+differences as possible explanations. C versus D tests selective allocation
+using comparable available models and resources. Use the same known contract,
+starting revision, tools, permissions, externally evaluated acceptance and
+required independent assurance throughout; councils do not replace that review.
+All conditions may run the discriminating checks supported by their findings.
+
+Include routine work, a material architectural or correctness uncertainty, and
+a further case not used to tune the invocation decision. For example, use the
+same immutable retry contract and an unseen adverse interaction to assess
+whether investigators discover a consequential gap. Do not show participants
+the expected diagnosis. Evaluate actual artifacts or bounded investigation
+dispositions against independently derived expectations, preferably without
+revealing the assigned condition to the evaluator.
+
+Before the trial, choose a useful improvement threshold (for example, more
+independently accepted decisions within a specified total cost envelope),
+unacceptable assurance regressions, and the finite budget. Retain material
+claims, dissents and counterexamples with their verification or unresolved
+status. Record false findings, missed defects, rework, elapsed time, human
+intervention, and total cost including all delegates and review. Apply the
+cost-per-accepted-outcome accounting in [execution choices](#compare-execution-choices).
+Report actual model/context choices and whether escalation was justified,
+including council calls that produced no new evidence and routine tasks that
+did not need one. Reject a candidate that weakens assurance; retain or narrow
+it only where observed benefits justify overhead. An inconclusive comparison
+or a simpler approach winning is a valid result. Do not infer a general
+multi-model advantage from one successful case.
+
 ## Follow an improvement across disciplines
 
 A local engineering comparison may establish better recovery, judgment or
