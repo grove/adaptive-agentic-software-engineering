@@ -197,59 +197,75 @@ without a previously built check or tool. Then test whether a less costly
 executor can deliver that capability with the same assurance. Include the
 original investment and upkeep before claiming a net saving.
 
-## Evaluate adaptive councils
+## Evaluate disagreement-driven adaptive investigation
 
-**Status: optional research hypothesis, no comparative results.** Selectively
-using several independent perspectives and resolving their disagreements
-through observations may improve consequential engineering decisions enough
-to justify the additional effort. A fixed panel may waste effort on routine
-work; different model providers may add useful diversity, or merely repeat
-shared errors. See the [adaptive council pattern](../patterns/README.md#12-adaptive-council-for-material-uncertainty).
+**Status: optional research hypothesis, no comparative results or established
+gap in current AASE practice.** When consequential uncertainty persists,
+reciprocal challenge of initially separate interpretations may identify useful
+discriminating observations beyond those obtained through additional private
+investigation. Test whether this improves engineering decisions enough to
+justify its effort, not whether participants reach consensus. See the optional
+[execution suggestion](../patterns/README.md#disagreement-driven-adaptive-investigation).
 
-Start with an observed uncertainty or repeated failure that existing direct work
-or review has not resolved. Use the [local pilot protocol](#design-a-fair-local-pilot).
-The comparison can begin with the current approach and the smallest council
-candidate. If further investigation is justified, separate the effects of
-extra reasoning, model diversity and adaptive invocation through matched
-contrasts:
+Start with an actual unresolved uncertainty, recorded competing explanations
+or repeated failure. Use the [local pilot protocol](#design-a-fair-local-pilot)
+and try a small matched contrast before funding a wider study. Possible
+conditions (none displaces required independent assurance):
 
-| Condition | Additional investigation beyond required assurance |
+| Condition | Investigation approach |
 | --- | --- |
-| A. Direct | Outcome owner investigates directly with its available reasoning effort and tools. |
-| B. Fixed, same-model | A bounded set of separate contexts using the owner's model investigates, challenges findings and proposes discriminating observations. |
-| C. Fixed, diverse models | The same number of investigators and procedure as B, with authorized different models. |
-| D. Adaptive | The owner allocates the same available investigation budget, choosing direct work, one investigator or a council as evidence warrants. |
+| A. Current | Existing AASE adaptive execution, including ordinary delegation and investigation when warranted. |
+| B. One investigator | The owner obtains one additional independent investigation, within the same available resource envelope. |
+| C. Separate investigations | Several investigators form initial findings separately and may refine their own findings; they do not see one another's reports. |
+| D. Reciprocal challenge | The same number of investigators and initial procedure as C, then investigators inspect and challenge each other's findings before refining them. |
 
-A versus B tests the added arrangement, not delegation alone: match available
-effort where practical and record actual usage. B versus C tests provider or
-model diversity under the same procedure; record capability and pricing
-differences as possible explanations. C versus D tests selective allocation
-using comparable available models and resources. Use the same known contract,
-starting revision, tools, permissions, externally evaluated acceptance and
-required independent assurance throughout; councils do not replace that review.
-All conditions may run the discriminating checks supported by their findings.
+A versus B assesses an extra independent investigation against actual practice,
+not a deliberately direct-only baseline. Record what A actually does; if it
+already invokes the candidate, there may be no meaningful contrast. B versus C
+assesses whether plurality earns its cost at comparable effort. C versus D is
+the primary contrast for the proposed reciprocal-challenge mechanism.
 
-Include routine work, a material architectural or correctness uncertainty, and
-a further case not used to tune the invocation decision. For example, use the
-same immutable retry contract and an unseen adverse interaction to assess
-whether investigators discover a consequential gap. Do not show participants
-the expected diagnosis. Evaluate actual artifacts or bounded investigation
-dispositions against independently derived expectations, preferably without
-revealing the assigned condition to the evaluator.
+For C and D, keep the models, initial questions, context, tools and available
+reasoning budget comparable, including time and tokens spent reading peer
+reports. Where practical, freeze the initial findings before assigning matched
+continuations, keeping subsequent work isolated between conditions. In C,
+allocate the comparable remaining effort to private self-critique or further
+investigation; in D, allow reciprocal critique. Give the owner an equivalent
+opportunity to assess findings, choose observations and decide in both. Record
+actual usage and any unmatched costs. This contrast tests reciprocal challenge
+as a procedure, including exposure to peers' findings, rather than separating
+peer exposure from critique. It does not simply compare extra calls with fewer.
 
-Before the trial, choose a useful improvement threshold (for example, more
-independently accepted decisions within a specified total cost envelope),
-unacceptable assurance regressions, and the finite budget. Retain material
-claims, dissents and counterexamples with their verification or unresolved
-status. Record false findings, missed defects, rework, elapsed time, human
-intervention, and total cost including all delegates and review. Apply the
-cost-per-accepted-outcome accounting in [execution choices](#compare-execution-choices).
-Report actual model/context choices and whether escalation was justified,
-including council calls that produced no new evidence and routine tasks that
-did not need one. Reject a candidate that weakens assurance; retain or narrow
-it only where observed benefits justify overhead. An inconclusive comparison
-or a simpler approach winning is a valid result. Do not infer a general
-multi-model advantage from one successful case.
+Keep available models, starting revision, governing contract, tools, permissions,
+experiment resources, acceptance and required independent assurance equivalent
+across conditions. Use fresh contexts, matched cases and counterbalanced assignment
+where feasible; all conditions may propose and execute discriminating checks.
+Predeclare repetitions, budgets, thresholds and unacceptable regressions.
+Include a material uncertainty with competing explanations, a routine case to
+observe overhead, and a held-out case not used to tune the procedure. For
+example, an intermittent duplicate-processing fault with an independently
+established expected behavior could have several plausible causes; assess
+whether the investigation distinguishes them without showing the diagnosis.
+Evaluate actual evidence and bounded dispositions independently, preferably
+without revealing the assigned condition.
+
+Measure verified decision quality against the declared question, useful
+discriminating observations actually obtained, retained valid minority findings,
+false findings and missed defects. Report accepted outcomes, elapsed time,
+rework, human intervention and total cost including reading, coordination,
+review and failed attempts; use the [execution choices accounting](#compare-execution-choices).
+Count neither agreement nor more proposed tests as a benefit in itself. Retain
+uncertainties and inconclusive cases. Reject weakened assurance or added cost
+without the predeclared compensating benefit.
+
+Only if that comparison supports the mechanism, consider a matched same-model
+versus diverse-model comparison, holding the procedure fixed. Then evaluate
+selective invocation against a fixed arrangement with comparable available
+models and resources. Include ordinary cases and record the information used
+to choose, expand or reduce effort, avoidable calls and missed escalations.
+Consider simpler ways to obtain the same evidence, including retaining a
+regression check after a diagnosis. No change to current practice is a valid
+disposition.
 
 ## Follow an improvement across disciplines
 

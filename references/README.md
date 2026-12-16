@@ -299,13 +299,13 @@ asks them to evaluate anonymized peer responses, and assigns a model to combine
 the answers. The author describes it as an exploratory project without a
 maintenance commitment.
 
-**Conditional transfer (hypothesis):** use the separation of initial
-investigations from subsequent challenge to explore alternatives when a real
-engineering decision warrants additional reasoning. The
-[adaptive council pattern](../patterns/README.md#12-adaptive-council-for-material-uncertainty)
-changes the goal from synthesized answers to evidence-backed decisions by an
-accountable outcome owner. The [research hypothesis](../research/README.md#evaluate-adaptive-councils)
-compares it with simpler arrangements.
+**Conditional transfer (hypothesis):** use reciprocal challenge of initially
+separate findings to identify discriminating observations when a real
+engineering decision warrants additional reasoning. Optional
+[disagreement-driven investigation](../patterns/README.md#disagreement-driven-adaptive-investigation)
+extends cost-aware adaptive execution rather than prescribing a council.
+The [research hypothesis](../research/README.md#evaluate-disagreement-driven-adaptive-investigation)
+asks whether peer challenge adds value beyond extra private investigation.
 
 **Do not infer:** that model agreement is independent evidence, that different
 providers guarantee independence, or that a fixed council outperforms a strong
