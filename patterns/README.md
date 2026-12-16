@@ -116,6 +116,21 @@ This is one way to meet the [owner’s allocation duty](../methodology/README.md
 
 **Evaluation.** Compare [delivery cost at equivalent assurance](../research/README.md#compare-execution-choices). A lower model price can coexist with more rework or missed defects.
 
+### Disagreement-driven adaptive investigation
+
+**Optional hypothesis.** When consequential uncertainty persists, obtain initially
+separate explanations where justified. Give investigators the governing contract,
+revision and raw evidence before sharing preferred explanations, within
+authorized scope. If material disagreements remain, consider reciprocal
+challenge to identify the cheapest useful observation that could distinguish
+the explanations, rather than rank answers. Preserve initial findings and
+consequential dissent; agreement is not verification. Scale the effort to its
+expected value and stop when a simpler check suffices or the budget is exhausted.
+
+This is an optional refinement of [reassessment](../methodology/adaptation.md),
+not a new role or assurance procedure. See the
+[research comparison](../research/README.md#evaluate-disagreement-driven-adaptive-investigation).
+
 ## Common anti-patterns
 
 | Symptom | Why it fails | Small corrective action |

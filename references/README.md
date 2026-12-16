@@ -287,6 +287,32 @@ engineering evaluation of AASE and does not establish its productivity, an
 optimal budget or the general superiority of a smaller harness. AASE has not
 executed the article's audits or replicated its measurements.
 
+### 14. Karpathy: compare independent model opinions
+
+**Inspected 2026-12-16:** Andrej Karpathy,
+[LLM Council README](https://github.com/karpathy/llm-council/blob/92e1fccb1bdcf1bab7221aa9ed90f9dc72529131/README.md).
+**Evidence:** documented experimental application; not an evaluated engineering
+workflow or an independent replication.
+
+The application obtains separate answers from a configured collection of models,
+asks them to evaluate anonymized peer responses, and assigns a model to combine
+the answers. The author describes it as an exploratory project without a
+maintenance commitment.
+
+**Conditional transfer (hypothesis):** use reciprocal challenge of initially
+separate findings to identify discriminating observations when a real
+engineering decision warrants additional reasoning. Optional
+[disagreement-driven investigation](../patterns/README.md#disagreement-driven-adaptive-investigation)
+extends cost-aware adaptive execution rather than prescribing a council.
+The [research hypothesis](../research/README.md#evaluate-disagreement-driven-adaptive-investigation)
+asks whether peer challenge adds value beyond extra private investigation.
+
+**Do not infer:** that model agreement is independent evidence, that different
+providers guarantee independence, or that a fixed council outperforms a strong
+individual agent at comparable cost and assurance. The README was inspected;
+the application was not executed and no code, provider integration or prescribed
+ranking procedure is imported.
+
 ## Related engineering research
 
 These complementary projects were inspected for this refinement, not treated

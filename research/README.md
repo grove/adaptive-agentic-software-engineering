@@ -197,6 +197,98 @@ without a previously built check or tool. Then test whether a less costly
 executor can deliver that capability with the same assurance. Include the
 original investment and upkeep before claiming a net saving.
 
+## Evaluate disagreement-driven adaptive investigation
+
+**Status: optional research hypothesis, no comparative results or established
+gap in current AASE practice.** Existing AASE already supports bounded
+delegation, independent investigation and discriminating experiments. The
+candidate addition is reciprocal exposure and challenge of initially separate
+interpretations before selecting the next observation. It may identify useful
+discriminating observations beyond additional private investigation. Test
+whether this improves engineering decisions enough to justify its effort, not
+whether participants reach consensus. See the optional
+[execution suggestion](../patterns/README.md#disagreement-driven-adaptive-investigation).
+
+Start with an actual unresolved uncertainty, recorded competing explanations
+or repeated failure. Use the [local pilot protocol](#design-a-fair-local-pilot)
+and try a small matched contrast before funding a wider study. Possible
+conditions (none displaces required independent assurance):
+
+| Condition | Investigation approach |
+| --- | --- |
+| A. Current | Existing AASE adaptive execution, including ordinary delegation and investigation when warranted. |
+| B. One investigator | The owner obtains one additional independent investigation, within the same available resource envelope. |
+| C. Separate investigations | Several investigators form initial findings separately and may refine their own findings; they do not see one another's reports. |
+| D. Reciprocal challenge | The same number of investigators and initial procedure as C, then investigators inspect and challenge each other's findings before refining them. |
+
+A versus B assesses an extra independent investigation against actual practice,
+not a deliberately direct-only baseline. Record what A actually does; if it
+already invokes the candidate, there may be no meaningful contrast. B versus C
+assesses whether plurality earns its cost at comparable effort. C versus D is
+the primary contrast for the proposed reciprocal-challenge mechanism.
+
+For C and D, keep the models, initial questions, context, tools and available
+reasoning budget comparable, including time and tokens spent reading peer
+reports. Where practical, freeze the initial findings before assigning matched
+continuations, keeping subsequent work isolated between conditions. In C,
+allocate the comparable remaining effort to private self-critique or further
+investigation; in D, allow reciprocal critique. Give the owner an equivalent
+opportunity to assess findings, choose observations and decide in both. Record
+actual usage and any unmatched costs. This contrast tests reciprocal challenge
+as a procedure, including exposure to peers' findings, rather than separating
+peer exposure from critique. It does not simply compare extra calls with fewer.
+
+Peer exposure may also erase useful diversity through premature convergence.
+Retain the initial hypotheses, supporting and conflicting evidence, and which
+material findings changed after refinement and why, in both conditions. Keep
+unresolved minority findings visible with their evidential status. Assess
+changes against independent observations rather than persuasiveness or agreement.
+
+Keep available models, starting revision, governing contract, tools, permissions,
+experiment resources, acceptance and required independent assurance equivalent
+across conditions. Use fresh contexts, matched cases and counterbalanced assignment
+where feasible; all conditions may propose and execute discriminating checks.
+Predeclare repetitions, budgets, thresholds and unacceptable regressions.
+Include a material uncertainty with competing explanations, a routine case to
+observe overhead, and a held-out case not used to tune the procedure. For
+example (hypothetical), intermittent duplicate processing despite green
+component tests might arise when an effect commits before its deduplication
+record becomes durable, or when retries overlap. An interruption at that
+boundary and a concurrent retry experiment, observing effects independently,
+could distinguish those causal hypotheses; they may coexist. A verifier that
+misses a known injected duplicate is a separate assurance-gap hypothesis about
+why checks stayed green, not a cause of duplicate processing. Establish expected behavior independently
+and withhold the diagnosis from participants. Evaluate actual evidence and
+bounded dispositions independently, preferably without revealing the assigned
+condition.
+
+Measure verified decision quality against the declared question, useful
+discriminating observations actually obtained, retained valid minority findings,
+false findings and missed defects. Report accepted outcomes, elapsed time,
+rework, human intervention and total cost including reading, coordination,
+review and failed attempts; use the [execution choices accounting](#compare-execution-choices).
+Count neither agreement nor more proposed tests as a benefit in itself. Retain
+uncertainties and inconclusive cases. Reject weakened assurance or added cost
+without the predeclared compensating benefit.
+
+Only if the primary comparison supports the mechanism, first compare D with a
+simpler owner-only synthesis: use the same initial separate reports, but let
+the owner compare them and choose observations without further peer challenge
+or investigator refinement. Unlike C, the owner can reallocate the remaining
+investigation effort directly to checks or stop early. Keep the available
+resource envelope, permissions and assurance comparable; record actual costs.
+This tests whether the extra procedure earns its cost over a simpler
+allocation, not whether critique alone causes an improvement.
+
+If reciprocal challenge remains worthwhile, consider a matched same-model
+versus diverse-model comparison, holding the procedure fixed. Then evaluate
+selective invocation against a fixed arrangement with comparable available
+models and resources. Include ordinary cases and record the information used
+to choose, expand or reduce effort, avoidable calls and missed escalations.
+Consider simpler ways to obtain the same evidence, including retaining a
+regression check after a diagnosis. No change to current practice is a valid
+disposition.
+
 ## Follow an improvement across disciplines
 
 A local engineering comparison may establish better recovery, judgment or
